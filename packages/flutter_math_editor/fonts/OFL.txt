@@ -2,9 +2,8 @@ KaTeX Fonts — Attribution and License
 ======================================
 
 The `KaTeX_*.ttf` font files in this directory are vendored from the KaTeX
-project (https://github.com/KaTeX/KaTeX, version pinned in
-`reference/pin.json`) and are licensed under the SIL Open Font License,
-Version 1.1.
+project (https://github.com/KaTeX/KaTeX) and are licensed under the SIL Open
+Font License, Version 1.1.
 
   Copyright (c) 2009-2020, KaTeX and the respective upstream font authors.
   The KaTeX fonts are derived from the fonts created for the Computer Modern

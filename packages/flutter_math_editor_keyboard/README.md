@@ -1,5 +1,7 @@
 # flutter_math_editor_keyboard
 
+[Live web demo](https://karnadii.github.io/math_editor/)
+
 The on-screen keyboard for `MathField` of
 [`flutter_math_editor`](https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor).
 
@@ -7,6 +9,12 @@ The on-screen keyboard for `MathField` of
 - A search for functions, structures, symbols and past formulas.
 - A regular keyboard for words, in 37 languages.
 - Your own layouts, colors and decimal separator.
+
+## Screenshots
+
+| | | |
+| --- | --- | --- |
+| ![123 keyboard page](screenshots/keyboard_123_light.png)<br>**Numbers & structures** | ![f(x) keyboard page](screenshots/keyboard_fx_dark.png)<br>**Functions & calculus (dark)** | ![Formula search panel](screenshots/keyboard_search_light.png)<br>**Template & symbol search** |
 
 ## Usage
 

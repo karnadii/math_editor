@@ -1,12 +1,20 @@
 name: flutter_math_editor
 description: A math editor for Flutter. Edit and show formulas with a caret, selection, LaTeX and spoken math.
-version: 0.1.0
+version: 0.1.1
+homepage: https://karnadii.github.io/math_editor/
 repository: https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor
 issue_tracker: https://github.com/karnadii/math_editor/issues
 topics:
   - math
   - latex
   - editor
+screenshots:
+  - description: WYSIWYG MathField in light Material 3 showing a Gaussian integral and quadratic formula.
+    path: screenshots/editor_light.png
+  - description: Dark Material 3 MathField with a rotation matrix, selection highlight, and Euler identity.
+    path: screenshots/editor_dark.png
+  - description: Chemistry notation (\ce{...}) and multi-line soft-wrapped series in MathField.
+    path: screenshots/chemistry_and_wrap.png
 resolution: workspace
 
 environment:
@@ -17,7 +25,7 @@ dependencies:
     sdk: flutter
   material_ui: ^1.11.1
   katex_layout: ^0.1.0
-  math_editor_core: 0.1.0
+  math_editor_core: 0.1.1
   meta: ^1.18.3
   collection: ^1.19.1
 

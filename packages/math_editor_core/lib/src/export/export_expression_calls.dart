@@ -386,7 +386,7 @@ extension _ExpressionCalls on _ExpressionParser {
       );
       return null;
     }
-    final argument = _parseBinary(0, implicitOnly: true);
+    final argument = _parseBinary(0, implicitOnly: true, stopAtFunction: true);
     if (argument == null) {
       if (conversion.errors.isEmpty) {
         conversion.error(
@@ -424,7 +424,7 @@ extension _ExpressionCalls on _ExpressionParser {
       );
       return null;
     }
-    final argument = _parseBinary(0, implicitOnly: true);
+    final argument = _parseBinary(0, implicitOnly: true, stopAtFunction: true);
     if (argument == null) {
       if (conversion.errors.isEmpty) {
         conversion.error(

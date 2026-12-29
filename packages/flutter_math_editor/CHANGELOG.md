@@ -1,3 +1,11 @@
+## 0.1.1
+
+- Guard the literal-text layout fallback so `MathView` and `MathField` never
+  throw on control characters or lone surrogates.
+- Update `math_editor_core` dependency to `0.1.1`.
+- Document the `material_ui` `InputDecoration` requirement in the README and
+  remove stale `advanced.dart` / `reference/pin.json` doc references.
+
 ## 0.1.0
 
 First release.

@@ -1,12 +1,20 @@
 name: flutter_math_editor_keyboard
 description: An on-screen math keyboard for flutter_math_editor, with search and 37 text languages.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
+homepage: https://karnadii.github.io/math_editor/
 repository: https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor_keyboard
 issue_tracker: https://github.com/karnadii/math_editor/issues
 topics:
   - math
   - latex
   - editor
+screenshots:
+  - description: On-screen math keyboard (123 page) with MathField in light Material 3 theme.
+    path: screenshots/keyboard_123_light.png
+  - description: Functions and calculus page (f(x)) in dark Material 3 theme.
+    path: screenshots/keyboard_fx_dark.png
+  - description: Built-in formula and symbol search panel with category tabs.
+    path: screenshots/keyboard_search_light.png
 resolution: workspace
 
 environment:
@@ -17,8 +25,8 @@ dependencies:
     sdk: flutter
   material_ui: ^1.11.1
   katex_layout: ^0.1.0
-  math_editor_core: ^0.1.0
-  flutter_math_editor: 0.1.0
+  math_editor_core: ^0.1.1
+  flutter_math_editor: 0.1.1
   flutter_layered_keyboard: ^0.7.0-dev.1
   flutter_layered_keyboard_languages: ^0.1.0-dev.1
   meta: ^1.18.3

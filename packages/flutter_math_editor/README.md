@@ -1,9 +1,18 @@
 # flutter_math_editor
 
+[Live web demo](https://karnadii.github.io/math_editor/)
+
 Native Flutter widgets and render objects for a WYSIWYG math editor. Rendering
 uses `katex_layout`, a Dart port of KaTeX; there is no WebView or JavaScript.
 The on-screen keyboard is a separate package,
 `flutter_math_editor_keyboard`.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Light Material 3 MathField](screenshots/editor_light.png)<br>**Light theme** — integrals, fractions, radicals and active caret. | ![Dark Material 3 MathField](screenshots/editor_dark.png)<br>**Dark theme** — matrices, selection highlight and Euler identity. |
+| ![Chemistry and soft wrap](screenshots/chemistry_and_wrap.png)<br>**Chemistry & soft wrap** — `\ce{...}` reactions and multi-line wrapping. | |
 
 ## Entry points
 
@@ -73,6 +82,10 @@ class _EditorAppState extends State<EditorApp> {
 on-screen keyboard for the `MathField`s below it. If you omit the host, set
 `keyboardType` to `MathKeyboardType.system` for the system keyboard or
 `MathKeyboardType.none` for hardware input only.
+`MathField`'s `decoration` uses `InputDecoration` from
+`package:material_ui/material_ui.dart` (not `package:flutter/material.dart`);
+widgets-only hosts or apps using Flutter's older `material.dart` can use
+`EditableMath` and `MathView` directly without `material_ui`.
 In `custom` mode the hosted keyboard stays visible inside `\text{}` bodies and
 raw-LaTeX source sessions; the device keyboard is only raised for an explicit
 `MathKeyboardType.system`. `allowDeviceKeyboard` (default true) keeps a header

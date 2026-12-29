@@ -40,7 +40,10 @@ numeric handlers or a CAS. Ordinary `x(x+1)` remains multiplication.
 Calculator input ends a numeric exponent before the next factor. Type
 `x^12y` for x¹² times y and `x^(12y)` to include y in the exponent. Explicit
 LaTeX keeps TeX grouping. Adjacent `!!` exports as `DoubleFactorial`. To apply
-ordinary factorial twice, use `(3!)!`.
+ordinary factorial twice, use `(3!)!`. An unparenthesised function such as
+`\sin 2x` consumes adjacent monomial factors (`sin(2x)`), but stops before a
+following function or parenthesised group, so `\sin x\cos x` and `\sin x(x+1)`
+multiply `\sin(x)` by what follows.
 
 Paste accepts up to 100,000 UTF-16 code units and lexical depth 128.
 Direct LaTeX decoding accepts up to 1,048,576 units and depth 512.

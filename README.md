@@ -1,6 +1,10 @@
 # Flutter Math Editor
 
+[![pub package](https://img.shields.io/pub/v/flutter_math_editor.svg)](https://pub.dev/packages/flutter_math_editor)
+[![CI](https://github.com/karnadii/math_editor/actions/workflows/ci.yml/badge.svg)](https://github.com/karnadii/math_editor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+[Live web demo](https://karnadii.github.io/math_editor/)
 
 A math editor for Flutter that shows the formula while you type it. It is
 written in Dart, without a WebView, JavaScript or native code.
@@ -14,11 +18,16 @@ written in Dart, without a WebView, JavaScript or native code.
 - LaTeX in and out, and an expression tree for apps that calculate.
 
 Formulas are laid out by
-[`katex_layout`](https://github.com/karnadii/katex/tree/main/packages/katex_layout),
+[`katex_layout`](https://pub.dev/packages/katex_layout),
 a Dart port of KaTeX.
 
-> **Not on pub.dev yet.** Version 0.1.0 is being prepared. Until then, use the
-> packages from source as shown below.
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Light Material 3 MathField](packages/flutter_math_editor/screenshots/editor_light.png)<br>**MathField (light)** — integrals, fractions, radicals and active caret. | ![Dark Material 3 MathField](packages/flutter_math_editor/screenshots/editor_dark.png)<br>**MathField (dark)** — matrices and selection highlight. |
+| ![Chemistry and soft wrap](packages/flutter_math_editor/screenshots/chemistry_and_wrap.png)<br>**Chemistry & soft wrap** — `\ce{...}` reactions and multi-line formulas. | ![On-screen math keyboard](packages/flutter_math_editor_keyboard/screenshots/keyboard_123_light.png)<br>**MathKeyboard** — numbers, structures and long-press alternates. |
+| ![Functions page in dark mode](packages/flutter_math_editor_keyboard/screenshots/keyboard_fx_dark.png)<br>**Functions & calculus** — sums, integrals, matrices and piecewise cases. | ![Formula search panel](packages/flutter_math_editor_keyboard/screenshots/keyboard_search_light.png)<br>**Search** — searchable functions, templates and symbols. |
 
 ## Packages
 
@@ -31,8 +40,8 @@ a Dart port of KaTeX.
 
 ## Try it
 
-The editor uses `katex_layout` from pub.dev. You need Flutter
-3.47 or later.
+Try the [live web demo](https://karnadii.github.io/math_editor/), or run the
+example app locally (Flutter 3.47 or later):
 
 ```sh
 git clone https://github.com/karnadii/math_editor.git
@@ -42,20 +51,12 @@ cd packages/flutter_math_editor/example
 flutter run
 ```
 
-## Use it from source
-
-Add the packages as path dependencies. KaTeX layout is available on pub.dev.
+## Install from pub.dev
 
 ```yaml
 dependencies:
-  flutter_math_editor:
-    path: ../math_editor/packages/flutter_math_editor
-  flutter_math_editor_keyboard:
-    path: ../math_editor/packages/flutter_math_editor_keyboard
-
-dependency_overrides:
-  math_editor_core:
-    path: ../math_editor/packages/math_editor_core
+  flutter_math_editor: ^0.1.1
+  flutter_math_editor_keyboard: ^0.1.0-dev.2
 ```
 
 ## Platforms

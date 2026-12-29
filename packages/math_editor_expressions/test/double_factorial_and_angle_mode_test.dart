@@ -264,5 +264,26 @@ void main() {
         _build(r'\sin(x)', angleMode: MathAngleMode.degrees).variables,
       ).deepEquals(<String>{'x'});
     });
+
+    test('degree mode preserves degree units through floor, ceil and sqrt', () {
+      for (final latex in <String>[
+        r'\sin(\lfloor 90^{\circ}\rfloor)',
+        r'\sin(\lceil 89.5^{\circ}\rceil)',
+        r'\sin(\sqrt{(90^{\circ})^2})',
+      ]) {
+        check(
+          _build(latex, angleMode: MathAngleMode.degrees).tryEvaluate().value,
+          because: latex,
+        ).isNotNull().isCloseTo(1, 1e-12);
+      }
+    });
+
+    test('unparenthesised trig products evaluate as products', () {
+      final result = _build(r'\sin x\cos x');
+      check(result.isSuccess).isTrue;
+      check(
+        result.tryEvaluate(variables: const <String, double>{'x': 2}).value,
+      ).isNotNull().isCloseTo(math.sin(2) * math.cos(2), 1e-12);
+    });
   });
 }

@@ -556,10 +556,17 @@ final class _AdapterConversion {
           operand,
         ], _doubleFactorial);
       case FunctionExpression():
+        final preservesDegreeUnit = switch (node.function) {
+          MathFunctionKind.abs ||
+          MathFunctionKind.floor ||
+          MathFunctionKind.ceil ||
+          MathFunctionKind.round => true,
+          _ => false,
+        };
         final argument = buildExpression(
           node.argument,
           degreeArgument:
-              (degreeArgument && node.function == MathFunctionKind.abs) ||
+              (degreeArgument && preservesDegreeUnit) ||
               (adapter.angleMode == MathAngleMode.degrees &&
                   _isCircularTrig(node.function)),
         );
@@ -577,7 +584,10 @@ final class _AdapterConversion {
         if (base == null || argument == null) return null;
         return mx.Log(base, argument);
       case RootExpression():
-        final radicand = buildExpression(node.radicand);
+        final radicand = buildExpression(
+          node.radicand,
+          degreeArgument: degreeArgument,
+        );
         final indexNode = node.index;
         final index = indexNode == null ? null : buildExpression(indexNode);
         if (radicand == null || (indexNode != null && index == null)) {

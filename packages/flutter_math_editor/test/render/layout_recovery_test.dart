@@ -50,4 +50,15 @@ void main() {
       check(controller.latex).equals(original);
     });
   }
+
+  for (final source in ['a\u0000b', '\u0007', '\uD800', 'x+\uDFFF']) {
+    testWidgets('MathView never throws on control chars or surrogates', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: MathView(source))),
+      );
+      check(tester.takeException()).isNull;
+    });
+  }
 }

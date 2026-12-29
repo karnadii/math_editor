@@ -338,6 +338,34 @@ void main() {
         check(result.errors.single.nodeId).isNotNull();
       }
     });
+
+    test('unparenthesised function arguments stop at the next function or '
+        'parenthesised group', () {
+      final cases = <String, String>{
+        r'\sin x\cos x': r'\sin(x)\cdot\cos(x)',
+        r'\cos x\cos y': r'\cos(x)\cdot\cos(y)',
+        r'\ln x\ln y': r'\ln(x)\cdot\ln(y)',
+        r'\sin^2 x\cos^2 x': r'\sin^2(x)\cdot\cos^2(x)',
+        r'\sin x(x+1)': r'\sin(x)\cdot(x+1)',
+        r'\sin x\left(x+1\right)': r'\sin(x)\cdot(x+1)',
+        r'\sin -x\cos x': r'\sin(-x)\cdot\cos(x)',
+        r'\sin 2x\cos 3x': r'\sin(2x)\cdot\cos(3x)',
+      };
+      for (final entry in cases.entries) {
+        final actual = _expression(entry.key);
+        final expected = _expression(entry.value);
+        check(
+          actual.equalsIgnoringIds(expected),
+          because: '${entry.key} -> ${MathExportJson.toJson(actual)}',
+        ).isTrue;
+      }
+      // Nested prefix functions without an intervening operand still compose.
+      check(
+        _expression(
+          r'\sin\cos x',
+        ).equalsIgnoringIds(_expression(r'\sin(\cos x)')),
+      ).isTrue;
+    });
   });
 
   group('item 22: piecewise errors name the flattened cell', () {

@@ -11,9 +11,6 @@
 /// hit maps, the caret-blink constant and selection-handle keys) are imported
 /// directly from `lib/src` by the package's own tests.
 ///
-/// `advanced.dart` is the opt-in second entrypoint for widget-assembly helpers
-/// that are public but too specialised for this barrel.
-///
 /// `material.dart` is the Material entrypoint for new Material-only callers:
 /// it curates [MathField], [MathFormField] and their theme/style types for
 /// hosts already using `MaterialApp`. Those names stay available here too.

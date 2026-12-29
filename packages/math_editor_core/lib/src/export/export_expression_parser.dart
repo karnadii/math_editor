@@ -50,7 +50,11 @@ final class _ExpressionParser {
   /// precedence. When [implicitOnly] is set (function and derivative
   /// arguments), only powers and adjacency are consumed; every other explicit
   /// operator ends the argument.
-  MathExpression? _parseBinary(num minPrecedence, {bool implicitOnly = false}) {
+  MathExpression? _parseBinary(
+    num minPrecedence, {
+    bool implicitOnly = false,
+    bool stopAtFunction = false,
+  }) {
     final first = _parseUnary();
     if (first == null) return null;
     var left = first;
@@ -94,6 +98,7 @@ final class _ExpressionParser {
       if (_startsValue(item)) {
         final precedence = _implicitPrecedence;
         if (precedence < minPrecedence) break;
+        if (stopAtFunction && _endsImplicitFunctionArgument(item)) break;
         if (!options.implicitMultiplication) {
           conversion.error(
             MathExportErrorCode.implicitMultiplicationDisabled,
@@ -102,7 +107,11 @@ final class _ExpressionParser {
           );
           return null;
         }
-        final right = _parseBinary(precedence + 1, implicitOnly: implicitOnly);
+        final right = _parseBinary(
+          precedence + 1,
+          implicitOnly: implicitOnly,
+          stopAtFunction: stopAtFunction,
+        );
         if (right == null) return null;
         left = BinaryExpression(
           MathBinaryOperator.multiply,
@@ -118,6 +127,39 @@ final class _ExpressionParser {
   }
 
   bool _startsValue(_Item? item) => item is _ValueItem;
+
+  bool _isParenItem(_Item? item) {
+    if (item is! _ValueItem) return false;
+    final primary = item.primary;
+    if (primary is _GroupPrimary) {
+      return primary.open == '(' && primary.close == ')';
+    }
+    final node = (primary as _NodePrimary).node;
+    return node is DelimiterNode && node.left == '(' && node.right == ')';
+  }
+
+  /// Whether [item] terminates an unparenthesised function argument's implicit
+  /// product. `\sin x\cos x` and `\sin x(x+1)` multiply `\sin(x)` by what
+  /// follows rather than swallowing the next function or parenthesised factor.
+  bool _endsImplicitFunctionArgument(_Item? item) {
+    if (item is! _ValueItem) return false;
+    final primary = item.primary;
+    if (primary is _GroupPrimary) {
+      return primary.open == '(' && primary.close == ')';
+    }
+    final node = (primary as _NodePrimary).node;
+    if (node is FunctionNode || node is BigOpNode) return true;
+    if (node is DelimiterNode && node.left == '(' && node.right == ')') {
+      return true;
+    }
+    if (node is SymbolNode &&
+        _isHostCallable(node.value) &&
+        index + 1 < items.length &&
+        _isParenItem(items[index + 1])) {
+      return true;
+    }
+    return false;
+  }
 
   /// Whether [item] can begin the argument of a function that has no
   /// parentheses: a value, or the minus of `\sin -x`. Nothing stands before

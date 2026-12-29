@@ -67,18 +67,22 @@ final class CachedKatexLowering {
         options: options,
       );
     } on KatexParseException {
-      return renderNodesToBox(
-        KatexLowering.lower(
-          document,
-          forEditing: forEditing,
-          literalRaw: true,
-          softWrap: softWrap,
-          decimalSeparator: decimalSeparator,
-          groupDigits: groupDigits,
-          visualCasesComma: visualCasesComma,
-        ),
-        options: options,
-      );
+      try {
+        return renderNodesToBox(
+          KatexLowering.lower(
+            document,
+            forEditing: forEditing,
+            literalRaw: true,
+            softWrap: softWrap,
+            decimalSeparator: decimalSeparator,
+            groupDigits: groupDigits,
+            visualCasesComma: visualCasesComma,
+          ),
+          options: options,
+        );
+      } on KatexParseException {
+        return renderNodesToBox(const <ParseNode>[], options: options);
+      }
     }
   }
 

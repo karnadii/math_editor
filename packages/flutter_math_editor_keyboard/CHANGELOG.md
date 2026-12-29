@@ -1,3 +1,8 @@
+## 0.1.0-dev.2
+
+- Update `flutter_math_editor` pin to `0.1.1` and `math_editor_core` to `^0.1.1`.
+- Add `example/example.dart`.
+
 ## 0.1.0-dev.1
 
 First release.
