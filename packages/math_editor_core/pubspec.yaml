@@ -1,7 +1,6 @@
 name: math_editor_core
 description: The document model, editing rules, LaTeX reader and writer and expression tree of the Flutter math editor.
 version: 0.1.0
-publish_to: none
 repository: https://github.com/karnadii/math_editor/tree/main/packages/math_editor_core
 issue_tracker: https://github.com/karnadii/math_editor/issues
 topics:

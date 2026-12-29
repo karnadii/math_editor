@@ -206,42 +206,12 @@ final class MathBoxPainter {
     final left = x;
     final right = x + node.width * fontSize;
     if (node.isDashed) {
-      // Dashed line down the long axis (`:` / `\hdashline`). Stroke width =
-      // the thin dimension; dash cadence ~3x the stroke (browser look).
-      final w = right - left;
-      final h = bottom - top;
-      final isVertical = h >= w;
-      final sw = isVertical ? w : h;
-      final dash = sw * 3;
       final paint = Paint()
         ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = sw;
-      final double sx;
-      final double sy;
-      final double ex;
-      final double ey;
-      if (isVertical) {
-        sx = ex = left + w / 2;
-        sy = top;
-        ey = bottom;
-      } else {
-        sy = ey = top + h / 2;
-        sx = left;
-        ex = right;
-      }
-      final total = isVertical ? (ey - sy) : (ex - sx);
-      final dx = isVertical ? 0.0 : 1.0;
-      final dy = isVertical ? 1.0 : 0.0;
-      var pos = 0.0;
-      while (pos < total) {
-        final segEnd = (pos + dash).clamp(0.0, total);
-        canvas.drawLine(
-          Offset(sx + dx * pos, sy + dy * pos),
-          Offset(sx + dx * segEnd, sy + dy * segEnd),
-          paint,
-        );
-        pos += dash * 2; // dash + equal gap
+        ..style = PaintingStyle.stroke;
+      for (final dash in _dashes(Rect.fromLTRB(left, top, right, bottom))) {
+        paint.strokeWidth = dash.width;
+        canvas.drawLine(dash.start, dash.end, paint);
       }
       return;
     }
@@ -335,34 +305,41 @@ final class MathBoxPainter {
     if (!node.isDashed) {
       return <PaintedShape>[PaintedShape.fillRect(line: line, rect: rect)];
     }
-    final width = rect.width;
-    final height = rect.height;
-    final isVertical = height >= width;
-    final strokeWidth = isVertical ? width : height;
-    final dash = strokeWidth * 3;
-    if (strokeWidth <= 0 || dash <= 0) return const <PaintedShape>[];
-    final startX = isVertical ? left + width / 2 : left;
-    final startY = isVertical ? top : top + height / 2;
-    final total = isVertical ? height : width;
-    final shapes = <PaintedShape>[];
-    for (var position = 0.0; position < total; position += dash * 2) {
-      final end = (position + dash).clamp(0.0, total);
-      shapes.add(
+    return [
+      for (final dash in _dashes(rect))
         PaintedShape.strokeLine(
           line: line,
-          start: Offset(
-            startX + (isVertical ? 0 : position),
-            startY + (isVertical ? position : 0),
-          ),
-          end: Offset(
-            startX + (isVertical ? 0 : end),
-            startY + (isVertical ? end : 0),
-          ),
-          strokeWidth: strokeWidth,
+          start: dash.start,
+          end: dash.end,
+          strokeWidth: dash.width,
         ),
+    ];
+  }
+
+  // Painting and selection must use the same cadence. Stretch dashes on
+  // exceptionally thin rules so a single separator cannot stall a frame.
+  static Iterable<({Offset start, Offset end, double width})> _dashes(
+    Rect rect,
+  ) sync* {
+    if (!rect.isFinite || rect.isEmpty || !rect.longestSide.isFinite) return;
+    const limit = 4096;
+    final length = rect.longestSide;
+    final width = rect.shortestSide;
+    final minimum = length / (2 * limit);
+    final dash = width * 3 < minimum ? minimum : width * 3;
+    final vertical = rect.height >= rect.width;
+    Offset at(double position) => vertical
+        ? Offset(rect.center.dx, rect.top + position)
+        : Offset(rect.left + position, rect.center.dy);
+    for (var i = 0; i < limit; i++) {
+      final position = i * dash * 2;
+      if (position >= length) break;
+      yield (
+        start: at(position),
+        end: at((position + dash).clamp(0.0, length)),
+        width: width,
       );
     }
-    return shapes;
   }
 
   /// Returns the exact clipped SVG fill geometry painted by [paintSvgPath].

@@ -31,11 +31,11 @@ a Dart port of KaTeX.
 
 ## Try it
 
-`katex_layout` is a git submodule, so clone with submodules. You need Flutter
+The editor uses `katex_layout` from pub.dev. You need Flutter
 3.47 or later.
 
 ```sh
-git clone --recurse-submodules https://github.com/karnadii/math_editor.git
+git clone https://github.com/karnadii/math_editor.git
 cd math_editor
 dart pub get
 cd packages/flutter_math_editor/example
@@ -44,8 +44,7 @@ flutter run
 
 ## Use it from source
 
-Add the packages as path dependencies. `katex_layout` needs an override until
-it is on pub.dev:
+Add the packages as path dependencies. KaTeX layout is available on pub.dev.
 
 ```yaml
 dependencies:
@@ -55,8 +54,6 @@ dependencies:
     path: ../math_editor/packages/flutter_math_editor_keyboard
 
 dependency_overrides:
-  katex_layout:
-    path: ../math_editor/vendor/katex/packages/katex_layout
   math_editor_core:
     path: ../math_editor/packages/math_editor_core
 ```

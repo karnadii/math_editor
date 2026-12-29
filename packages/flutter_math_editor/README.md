@@ -56,6 +56,7 @@ class _EditorAppState extends State<EditorApp> {
       home: MathKeyboardViewInsets(
         child: Scaffold(
           body: MathField(
+            keyboardType: MathKeyboardType.custom,
             controller: _controller,
             focusNode: _focusNode,
             decoration: const InputDecoration(border: OutlineInputBorder()),
@@ -69,7 +70,9 @@ class _EditorAppState extends State<EditorApp> {
 ```
 
 `MathKeyboardViewInsets`, from `flutter_math_editor_keyboard`, shows the
-on-screen keyboard for the `MathField`s below it; omit it to use only the system keyboard or a hardware keyboard.
+on-screen keyboard for the `MathField`s below it. If you omit the host, set
+`keyboardType` to `MathKeyboardType.system` for the system keyboard or
+`MathKeyboardType.none` for hardware input only.
 In `custom` mode the hosted keyboard stays visible inside `\text{}` bodies and
 raw-LaTeX source sessions; the device keyboard is only raised for an explicit
 `MathKeyboardType.system`. `allowDeviceKeyboard` (default true) keeps a header

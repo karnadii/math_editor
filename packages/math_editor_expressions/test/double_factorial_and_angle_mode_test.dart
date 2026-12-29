@@ -179,6 +179,16 @@ void main() {
       ).throws<StateError>();
     });
 
+    test('absolute value preserves explicit degrees', () {
+      for (final mode in MathAngleMode.values) {
+        check(
+          _try(r'\sin(\left|-90\degree\right|)', angleMode: mode).value,
+        ).isNotNull().isCloseTo(1, 1e-12);
+        const pole = r'\tan(\left|-90\degree\right|)';
+        _expectFailureAt(_try(pole, angleMode: mode), _expr(pole).nodeId);
+      }
+    });
+
     test('an explicit-degree pole also fails in radians mode', () {
       _expectFailureAt(
         _try(r'\tan(90\degree)'),

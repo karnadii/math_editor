@@ -1,7 +1,6 @@
 name: math_editor_expressions
 description: Evaluates formulas of the Flutter math editor with the math_expressions package.
 version: 0.1.0
-publish_to: none
 repository: https://github.com/karnadii/math_editor/tree/main/packages/math_editor_expressions
 issue_tracker: https://github.com/karnadii/math_editor/issues
 topics:
@@ -14,7 +13,7 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
-  math_editor_core: 0.1.0
+  math_editor_core: ^0.1.0
   math_expressions: ^3.1.0
 
 dev_dependencies:

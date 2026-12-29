@@ -13,7 +13,7 @@ import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart' show TextEditingValue, TextInputAction;
 import 'package:flutter/widgets.dart';
 import 'package:katex_layout/katex_layout.dart'
-    show BoxNode, KatexOptions, TextRunMeasurer, renderNodesToBox;
+    show BoxNode, KatexOptions, TextRunMeasurer;
 import 'package:material_ui/material_ui.dart' show InputDecoration;
 import 'package:math_editor_core/math_editor_core.dart'
     show
@@ -797,14 +797,12 @@ class MathFieldState extends State<MathField>
         _constructPolicy.groupDigits != _loweredGroupDigits ||
         _constructPolicy.visualCasesComma != _loweredVisualCasesComma ||
         !identical(measureTextRun, _loweredMeasurer)) {
-      _boxTree = renderNodesToBox(
-        _loweringCache.lower(
-          document,
-          softWrap: widget.softWrap,
-          decimalSeparator: _decimalSeparator,
-          groupDigits: _constructPolicy.groupDigits,
-          visualCasesComma: _constructPolicy.visualCasesComma,
-        ),
+      _boxTree = _loweringCache.render(
+        document,
+        softWrap: widget.softWrap,
+        decimalSeparator: _decimalSeparator,
+        groupDigits: _constructPolicy.groupDigits,
+        visualCasesComma: _constructPolicy.visualCasesComma,
         options: KatexOptions(measureTextRun: measureTextRun),
       );
       _loweredDocument = document;

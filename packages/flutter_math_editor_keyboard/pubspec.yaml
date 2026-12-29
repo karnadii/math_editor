@@ -1,7 +1,6 @@
 name: flutter_math_editor_keyboard
 description: An on-screen math keyboard for flutter_math_editor, with search and 37 text languages.
-version: 0.1.0
-publish_to: none
+version: 0.1.0-dev.1
 repository: https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor_keyboard
 issue_tracker: https://github.com/karnadii/math_editor/issues
 topics:
@@ -18,7 +17,7 @@ dependencies:
     sdk: flutter
   material_ui: ^1.11.1
   katex_layout: ^0.1.0
-  math_editor_core: 0.1.0
+  math_editor_core: ^0.1.0
   flutter_math_editor: 0.1.0
   flutter_layered_keyboard: ^0.7.0-dev.1
   flutter_layered_keyboard_languages: ^0.1.0-dev.1

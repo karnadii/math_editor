@@ -83,7 +83,9 @@ abstract final class KatexLowering {
     MathDecimalSeparator decimalSeparator = MathDecimalSeparator.dot,
     bool groupDigits = false,
     bool visualCasesComma = false,
+    bool literalRaw = false,
   }) => _KatexLoweringSession(
+    literalRaw: literalRaw,
     forEditing: forEditing,
     softWrap: softWrap,
     decimalSeparator: decimalSeparator,
@@ -125,7 +127,10 @@ abstract final class KatexLowering {
 /// Per-call lowering session. All caches live on the instance so they cannot
 /// leak between documents or depend on call order.
 class _KatexLoweringSession {
+  final bool literalRaw;
+
   _KatexLoweringSession({
+    this.literalRaw = false,
     this.forEditing = false,
     this.softWrap = false,
     this.decimalSeparator = MathDecimalSeparator.dot,
@@ -1257,6 +1262,7 @@ class _KatexLoweringSession {
   /// With [textMode] the source is read as part of a `\text{}` body, where
   /// `\c{s}` is a letter with a cedilla and not math.
   List<ParseNode> _rawBody(String latex, {bool textMode = false}) {
+    if (literalRaw) return _literalText(latex);
     if (textMode) {
       if (_textBody(latex) case final body?) return body;
     }

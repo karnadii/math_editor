@@ -14,7 +14,13 @@
 /// the document are evicted on the next call.
 library;
 
-import 'package:katex_layout/katex_layout.dart' show ParseNode;
+import 'package:katex_layout/katex_layout.dart'
+    show
+        BoxNode,
+        KatexOptions,
+        KatexParseException,
+        ParseNode,
+        renderNodesToBox;
 import 'package:math_editor_core/editor_internals.dart'
     show KatexLowering, SoftWrapMarker;
 import 'package:math_editor_core/math_editor_core.dart'
@@ -38,6 +44,43 @@ final class CachedKatexLowering {
 
   /// Forgets every cached subtree.
   void clearCache() => _entries.clear();
+
+  /// Retry with literal raw atoms if the complete layout rejects a size or
+  /// delimiter. The original document, selection and cached groups survive.
+  BoxNode render(
+    MathDocument document, {
+    required KatexOptions options,
+    required bool softWrap,
+    required MathDecimalSeparator decimalSeparator,
+    bool groupDigits = false,
+    bool visualCasesComma = false,
+  }) {
+    try {
+      return renderNodesToBox(
+        lower(
+          document,
+          softWrap: softWrap,
+          decimalSeparator: decimalSeparator,
+          groupDigits: groupDigits,
+          visualCasesComma: visualCasesComma,
+        ),
+        options: options,
+      );
+    } on KatexParseException {
+      return renderNodesToBox(
+        KatexLowering.lower(
+          document,
+          forEditing: forEditing,
+          literalRaw: true,
+          softWrap: softWrap,
+          decimalSeparator: decimalSeparator,
+          groupDigits: groupDigits,
+          visualCasesComma: visualCasesComma,
+        ),
+        options: options,
+      );
+    }
+  }
 
   /// Lowers [document] to parse nodes, reusing unchanged node subtrees.
   ///

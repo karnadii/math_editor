@@ -10,7 +10,3 @@ workspace:
   - packages/flutter_math_editor
   - packages/flutter_math_editor_keyboard
   - packages/flutter_math_editor/example
-
-dependency_overrides:
-  katex_layout:
-    path: vendor/katex/packages/katex_layout

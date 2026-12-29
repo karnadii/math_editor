@@ -13,13 +13,10 @@ main areas are:
   (`SymbolNode`, `FractionNode`, `RadicalNode`, `ScriptNode`, `DelimiterNode`,
   `BigOpNode`, `MatrixNode`, `RawLatexNode`, `ChemistryNode`, ...),
   `MathConstructPolicy`, `IdGenerator` and `MathSymbolRegistry`.
-- **Selection:** `MathPosition`, `MathSelection`, `SlotSegment` and
-  `compareCaretPositions`.
-- **Editing:** `EditorState`, `EditorActions`, `SmartInput`, `UndoStack`,
-  `CaretNavigation`, `MatrixEditing`, `CommandCatalogue` and
-  `MathPasteNormalizer`.
-- **LaTeX bridge:** `LatexCodec`, `mathDocumentFromLatex`,
-  `MathDocumentLatexX.toLatex`, `KatexLowering` and `SourceRef`.
+- **Selection and editing** include `MathPosition`, `MathSelection`,
+  `SlotSegment`, `EditorState`, `CommandCatalogue` and `MathPasteNormalizer`.
+- **LaTeX conversion** uses `LatexCodec`, `mathDocumentFromLatex` and
+  `MathDocumentLatexX.toLatex`.
 
 Two focused sub-entrypoints sit beside the barrel:
 
@@ -57,17 +54,7 @@ inspect `MathPasteDocument.diagnostic` and `LatexDecodeException.limitDiagnostic
 import 'package:math_editor_core/math_editor_core.dart';
 
 void main() {
-  var state = EditorState(
-    document: mathDocumentFromLatex('a+b'),
-    // Select all three symbols in the root slot.
-    selection: MathSelection(
-      base: MathPosition(offset: 0),
-      extent: MathPosition(offset: 3),
-    ),
-  );
-  // The selection becomes the numerator; the caret moves to the denominator.
-  state = EditorActions.wrapInFraction(state);
-  state = EditorActions.insertSymbol(state, '2');
-  print(LatexCodec.encode(state.document)); // \frac{a+b}{2}
+  final document = mathDocumentFromLatex(r'\frac{a+b}{2}');
+  print(LatexCodec.encode(document)); // \frac{a+b}{2}
 }
 ```

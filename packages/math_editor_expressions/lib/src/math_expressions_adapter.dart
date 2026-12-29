@@ -559,8 +559,9 @@ final class _AdapterConversion {
         final argument = buildExpression(
           node.argument,
           degreeArgument:
-              adapter.angleMode == MathAngleMode.degrees &&
-              _isCircularTrig(node.function),
+              (degreeArgument && node.function == MathFunctionKind.abs) ||
+              (adapter.angleMode == MathAngleMode.degrees &&
+                  _isCircularTrig(node.function)),
         );
         if (argument == null) return null;
         final function = _function(node.function, argument);

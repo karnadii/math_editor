@@ -1,6 +1,6 @@
 /// Native Flutter widgets and render objects for a WYSIWYG math editor.
 ///
-/// Rendering is backed by the vendored `katex_layout` box tree; this
+/// Rendering is backed by the `katex_layout` box tree; this
 /// library never uses a WebView or a JavaScript engine.
 ///
 /// Every re-export is an explicit `show` list so the public surface is curated

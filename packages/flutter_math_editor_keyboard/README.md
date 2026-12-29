@@ -22,7 +22,9 @@ void main() {
   runApp(
     const MaterialApp(
       home: MathKeyboardViewInsets(
-        child: Scaffold(body: Center(child: MathField())),
+        child: Scaffold(
+          body: Center(child: MathField(keyboardType: MathKeyboardType.custom)),
+        ),
       ),
     ),
   );

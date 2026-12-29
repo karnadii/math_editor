@@ -9,7 +9,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:katex_layout/katex_layout.dart'
-    show BoxNode, KatexOptions, TextRunMeasurer, renderNodesToBox;
+    show BoxNode, KatexOptions, TextRunMeasurer;
 import 'package:math_editor_core/math_editor_core.dart'
     show
         IdGenerator,
@@ -203,12 +203,10 @@ class _MathViewState extends State<MathView> with TextRunFonts {
         identical(measureTextRun, _loweredMeasurer)) {
       return cachedRoot;
     }
-    final root = renderNodesToBox(
-      _lowering.lower(
-        document,
-        softWrap: widget.softWrap,
-        decimalSeparator: separator,
-      ),
+    final root = _lowering.render(
+      document,
+      softWrap: widget.softWrap,
+      decimalSeparator: separator,
       options: KatexOptions(
         displayMode: widget.displayMode,
         measureTextRun: measureTextRun,
