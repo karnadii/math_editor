@@ -26,7 +26,7 @@ jobs:
     outputs:
       package: ${{ steps.meta.outputs.package }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Verify tag matches pubspec version
         id: meta
@@ -75,6 +75,12 @@ jobs:
         if: steps.meta.outputs.is_flutter == 'true'
         working-directory: packages/${{ steps.meta.outputs.package }}
         run: flutter test --exclude-tags golden
+
+      - name: Doc and publish dry-run
+        working-directory: packages/${{ steps.meta.outputs.package }}
+        run: |
+          dart doc --dry-run
+          dart pub publish --dry-run
 
   publish:
     name: Publish to pub.dev

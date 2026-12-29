@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   FLUTTER_VERSION: "3.50.2"
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
@@ -50,13 +50,33 @@ jobs:
       - name: Test the example
         working-directory: packages/flutter_math_editor/example
         run: flutter test
+      - name: Doc and publish dry-run (math_editor_core)
+        working-directory: packages/math_editor_core
+        run: |
+          dart doc --dry-run
+          dart pub publish --dry-run
+      - name: Doc and publish dry-run (math_editor_expressions)
+        working-directory: packages/math_editor_expressions
+        run: |
+          dart doc --dry-run
+          dart pub publish --dry-run
+      - name: Doc and publish dry-run (flutter_math_editor)
+        working-directory: packages/flutter_math_editor
+        run: |
+          dart doc --dry-run
+          dart pub publish --dry-run
+      - name: Doc and publish dry-run (flutter_math_editor_keyboard)
+        working-directory: packages/flutter_math_editor_keyboard
+        run: |
+          dart doc --dry-run
+          dart pub publish --dry-run
 
   images:
     # The reference images were made on macOS 15 with an Intel processor.
     runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
@@ -70,10 +90,53 @@ jobs:
       - name: Compare flutter_math_editor_keyboard
         working-directory: packages/flutter_math_editor_keyboard
         run: flutter test --tags golden
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: image-differences
           retention-days: 2
           if-no-files-found: ignore
           path: packages/*/test/**/failures/*.png
+
+  example-web:
+    name: Example and web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Build web demo
+        working-directory: packages/flutter_math_editor/example
+        run: flutter build web --release --wasm --base-href /math_editor/
+      - name: Check the release build
+        working-directory: packages/flutter_math_editor/example
+        run: |
+          test -s build/web/index.html
+          test -s build/web/main.dart.wasm
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: packages/flutter_math_editor/example/build/web
+
+  deploy-pages:
+    name: Deploy web demo
+    needs: [test, images, example-web]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
