@@ -617,10 +617,9 @@ final class LayoutHitMap {
   /// Atom-edge anchors for the nearest-position fallback.
   final List<_CaretAnchor> _anchors = <_CaretAnchor>[];
 
-  /// A tap within this radius of a caret centre selects that caret. The tiny
-  /// tolerance only absorbs global↔local rounding; it is far smaller than the
-  /// distance from a glyph's edge to its centre, so before/after taps inside
-  /// an atom keep their existing traversal-order behaviour.
+  // Inside a glyph, allow only rounding error so a nearby parent caret
+  // cannot steal a script tap. Keep structure boundaries easy to hit in gaps.
+  static const double _gapCaretTapRadius = 2.0;
   static const double _caretTapRadius = 0.5;
 
   /// Caret order built once per layout. Both the `next` links above
@@ -790,7 +789,9 @@ final class LayoutHitMap {
         centerHit = anchor.position;
       }
     }
-    if (centerHit != null && centerDistance <= _caretTapRadius) {
+    final best = hitTest(localPosition, line: line);
+    final radius = best == null ? _gapCaretTapRadius : _caretTapRadius;
+    if (centerHit != null && centerDistance <= radius) {
       return centerHit;
     }
 
@@ -827,13 +828,15 @@ final class LayoutHitMap {
       }
     }
 
-    final best = hitTest(localPosition, line: line);
     if (best != null) {
       if (best.ref.isRoot || best.ref.slotIndex != null) {
         return best.position;
       }
       final midX = best.rect.left + best.rect.width / 2;
-      return (localPosition.dx < midX) != best.rtl
+      final inBeforeHalf = best.rtl
+          ? localPosition.dx >= midX
+          : localPosition.dx <= midX;
+      return inBeforeHalf
           ? best.position
           : _next[best.position] ?? best.position;
     }
