@@ -1,0 +1,106 @@
+name: flutter_math_editor
+description: A math editor for Flutter. Edit and show formulas with a caret, selection, LaTeX and spoken math.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor
+issue_tracker: https://github.com/karnadii/math_editor/issues
+topics:
+  - math
+  - latex
+  - editor
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  katex_layout: ^0.1.0
+  math_editor_core: 0.1.0
+  meta: ^1.18.3
+  collection: ^1.19.1
+
+dev_dependencies:
+  coverage: ^1.16.1
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  checks: ^0.4.0
+
+flutter:
+  uses-material-design: true
+  # The verbatim SIL Open Font License for the bundled KaTeX fonts. It is
+  # loaded at runtime (see lib/src/license_registration.dart) and registered
+  # with LicenseRegistry so showLicensePage lists it.
+  # Package assets are namespaced automatically: the asset key is
+  # packages/flutter_math_editor/fonts/OFL.txt.
+  assets:
+    - fonts/OFL.txt
+  # KaTeX glyph fonts (SIL OFL), copied verbatim from the upstream `katex`
+  # package. Each font FILE gets its own family (the filename stem) because
+  # KaTeX's italic/bold files bake the slant and weight into the outlines;
+  # requesting FontStyle.italic or FontWeight.w700 would make Skia synthesize
+  # a second slant/bold. Resolve them with package: 'flutter_math_editor'.
+  fonts:
+    - family: KaTeX_Main-Regular
+      fonts:
+        - asset: fonts/KaTeX_Main-Regular.ttf
+    - family: KaTeX_Main-Bold
+      fonts:
+        - asset: fonts/KaTeX_Main-Bold.ttf
+    - family: KaTeX_Main-Italic
+      fonts:
+        - asset: fonts/KaTeX_Main-Italic.ttf
+    - family: KaTeX_Main-BoldItalic
+      fonts:
+        - asset: fonts/KaTeX_Main-BoldItalic.ttf
+    - family: KaTeX_Math-Italic
+      fonts:
+        - asset: fonts/KaTeX_Math-Italic.ttf
+    - family: KaTeX_Math-BoldItalic
+      fonts:
+        - asset: fonts/KaTeX_Math-BoldItalic.ttf
+    - family: KaTeX_AMS-Regular
+      fonts:
+        - asset: fonts/KaTeX_AMS-Regular.ttf
+    - family: KaTeX_Size1-Regular
+      fonts:
+        - asset: fonts/KaTeX_Size1-Regular.ttf
+    - family: KaTeX_Size2-Regular
+      fonts:
+        - asset: fonts/KaTeX_Size2-Regular.ttf
+    - family: KaTeX_Size3-Regular
+      fonts:
+        - asset: fonts/KaTeX_Size3-Regular.ttf
+    - family: KaTeX_Size4-Regular
+      fonts:
+        - asset: fonts/KaTeX_Size4-Regular.ttf
+    - family: KaTeX_Caligraphic-Regular
+      fonts:
+        - asset: fonts/KaTeX_Caligraphic-Regular.ttf
+    - family: KaTeX_Caligraphic-Bold
+      fonts:
+        - asset: fonts/KaTeX_Caligraphic-Bold.ttf
+    - family: KaTeX_Fraktur-Regular
+      fonts:
+        - asset: fonts/KaTeX_Fraktur-Regular.ttf
+    - family: KaTeX_Fraktur-Bold
+      fonts:
+        - asset: fonts/KaTeX_Fraktur-Bold.ttf
+    - family: KaTeX_SansSerif-Regular
+      fonts:
+        - asset: fonts/KaTeX_SansSerif-Regular.ttf
+    - family: KaTeX_SansSerif-Bold
+      fonts:
+        - asset: fonts/KaTeX_SansSerif-Bold.ttf
+    - family: KaTeX_SansSerif-Italic
+      fonts:
+        - asset: fonts/KaTeX_SansSerif-Italic.ttf
+    - family: KaTeX_Script-Regular
+      fonts:
+        - asset: fonts/KaTeX_Script-Regular.ttf
+    - family: KaTeX_Typewriter-Regular
+      fonts:
+        - asset: fonts/KaTeX_Typewriter-Regular.ttf

@@ -1,0 +1,830 @@
+{
+  "entries": [
+    {
+      "name": "algebra-linear",
+      "latex": "2x+1",
+      "entryPoint": "expression",
+      "expected": [
+        "Add",
+        [
+          "Multiply",
+          2,
+          "x"
+        ],
+        1
+      ]
+    },
+    {
+      "name": "algebra-product",
+      "latex": "(x+1)(x-1)",
+      "entryPoint": "expression",
+      "expected": [
+        "Multiply",
+        [
+          "Add",
+          "x",
+          1
+        ],
+        [
+          "Subtract",
+          "x",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "algebra-fraction",
+      "latex": "\\frac{x+1}{x-1}",
+      "entryPoint": "expression",
+      "expected": [
+        "Divide",
+        [
+          "Add",
+          "x",
+          1
+        ],
+        [
+          "Subtract",
+          "x",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "algebra-power",
+      "latex": "x^2-4",
+      "entryPoint": "expression",
+      "expected": [
+        "Subtract",
+        [
+          "Power",
+          "x",
+          2
+        ],
+        4
+      ]
+    },
+    {
+      "name": "algebra-root",
+      "latex": "\\sqrt{x^2+1}",
+      "entryPoint": "expression",
+      "expected": [
+        "Sqrt",
+        [
+          "Add",
+          [
+            "Power",
+            "x",
+            2
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "name": "algebra-abs",
+      "latex": "\\left|x-1\\right|",
+      "entryPoint": "expression",
+      "expected": [
+        "Abs",
+        [
+          "Subtract",
+          "x",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "algebra-factorial",
+      "latex": "3!",
+      "entryPoint": "expression",
+      "expected": [
+        "Factorial",
+        3
+      ]
+    },
+    {
+      "name": "algebra-decimal",
+      "latex": "1.5x",
+      "entryPoint": "expression",
+      "expected": [
+        "Multiply",
+        1.5,
+        "x"
+      ]
+    },
+    {
+      "name": "algebra-circle",
+      "latex": "\\pi r^2",
+      "entryPoint": "expression",
+      "expected": [
+        "Multiply",
+        "pi",
+        [
+          "Power",
+          "r",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "trig-sin",
+      "latex": "\\sin x",
+      "entryPoint": "expression",
+      "expected": [
+        "Sin",
+        "x"
+      ]
+    },
+    {
+      "name": "trig-cos",
+      "latex": "\\cos(2x)",
+      "entryPoint": "expression",
+      "expected": [
+        "Cos",
+        [
+          "Multiply",
+          2,
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "trig-tan-squared",
+      "latex": "\\tan x^2",
+      "entryPoint": "expression",
+      "expected": [
+        "Tan",
+        [
+          "Power",
+          "x",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "trig-sin-squared",
+      "latex": "\\sin^2 x",
+      "entryPoint": "expression",
+      "expected": [
+        "Power",
+        [
+          "Sin",
+          "x"
+        ],
+        2
+      ]
+    },
+    {
+      "name": "trig-arcsin",
+      "latex": "\\arcsin x",
+      "entryPoint": "expression",
+      "expected": [
+        "Asin",
+        "x"
+      ]
+    },
+    {
+      "name": "trig-sec",
+      "latex": "\\sec x",
+      "entryPoint": "expression",
+      "expected": [
+        "Sec",
+        "x"
+      ]
+    },
+    {
+      "name": "trig-hyperbolic",
+      "latex": "\\sinh x",
+      "entryPoint": "expression",
+      "expected": [
+        "Sinh",
+        "x"
+      ]
+    },
+    {
+      "name": "log-base",
+      "latex": "\\log_2(x)",
+      "entryPoint": "expression",
+      "expected": [
+        "Log",
+        2,
+        "x"
+      ]
+    },
+    {
+      "name": "log-common",
+      "latex": "\\log x",
+      "entryPoint": "expression",
+      "expected": [
+        "Log",
+        10,
+        "x"
+      ]
+    },
+    {
+      "name": "ln",
+      "latex": "\\ln x",
+      "entryPoint": "expression",
+      "expected": [
+        "Ln",
+        "x"
+      ]
+    },
+    {
+      "name": "exp",
+      "latex": "\\exp x",
+      "entryPoint": "expression",
+      "expected": [
+        "Exp",
+        "x"
+      ]
+    },
+    {
+      "name": "typed-sqrt",
+      "latex": "\\sqrt{2}",
+      "entryPoint": "expression",
+      "expected": [
+        "Sqrt",
+        2
+      ]
+    },
+    {
+      "name": "typed-pi",
+      "latex": "\\pi",
+      "entryPoint": "expression",
+      "expected": "pi"
+    },
+    {
+      "name": "typed-alpha",
+      "latex": "\\alpha",
+      "entryPoint": "expression",
+      "expected": "alpha"
+    },
+    {
+      "name": "typed-theta",
+      "latex": "\\theta",
+      "entryPoint": "expression",
+      "expected": "theta"
+    },
+    {
+      "name": "typed-epsilon",
+      "latex": "\\epsilon",
+      "entryPoint": "expression",
+      "expected": "epsilon"
+    },
+    {
+      "name": "typed-psi",
+      "latex": "\\psi",
+      "entryPoint": "expression",
+      "expected": "psi"
+    },
+    {
+      "name": "typed-eta",
+      "latex": "\\eta",
+      "entryPoint": "expression",
+      "expected": "eta"
+    },
+    {
+      "name": "typed-varpi",
+      "latex": "\\varpi",
+      "entryPoint": "expression",
+      "expected": "varpi"
+    },
+    {
+      "name": "calc-sum",
+      "latex": "\\sum_{i=1}^{n} i^2",
+      "entryPoint": "expression",
+      "expected": [
+        "Sum",
+        [
+          "Power",
+          "i",
+          2
+        ],
+        "i",
+        1,
+        "n"
+      ]
+    },
+    {
+      "name": "calc-product",
+      "latex": "\\prod_{i=1}^n i",
+      "entryPoint": "expression",
+      "expected": [
+        "Product",
+        "i",
+        "i",
+        1,
+        "n"
+      ]
+    },
+    {
+      "name": "calc-integral",
+      "latex": "\\int_0^1 x^2 dx",
+      "entryPoint": "expression",
+      "expected": [
+        "Integral",
+        [
+          "Power",
+          "x",
+          2
+        ],
+        "x",
+        0,
+        1
+      ]
+    },
+    {
+      "name": "calc-limit",
+      "latex": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+      "entryPoint": "expression",
+      "expected": [
+        "Limit",
+        [
+          "Divide",
+          [
+            "Sin",
+            "x"
+          ],
+          "x"
+        ],
+        "x",
+        0,
+        "both"
+      ]
+    },
+    {
+      "name": "calc-derivative",
+      "latex": "\\frac{d}{dx} x^2",
+      "entryPoint": "expression",
+      "expected": [
+        "Derivative",
+        [
+          "Power",
+          "x",
+          2
+        ],
+        "x"
+      ]
+    },
+    {
+      "name": "inequality-equation",
+      "latex": "y=x^2",
+      "entryPoint": "auto",
+      "expected": [
+        "Equal",
+        "y",
+        [
+          "Power",
+          "x",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "inequality-chain",
+      "latex": "a<b\\le c",
+      "entryPoint": "auto",
+      "expected": [
+        "RelationChain",
+        [
+          "<",
+          "\\le"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "inequality-ge",
+      "latex": "x\\ge 0",
+      "entryPoint": "auto",
+      "expected": [
+        "GreaterEqual",
+        "x",
+        0
+      ]
+    },
+    {
+      "name": "piecewise",
+      "latex": "\\begin{cases} x & x>0 \\\\ -x & x\\le 0 \\end{cases}",
+      "entryPoint": "auto",
+      "expected": [
+        "Piecewise",
+        [
+          "Branch",
+          "x",
+          [
+            "Greater",
+            "x",
+            0
+          ]
+        ],
+        [
+          "Branch",
+          [
+            "Negate",
+            "x"
+          ],
+          [
+            "LessEqual",
+            "x",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "point",
+      "latex": "\\left(1,2\\right)",
+      "entryPoint": "auto",
+      "expected": [
+        "Point",
+        1,
+        2
+      ]
+    },
+    {
+      "name": "list",
+      "latex": "[1,2,3]",
+      "entryPoint": "auto",
+      "expected": [
+        "List",
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "list-points",
+      "latex": "[(1,2),(3,4)]",
+      "entryPoint": "auto",
+      "expected": [
+        "List",
+        [
+          "PointExpression",
+          1,
+          2
+        ],
+        [
+          "PointExpression",
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "definition",
+      "latex": "f(x)=x^2",
+      "entryPoint": "auto",
+      "userFunctionNames": [
+        "f"
+      ],
+      "expected": [
+        "Function",
+        "f",
+        [
+          "x"
+        ],
+        [
+          "Power",
+          "x",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "call",
+      "latex": "f(x)",
+      "entryPoint": "expression",
+      "knownFunctions": [
+        "f"
+      ],
+      "expected": [
+        "Call",
+        "f",
+        "x"
+      ]
+    },
+    {
+      "name": "paste-desmos-sin",
+      "source": "desmos",
+      "raw": "y=\\sin\\left(x\\right)",
+      "expected": [
+        "Equal",
+        "y",
+        [
+          "Sin",
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "paste-desmos-fraction",
+      "source": "desmos",
+      "raw": "y=\\frac{1}{2\\ \\sqrt{\\left(x\\right)+\\pi}}",
+      "expected": [
+        "Equal",
+        "y",
+        [
+          "Divide",
+          1,
+          [
+            "Multiply",
+            2,
+            [
+              "Sqrt",
+              [
+                "Add",
+                "x",
+                "pi"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "paste-geogebra-circle",
+      "source": "geogebra",
+      "raw": "eq1: x\u00b2 + y\u00b2 = 9",
+      "expected": [
+        "Equal",
+        [
+          "Add",
+          [
+            "Power",
+            "x",
+            2
+          ],
+          [
+            "Power",
+            "y",
+            2
+          ]
+        ],
+        9
+      ]
+    },
+    {
+      "name": "paste-geogebra-sin",
+      "entryPoint": "auto",
+      "expected": [
+        "Equal",
+        "y",
+        [
+          "Sin",
+          "x"
+        ]
+      ],
+      "source": "geogebra",
+      "raw": "f: y = sin(x)"
+    },
+    {
+      "name": "unbalanced-open",
+      "latex": "(x+1",
+      "entryPoint": "expression",
+      "error": "unmatchedDelimiter",
+      "errorNodeValue": "("
+    },
+    {
+      "name": "unbalanced-close",
+      "latex": "x+1)",
+      "entryPoint": "expression",
+      "error": "unmatchedDelimiter",
+      "errorNodeValue": ")"
+    },
+    {
+      "name": "raw-text",
+      "latex": "\\text{hello}",
+      "entryPoint": "expression",
+      "error": "unsupportedConstruct",
+      "errorNode": {
+        "type": "TextNode"
+      }
+    },
+    {
+      "name": "chemistry",
+      "latex": "\\ce{H2O}",
+      "entryPoint": "expression",
+      "error": "unsupportedConstruct",
+      "errorNode": {
+        "type": "ChemistryNode"
+      }
+    },
+    {
+      "name": "unknown-function",
+      "latex": "\\operatorname{foo}(x)",
+      "entryPoint": "expression",
+      "error": "unknownFunction",
+      "errorNodeValue": "foo"
+    },
+    {
+      "name": "plus-minus",
+      "latex": "a\\pm b",
+      "entryPoint": "expression",
+      "error": "unsupportedOperator",
+      "errorNodeValue": "\\pm"
+    },
+    {
+      "name": "implicit-off",
+      "latex": "2x",
+      "entryPoint": "expression",
+      "implicitMultiplication": false,
+      "error": "implicitMultiplicationDisabled",
+      "errorNodeValue": "x"
+    },
+    {
+      "name": "calc-limit-right",
+      "latex": "\\lim_{x \\to 0^+} \\frac{\\sin x}{x}",
+      "expected": [
+        "Expression",
+        [
+          "Limit",
+          [
+            "Divide",
+            [
+              "Sin",
+              "x"
+            ],
+            "x"
+          ],
+          "x",
+          0,
+          "right"
+        ]
+      ]
+    },
+    {
+      "name": "call-delimiter",
+      "latex": "f\\left(x\\right)",
+      "knownFunctions": [
+        "f"
+      ],
+      "expected": [
+        "Expression",
+        [
+          "Call",
+          "f",
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "definition-delimiter",
+      "latex": "f\\left(x\\right)=x^{2}",
+      "userFunctionNames": [
+        "f"
+      ],
+      "expected": [
+        "Function",
+        "f",
+        [
+          "x"
+        ],
+        [
+          "Power",
+          "x",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "typed-call",
+      "input": "typed",
+      "raw": "f(x)",
+      "knownFunctions": [
+        "f"
+      ],
+      "expected": [
+        "Expression",
+        [
+          "Call",
+          "f",
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "typed-definition",
+      "input": "typed",
+      "raw": "f(x)=x^2",
+      "userFunctionNames": [
+        "f"
+      ],
+      "expected": [
+        "Function",
+        "f",
+        [
+          "x"
+        ],
+        [
+          "Power",
+          "x",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "script-call-delimiter",
+      "latex": "\\sin\\left(x\\right)^2",
+      "expected": [
+        "Expression",
+        [
+          "Power",
+          [
+            "Sin",
+            "x"
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "name": "paste-desmos-mod",
+      "source": "desmos",
+      "raw": "y=\\operatorname{mod}\\left(x,3\\right)",
+      "expected": [
+        "Equal",
+        "y",
+        [
+          "Modulo",
+          "x",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "paste-geogebra-multirow",
+      "source": "geogebra",
+      "raw": "eq1: x\u00b2 + y\u00b2 = 9\nf: y = sin(x)",
+      "expected": [
+        "Equal",
+        [
+          "Add",
+          [
+            "Power",
+            "x",
+            2
+          ],
+          [
+            "Power",
+            "y",
+            2
+          ]
+        ],
+        9
+      ]
+    },
+    {
+      "name": "error-unary-plus",
+      "latex": "+",
+      "error": "missingOperand",
+      "errorNodeValue": "+"
+    },
+    {
+      "name": "error-function-sign",
+      "latex": "\\sin + 1",
+      "error": "missingFunctionArgument",
+      "errorNodeValue": "sin"
+    },
+    {
+      "name": "error-call-arity",
+      "latex": "\\sin\\left(1,2\\right)",
+      "error": "invalidFunctionArgument",
+      "errorNode": {
+        "type": "DelimiterNode"
+      }
+    },
+    {
+      "name": "error-derivative-body",
+      "latex": "\\frac{d}{dx} + x",
+      "error": "missingDerivativeBody",
+      "errorNode": {
+        "type": "FractionNode"
+      }
+    },
+    {
+      "name": "paste-desmos-similar",
+      "source": "desmos",
+      "raw": "y\\sim2x+1",
+      "expected": [
+        "Similar",
+        "y",
+        [
+          "Add",
+          [
+            "Multiply",
+            2,
+            "x"
+          ],
+          1
+        ]
+      ]
+    }
+  ]
+}

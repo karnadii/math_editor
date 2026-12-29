@@ -1,0 +1,4718 @@
+{
+  "360x640_1x|123": {
+    "keys": {
+      "123.lparen": {
+        "rect": {
+          "left": 6.0,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.rparen": {
+        "rect": {
+          "left": 42.9,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-7": {
+        "rect": {
+          "left": 90.8,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-8": {
+        "rect": {
+          "left": 127.7,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-9": {
+        "rect": {
+          "left": 164.6,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.divide": {
+        "rect": {
+          "left": 201.4,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "123.fraction": {
+        "rect": {
+          "left": 249.4,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "123.sqrt": {
+        "rect": {
+          "left": 286.3,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "123.pi": {
+        "rect": {
+          "left": 323.1,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.x": {
+        "rect": {
+          "left": 6.0,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.y": {
+        "rect": {
+          "left": 42.9,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-4": {
+        "rect": {
+          "left": 90.8,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-5": {
+        "rect": {
+          "left": 127.7,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-6": {
+        "rect": {
+          "left": 164.6,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.times": {
+        "rect": {
+          "left": 201.4,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.square": {
+        "rect": {
+          "left": 249.4,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "123.power": {
+        "rect": {
+          "left": 286.3,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "123.abs": {
+        "rect": {
+          "left": 323.1,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "123.comma": {
+        "rect": {
+          "left": 6.0,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.equals": {
+        "rect": {
+          "left": 42.9,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-1": {
+        "rect": {
+          "left": 90.8,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-2": {
+        "rect": {
+          "left": 127.7,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-3": {
+        "rect": {
+          "left": 164.6,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.minus": {
+        "rect": {
+          "left": 201.4,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "123.up": {
+        "rect": {
+          "left": 249.4,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.down": {
+        "rect": {
+          "left": 286.3,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.backspace": {
+        "rect": {
+          "left": 323.1,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.page-abc": {
+        "rect": {
+          "left": 6.0,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "123.page-fx": {
+        "rect": {
+          "left": 42.9,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.text": {
+        "rect": {
+          "left": 90.8,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "123.digit-0": {
+        "rect": {
+          "left": 127.7,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffedebf2"
+      },
+      "123.dot": {
+        "rect": {
+          "left": 164.6,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.plus": {
+        "rect": {
+          "left": 201.4,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.left": {
+        "rect": {
+          "left": 249.4,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.right": {
+        "rect": {
+          "left": 286.3,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "123.enter": {
+        "rect": {
+          "left": 323.1,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 40.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 44.0,
+      "width": 360.0,
+      "height": 200.0
+    },
+    "keyboardHeight": 247.0,
+    "tabIndex": 0
+  },
+  "360x640_1x|fx": {
+    "keys": {
+      "fx.sin": {
+        "rect": {
+          "left": 6.0,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.cos": {
+        "rect": {
+          "left": 42.9,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.tan": {
+        "rect": {
+          "left": 79.8,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.sum": {
+        "rect": {
+          "left": 127.7,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 20.0,
+        "fill": "#ffffffff"
+      },
+      "fx.integral": {
+        "rect": {
+          "left": 164.6,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 20.0,
+        "fill": "#ffffffff"
+      },
+      "fx.product": {
+        "rect": {
+          "left": 201.4,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 20.0,
+        "fill": "#ffffffff"
+      },
+      "fx.pmatrix": {
+        "rect": {
+          "left": 249.4,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 10.5,
+        "fill": "#ffffffff"
+      },
+      "fx.bmatrix": {
+        "rect": {
+          "left": 286.3,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 10.5,
+        "fill": "#ffffffff"
+      },
+      "fx.cases": {
+        "rect": {
+          "left": 323.1,
+          "top": 47.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.5,
+        "fill": "#ffffffff"
+      },
+      "fx.arcsin": {
+        "rect": {
+          "left": 6.0,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.arccos": {
+        "rect": {
+          "left": 42.9,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.arctan": {
+        "rect": {
+          "left": 79.8,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.limit": {
+        "rect": {
+          "left": 127.7,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.to": {
+        "rect": {
+          "left": 164.6,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "fx.infinity": {
+        "rect": {
+          "left": 201.4,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "fx.floor": {
+        "rect": {
+          "left": 249.4,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "fx.row-remove": {
+        "rect": {
+          "left": 286.3,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 14.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.col-remove": {
+        "rect": {
+          "left": 323.1,
+          "top": 97.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 14.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.log": {
+        "rect": {
+          "left": 6.0,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.ln": {
+        "rect": {
+          "left": 42.9,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.exp": {
+        "rect": {
+          "left": 79.8,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.partial": {
+        "rect": {
+          "left": 127.7,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "fx.nabla": {
+        "rect": {
+          "left": 164.6,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "fx.command": {
+        "rect": {
+          "left": 201.4,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.up": {
+        "rect": {
+          "left": 249.4,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.down": {
+        "rect": {
+          "left": 286.3,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.backspace": {
+        "rect": {
+          "left": 323.1,
+          "top": 147.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-abc": {
+        "rect": {
+          "left": 42.9,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.text": {
+        "rect": {
+          "left": 79.8,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.lparen": {
+        "rect": {
+          "left": 127.7,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "fx.power": {
+        "rect": {
+          "left": 164.6,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "fx.tab": {
+        "rect": {
+          "left": 201.4,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.left": {
+        "rect": {
+          "left": 249.4,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.right": {
+        "rect": {
+          "left": 286.3,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.enter": {
+        "rect": {
+          "left": 323.1,
+          "top": 197.0,
+          "width": 30.9,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 40.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 44.0,
+      "width": 360.0,
+      "height": 200.0
+    },
+    "keyboardHeight": 247.0,
+    "tabIndex": 1
+  },
+  "360x640_1x|abc": {
+    "keys": {
+      "abc.q": {
+        "rect": {
+          "left": 6.0,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.w": {
+        "rect": {
+          "left": 41.4,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.e": {
+        "rect": {
+          "left": 76.8,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.r": {
+        "rect": {
+          "left": 112.2,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.t": {
+        "rect": {
+          "left": 147.6,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.y": {
+        "rect": {
+          "left": 183.0,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.u": {
+        "rect": {
+          "left": 218.4,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.i": {
+        "rect": {
+          "left": 253.8,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.o": {
+        "rect": {
+          "left": 289.2,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.p": {
+        "rect": {
+          "left": 324.6,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.a": {
+        "rect": {
+          "left": 6.0,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.s": {
+        "rect": {
+          "left": 41.4,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.d": {
+        "rect": {
+          "left": 76.8,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.f": {
+        "rect": {
+          "left": 112.2,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.g": {
+        "rect": {
+          "left": 147.6,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.h": {
+        "rect": {
+          "left": 183.0,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.j": {
+        "rect": {
+          "left": 218.4,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.k": {
+        "rect": {
+          "left": 253.8,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.l": {
+        "rect": {
+          "left": 289.2,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.page-greek": {
+        "rect": {
+          "left": 324.6,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.shift": {
+        "rect": {
+          "left": 6.0,
+          "top": 147.0,
+          "width": 47.1,
+          "height": 44.0
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.z": {
+        "rect": {
+          "left": 59.1,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.x": {
+        "rect": {
+          "left": 94.5,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.c": {
+        "rect": {
+          "left": 129.9,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.v": {
+        "rect": {
+          "left": 165.3,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.b": {
+        "rect": {
+          "left": 200.7,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.n": {
+        "rect": {
+          "left": 236.1,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.m": {
+        "rect": {
+          "left": 271.5,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.backspace": {
+        "rect": {
+          "left": 306.9,
+          "top": 147.0,
+          "width": 47.1,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-fx": {
+        "rect": {
+          "left": 41.4,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.text": {
+        "rect": {
+          "left": 76.8,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.lparen": {
+        "rect": {
+          "left": 112.2,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.power": {
+        "rect": {
+          "left": 147.6,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "abc.plus": {
+        "rect": {
+          "left": 183.0,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.equals": {
+        "rect": {
+          "left": 218.4,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.left": {
+        "rect": {
+          "left": 253.8,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.right": {
+        "rect": {
+          "left": 289.2,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.enter": {
+        "rect": {
+          "left": 324.6,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 40.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 44.0,
+      "width": 360.0,
+      "height": 200.0
+    },
+    "keyboardHeight": 247.0,
+    "tabIndex": 2
+  },
+  "360x640_1x|greek": {
+    "keys": {
+      "greek.theta": {
+        "rect": {
+          "left": 6.0,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omega": {
+        "rect": {
+          "left": 41.4,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.epsilon": {
+        "rect": {
+          "left": 76.8,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.rho": {
+        "rect": {
+          "left": 112.2,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.tau": {
+        "rect": {
+          "left": 147.6,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.psi": {
+        "rect": {
+          "left": 183.0,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.upsilon": {
+        "rect": {
+          "left": 218.4,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.iota": {
+        "rect": {
+          "left": 253.8,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omicron": {
+        "rect": {
+          "left": 289.2,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.pi": {
+        "rect": {
+          "left": 324.6,
+          "top": 47.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.alpha": {
+        "rect": {
+          "left": 6.0,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.sigma": {
+        "rect": {
+          "left": 41.4,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.delta": {
+        "rect": {
+          "left": 76.8,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.phi": {
+        "rect": {
+          "left": 112.2,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.gamma": {
+        "rect": {
+          "left": 147.6,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.eta": {
+        "rect": {
+          "left": 183.0,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.xi": {
+        "rect": {
+          "left": 218.4,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.kappa": {
+        "rect": {
+          "left": 253.8,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.lambda": {
+        "rect": {
+          "left": 289.2,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.page-abc": {
+        "rect": {
+          "left": 324.6,
+          "top": 97.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.shift": {
+        "rect": {
+          "left": 6.0,
+          "top": 147.0,
+          "width": 47.1,
+          "height": 44.0
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.zeta": {
+        "rect": {
+          "left": 59.1,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.chi": {
+        "rect": {
+          "left": 94.5,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varphi": {
+        "rect": {
+          "left": 129.9,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varepsilon": {
+        "rect": {
+          "left": 165.3,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.beta": {
+        "rect": {
+          "left": 200.7,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.nu": {
+        "rect": {
+          "left": 236.1,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.mu": {
+        "rect": {
+          "left": 271.5,
+          "top": 147.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffffffff"
+      },
+      "greek.backspace": {
+        "rect": {
+          "left": 306.9,
+          "top": 147.0,
+          "width": 47.1,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-fx": {
+        "rect": {
+          "left": 41.4,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.text": {
+        "rect": {
+          "left": 76.8,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.lparen": {
+        "rect": {
+          "left": 112.2,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.power": {
+        "rect": {
+          "left": 147.6,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 27.0,
+        "fill": "#ffffffff"
+      },
+      "greek.plus": {
+        "rect": {
+          "left": 183.0,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.equals": {
+        "rect": {
+          "left": 218.4,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.left": {
+        "rect": {
+          "left": 253.8,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.right": {
+        "rect": {
+          "left": 289.2,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.enter": {
+        "rect": {
+          "left": 324.6,
+          "top": 197.0,
+          "width": 29.4,
+          "height": 44.0
+        },
+        "fontSize": 22.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 40.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 44.0,
+      "width": 360.0,
+      "height": 200.0
+    },
+    "keyboardHeight": 247.0,
+    "tabIndex": 3
+  },
+  "360x640_2x|123": {
+    "keys": {
+      "123.lparen": {
+        "rect": {
+          "left": 6.0,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.rparen": {
+        "rect": {
+          "left": 42.9,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-7": {
+        "rect": {
+          "left": 90.8,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-8": {
+        "rect": {
+          "left": 127.7,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-9": {
+        "rect": {
+          "left": 164.6,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.divide": {
+        "rect": {
+          "left": 201.4,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "123.fraction": {
+        "rect": {
+          "left": 249.4,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "123.sqrt": {
+        "rect": {
+          "left": 286.3,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "123.pi": {
+        "rect": {
+          "left": 323.1,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.x": {
+        "rect": {
+          "left": 6.0,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.y": {
+        "rect": {
+          "left": 42.9,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-4": {
+        "rect": {
+          "left": 90.8,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-5": {
+        "rect": {
+          "left": 127.7,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-6": {
+        "rect": {
+          "left": 164.6,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.times": {
+        "rect": {
+          "left": 201.4,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.square": {
+        "rect": {
+          "left": 249.4,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "123.power": {
+        "rect": {
+          "left": 286.3,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "123.abs": {
+        "rect": {
+          "left": 323.1,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "123.comma": {
+        "rect": {
+          "left": 6.0,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.equals": {
+        "rect": {
+          "left": 42.9,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-1": {
+        "rect": {
+          "left": 90.8,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-2": {
+        "rect": {
+          "left": 127.7,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-3": {
+        "rect": {
+          "left": 164.6,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.minus": {
+        "rect": {
+          "left": 201.4,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "123.up": {
+        "rect": {
+          "left": 249.4,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.down": {
+        "rect": {
+          "left": 286.3,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.backspace": {
+        "rect": {
+          "left": 323.1,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.page-abc": {
+        "rect": {
+          "left": 6.0,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "123.page-fx": {
+        "rect": {
+          "left": 42.9,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.text": {
+        "rect": {
+          "left": 90.8,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "123.digit-0": {
+        "rect": {
+          "left": 127.7,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffedebf2"
+      },
+      "123.dot": {
+        "rect": {
+          "left": 164.6,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.plus": {
+        "rect": {
+          "left": 201.4,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "123.left": {
+        "rect": {
+          "left": 249.4,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.right": {
+        "rect": {
+          "left": 286.3,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "123.enter": {
+        "rect": {
+          "left": 323.1,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 60.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 64.0,
+      "width": 360.0,
+      "height": 253.0
+    },
+    "keyboardHeight": 320.0,
+    "tabIndex": 0
+  },
+  "360x640_2x|fx": {
+    "keys": {
+      "fx.sin": {
+        "rect": {
+          "left": 6.0,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.cos": {
+        "rect": {
+          "left": 42.9,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.tan": {
+        "rect": {
+          "left": 79.8,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.sum": {
+        "rect": {
+          "left": 127.7,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 40.0,
+        "fill": "#ffffffff"
+      },
+      "fx.integral": {
+        "rect": {
+          "left": 164.6,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 40.0,
+        "fill": "#ffffffff"
+      },
+      "fx.product": {
+        "rect": {
+          "left": 201.4,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 40.0,
+        "fill": "#ffffffff"
+      },
+      "fx.pmatrix": {
+        "rect": {
+          "left": 249.4,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 21.0,
+        "fill": "#ffffffff"
+      },
+      "fx.bmatrix": {
+        "rect": {
+          "left": 286.3,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 21.0,
+        "fill": "#ffffffff"
+      },
+      "fx.cases": {
+        "rect": {
+          "left": 323.1,
+          "top": 67.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 17.0,
+        "fill": "#ffffffff"
+      },
+      "fx.arcsin": {
+        "rect": {
+          "left": 6.0,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.arccos": {
+        "rect": {
+          "left": 42.9,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.arctan": {
+        "rect": {
+          "left": 79.8,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.limit": {
+        "rect": {
+          "left": 127.7,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.to": {
+        "rect": {
+          "left": 164.6,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "fx.infinity": {
+        "rect": {
+          "left": 201.4,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "fx.floor": {
+        "rect": {
+          "left": 249.4,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "fx.row-remove": {
+        "rect": {
+          "left": 286.3,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 28.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.col-remove": {
+        "rect": {
+          "left": 323.1,
+          "top": 142.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 28.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.log": {
+        "rect": {
+          "left": 6.0,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.ln": {
+        "rect": {
+          "left": 42.9,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.exp": {
+        "rect": {
+          "left": 79.8,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffffffff"
+      },
+      "fx.partial": {
+        "rect": {
+          "left": 127.7,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "fx.nabla": {
+        "rect": {
+          "left": 164.6,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "fx.command": {
+        "rect": {
+          "left": 201.4,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.up": {
+        "rect": {
+          "left": 249.4,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.down": {
+        "rect": {
+          "left": 286.3,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.backspace": {
+        "rect": {
+          "left": 323.1,
+          "top": 170.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-abc": {
+        "rect": {
+          "left": 42.9,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.text": {
+        "rect": {
+          "left": 79.8,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.lparen": {
+        "rect": {
+          "left": 127.7,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "fx.power": {
+        "rect": {
+          "left": 164.6,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "fx.tab": {
+        "rect": {
+          "left": 201.4,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.left": {
+        "rect": {
+          "left": 249.4,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.right": {
+        "rect": {
+          "left": 286.3,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "fx.enter": {
+        "rect": {
+          "left": 323.1,
+          "top": 245.0,
+          "width": 30.9,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 60.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 64.0,
+      "width": 360.0,
+      "height": 253.0
+    },
+    "keyboardHeight": 320.0,
+    "tabIndex": 1
+  },
+  "360x640_2x|abc": {
+    "keys": {
+      "abc.q": {
+        "rect": {
+          "left": 6.0,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.w": {
+        "rect": {
+          "left": 41.4,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.e": {
+        "rect": {
+          "left": 76.8,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.r": {
+        "rect": {
+          "left": 112.2,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.t": {
+        "rect": {
+          "left": 147.6,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.y": {
+        "rect": {
+          "left": 183.0,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.u": {
+        "rect": {
+          "left": 218.4,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.i": {
+        "rect": {
+          "left": 253.8,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.o": {
+        "rect": {
+          "left": 289.2,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.p": {
+        "rect": {
+          "left": 324.6,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.a": {
+        "rect": {
+          "left": 6.0,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.s": {
+        "rect": {
+          "left": 41.4,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.d": {
+        "rect": {
+          "left": 76.8,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.f": {
+        "rect": {
+          "left": 112.2,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.g": {
+        "rect": {
+          "left": 147.6,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.h": {
+        "rect": {
+          "left": 183.0,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.j": {
+        "rect": {
+          "left": 218.4,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.k": {
+        "rect": {
+          "left": 253.8,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.l": {
+        "rect": {
+          "left": 289.2,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.page-greek": {
+        "rect": {
+          "left": 324.6,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.shift": {
+        "rect": {
+          "left": 6.0,
+          "top": 170.0,
+          "width": 47.1,
+          "height": 69.0
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.z": {
+        "rect": {
+          "left": 59.1,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.x": {
+        "rect": {
+          "left": 94.5,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.c": {
+        "rect": {
+          "left": 129.9,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.v": {
+        "rect": {
+          "left": 165.3,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.b": {
+        "rect": {
+          "left": 200.7,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.n": {
+        "rect": {
+          "left": 236.1,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.m": {
+        "rect": {
+          "left": 271.5,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.backspace": {
+        "rect": {
+          "left": 306.9,
+          "top": 170.0,
+          "width": 47.1,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-fx": {
+        "rect": {
+          "left": 41.4,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.text": {
+        "rect": {
+          "left": 76.8,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.lparen": {
+        "rect": {
+          "left": 112.2,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.power": {
+        "rect": {
+          "left": 147.6,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "abc.plus": {
+        "rect": {
+          "left": 183.0,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.equals": {
+        "rect": {
+          "left": 218.4,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "abc.left": {
+        "rect": {
+          "left": 253.8,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.right": {
+        "rect": {
+          "left": 289.2,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.enter": {
+        "rect": {
+          "left": 324.6,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 60.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 64.0,
+      "width": 360.0,
+      "height": 253.0
+    },
+    "keyboardHeight": 320.0,
+    "tabIndex": 2
+  },
+  "360x640_2x|greek": {
+    "keys": {
+      "greek.theta": {
+        "rect": {
+          "left": 6.0,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omega": {
+        "rect": {
+          "left": 41.4,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.epsilon": {
+        "rect": {
+          "left": 76.8,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.rho": {
+        "rect": {
+          "left": 112.2,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.tau": {
+        "rect": {
+          "left": 147.6,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.psi": {
+        "rect": {
+          "left": 183.0,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.upsilon": {
+        "rect": {
+          "left": 218.4,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.iota": {
+        "rect": {
+          "left": 253.8,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omicron": {
+        "rect": {
+          "left": 289.2,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.pi": {
+        "rect": {
+          "left": 324.6,
+          "top": 67.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.alpha": {
+        "rect": {
+          "left": 6.0,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.sigma": {
+        "rect": {
+          "left": 41.4,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.delta": {
+        "rect": {
+          "left": 76.8,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.phi": {
+        "rect": {
+          "left": 112.2,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.gamma": {
+        "rect": {
+          "left": 147.6,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.eta": {
+        "rect": {
+          "left": 183.0,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.xi": {
+        "rect": {
+          "left": 218.4,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.kappa": {
+        "rect": {
+          "left": 253.8,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.lambda": {
+        "rect": {
+          "left": 289.2,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.page-abc": {
+        "rect": {
+          "left": 324.6,
+          "top": 142.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.shift": {
+        "rect": {
+          "left": 6.0,
+          "top": 170.0,
+          "width": 47.1,
+          "height": 69.0
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.zeta": {
+        "rect": {
+          "left": 59.1,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.chi": {
+        "rect": {
+          "left": 94.5,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varphi": {
+        "rect": {
+          "left": 129.9,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varepsilon": {
+        "rect": {
+          "left": 165.3,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.beta": {
+        "rect": {
+          "left": 200.7,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.nu": {
+        "rect": {
+          "left": 236.1,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.mu": {
+        "rect": {
+          "left": 271.5,
+          "top": 170.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffffffff"
+      },
+      "greek.backspace": {
+        "rect": {
+          "left": 306.9,
+          "top": 170.0,
+          "width": 47.1,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-123": {
+        "rect": {
+          "left": 6.0,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-fx": {
+        "rect": {
+          "left": 41.4,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.text": {
+        "rect": {
+          "left": 76.8,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 34.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.lparen": {
+        "rect": {
+          "left": 112.2,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.power": {
+        "rect": {
+          "left": 147.6,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 54.0,
+        "fill": "#ffffffff"
+      },
+      "greek.plus": {
+        "rect": {
+          "left": 183.0,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.equals": {
+        "rect": {
+          "left": 218.4,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 8.0,
+        "fill": "#ffffffff"
+      },
+      "greek.left": {
+        "rect": {
+          "left": 253.8,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.right": {
+        "rect": {
+          "left": 289.2,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.enter": {
+        "rect": {
+          "left": 324.6,
+          "top": 245.0,
+          "width": 29.4,
+          "height": 69.0
+        },
+        "fontSize": 44.0,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 0.0,
+      "top": 1.0,
+      "width": 360.0,
+      "height": 60.0
+    },
+    "grid": {
+      "left": 0.0,
+      "top": 64.0,
+      "width": 360.0,
+      "height": 253.0
+    },
+    "keyboardHeight": 320.0,
+    "tabIndex": 3
+  },
+  "1024x768_1x|123": {
+    "keys": {
+      "123.lparen": {
+        "rect": {
+          "left": 159.2,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.rparen": {
+        "rect": {
+          "left": 233.5,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-7": {
+        "rect": {
+          "left": 330.0,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-8": {
+        "rect": {
+          "left": 404.2,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-9": {
+        "rect": {
+          "left": 478.5,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.divide": {
+        "rect": {
+          "left": 552.7,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffffffff"
+      },
+      "123.fraction": {
+        "rect": {
+          "left": 649.3,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "123.sqrt": {
+        "rect": {
+          "left": 723.5,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "123.pi": {
+        "rect": {
+          "left": 797.8,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.x": {
+        "rect": {
+          "left": 159.2,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.y": {
+        "rect": {
+          "left": 233.5,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-4": {
+        "rect": {
+          "left": 330.0,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-5": {
+        "rect": {
+          "left": 404.2,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-6": {
+        "rect": {
+          "left": 478.5,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.times": {
+        "rect": {
+          "left": 552.7,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.square": {
+        "rect": {
+          "left": 649.3,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "123.power": {
+        "rect": {
+          "left": 723.5,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "123.abs": {
+        "rect": {
+          "left": 797.8,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "123.comma": {
+        "rect": {
+          "left": 159.2,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.equals": {
+        "rect": {
+          "left": 233.5,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.digit-1": {
+        "rect": {
+          "left": 330.0,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-2": {
+        "rect": {
+          "left": 404.2,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.digit-3": {
+        "rect": {
+          "left": 478.5,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.minus": {
+        "rect": {
+          "left": 552.7,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffffffff"
+      },
+      "123.up": {
+        "rect": {
+          "left": 649.3,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.down": {
+        "rect": {
+          "left": 723.5,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.backspace": {
+        "rect": {
+          "left": 797.8,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.page-abc": {
+        "rect": {
+          "left": 159.2,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "123.page-fx": {
+        "rect": {
+          "left": 233.5,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.text": {
+        "rect": {
+          "left": 330.0,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "123.digit-0": {
+        "rect": {
+          "left": 404.2,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffedebf2"
+      },
+      "123.dot": {
+        "rect": {
+          "left": 478.5,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.plus": {
+        "rect": {
+          "left": 552.7,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "123.left": {
+        "rect": {
+          "left": 649.3,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.right": {
+        "rect": {
+          "left": 723.5,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "123.enter": {
+        "rect": {
+          "left": 797.8,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 152.0,
+      "top": 1.0,
+      "width": 720.0,
+      "height": 48.0
+    },
+    "grid": {
+      "left": 152.0,
+      "top": 52.6,
+      "width": 720.0,
+      "height": 240.0
+    },
+    "keyboardHeight": 296.2,
+    "tabIndex": 0
+  },
+  "1024x768_1x|fx": {
+    "keys": {
+      "fx.sin": {
+        "rect": {
+          "left": 159.2,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.cos": {
+        "rect": {
+          "left": 233.5,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.tan": {
+        "rect": {
+          "left": 307.7,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.sum": {
+        "rect": {
+          "left": 404.2,
+          "top": 56.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "fx.integral": {
+        "rect": {
+          "left": 478.5,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "fx.product": {
+        "rect": {
+          "left": 552.7,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "fx.pmatrix": {
+        "rect": {
+          "left": 649.3,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.6,
+        "fill": "#ffffffff"
+      },
+      "fx.bmatrix": {
+        "rect": {
+          "left": 723.5,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 12.6,
+        "fill": "#ffffffff"
+      },
+      "fx.cases": {
+        "rect": {
+          "left": 797.8,
+          "top": 56.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 10.2,
+        "fill": "#ffffffff"
+      },
+      "fx.arcsin": {
+        "rect": {
+          "left": 159.2,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.arccos": {
+        "rect": {
+          "left": 233.5,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.arctan": {
+        "rect": {
+          "left": 307.7,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.limit": {
+        "rect": {
+          "left": 404.2,
+          "top": 116.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.to": {
+        "rect": {
+          "left": 478.5,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "fx.infinity": {
+        "rect": {
+          "left": 552.7,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffffffff"
+      },
+      "fx.floor": {
+        "rect": {
+          "left": 649.3,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "fx.row-remove": {
+        "rect": {
+          "left": 723.5,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 16.8,
+        "fill": "#ffded8e0"
+      },
+      "fx.col-remove": {
+        "rect": {
+          "left": 797.8,
+          "top": 116.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 16.8,
+        "fill": "#ffded8e0"
+      },
+      "fx.log": {
+        "rect": {
+          "left": 159.2,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.ln": {
+        "rect": {
+          "left": 233.5,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.exp": {
+        "rect": {
+          "left": 307.7,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffffffff"
+      },
+      "fx.partial": {
+        "rect": {
+          "left": 404.2,
+          "top": 176.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffffffff"
+      },
+      "fx.nabla": {
+        "rect": {
+          "left": 478.5,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffffffff"
+      },
+      "fx.command": {
+        "rect": {
+          "left": 552.7,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.up": {
+        "rect": {
+          "left": 649.3,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.down": {
+        "rect": {
+          "left": 723.5,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.backspace": {
+        "rect": {
+          "left": 797.8,
+          "top": 176.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-123": {
+        "rect": {
+          "left": 159.2,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.page-abc": {
+        "rect": {
+          "left": 233.5,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.text": {
+        "rect": {
+          "left": 307.7,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.lparen": {
+        "rect": {
+          "left": 404.2,
+          "top": 236.2,
+          "width": 67.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "fx.power": {
+        "rect": {
+          "left": 478.5,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "fx.tab": {
+        "rect": {
+          "left": 552.7,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.left": {
+        "rect": {
+          "left": 649.3,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.right": {
+        "rect": {
+          "left": 723.5,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "fx.enter": {
+        "rect": {
+          "left": 797.8,
+          "top": 236.2,
+          "width": 67.0,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 152.0,
+      "top": 1.0,
+      "width": 720.0,
+      "height": 48.0
+    },
+    "grid": {
+      "left": 152.0,
+      "top": 52.6,
+      "width": 720.0,
+      "height": 240.0
+    },
+    "keyboardHeight": 296.2,
+    "tabIndex": 1
+  },
+  "1024x768_1x|abc": {
+    "keys": {
+      "abc.q": {
+        "rect": {
+          "left": 159.2,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.w": {
+        "rect": {
+          "left": 230.5,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.e": {
+        "rect": {
+          "left": 301.8,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.r": {
+        "rect": {
+          "left": 373.0,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.t": {
+        "rect": {
+          "left": 444.3,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.y": {
+        "rect": {
+          "left": 515.6,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.u": {
+        "rect": {
+          "left": 586.9,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.i": {
+        "rect": {
+          "left": 658.2,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.o": {
+        "rect": {
+          "left": 729.4,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.p": {
+        "rect": {
+          "left": 800.7,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.a": {
+        "rect": {
+          "left": 159.2,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.s": {
+        "rect": {
+          "left": 230.5,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.d": {
+        "rect": {
+          "left": 301.8,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.f": {
+        "rect": {
+          "left": 373.0,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.g": {
+        "rect": {
+          "left": 444.3,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.h": {
+        "rect": {
+          "left": 515.6,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.j": {
+        "rect": {
+          "left": 586.9,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.k": {
+        "rect": {
+          "left": 658.2,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.l": {
+        "rect": {
+          "left": 729.4,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.page-greek": {
+        "rect": {
+          "left": 800.7,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.shift": {
+        "rect": {
+          "left": 159.2,
+          "top": 176.2,
+          "width": 99.7,
+          "height": 52.8
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "abc.z": {
+        "rect": {
+          "left": 266.1,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.x": {
+        "rect": {
+          "left": 337.4,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.c": {
+        "rect": {
+          "left": 408.7,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.v": {
+        "rect": {
+          "left": 480.0,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.b": {
+        "rect": {
+          "left": 551.2,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.n": {
+        "rect": {
+          "left": 622.5,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.m": {
+        "rect": {
+          "left": 693.8,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.backspace": {
+        "rect": {
+          "left": 765.1,
+          "top": 176.2,
+          "width": 99.7,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-123": {
+        "rect": {
+          "left": 159.2,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.page-fx": {
+        "rect": {
+          "left": 230.5,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.text": {
+        "rect": {
+          "left": 301.8,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.lparen": {
+        "rect": {
+          "left": 373.0,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.power": {
+        "rect": {
+          "left": 444.3,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "abc.plus": {
+        "rect": {
+          "left": 515.6,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.equals": {
+        "rect": {
+          "left": 586.9,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "abc.left": {
+        "rect": {
+          "left": 658.2,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.right": {
+        "rect": {
+          "left": 729.4,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "abc.enter": {
+        "rect": {
+          "left": 800.7,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 152.0,
+      "top": 1.0,
+      "width": 720.0,
+      "height": 48.0
+    },
+    "grid": {
+      "left": 152.0,
+      "top": 52.6,
+      "width": 720.0,
+      "height": 240.0
+    },
+    "keyboardHeight": 296.2,
+    "tabIndex": 2
+  },
+  "1024x768_1x|greek": {
+    "keys": {
+      "greek.theta": {
+        "rect": {
+          "left": 159.2,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omega": {
+        "rect": {
+          "left": 230.5,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.epsilon": {
+        "rect": {
+          "left": 301.8,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.rho": {
+        "rect": {
+          "left": 373.0,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.tau": {
+        "rect": {
+          "left": 444.3,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.psi": {
+        "rect": {
+          "left": 515.6,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.upsilon": {
+        "rect": {
+          "left": 586.9,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.iota": {
+        "rect": {
+          "left": 658.2,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.omicron": {
+        "rect": {
+          "left": 729.4,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.pi": {
+        "rect": {
+          "left": 800.7,
+          "top": 56.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.alpha": {
+        "rect": {
+          "left": 159.2,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.sigma": {
+        "rect": {
+          "left": 230.5,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.delta": {
+        "rect": {
+          "left": 301.8,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.phi": {
+        "rect": {
+          "left": 373.0,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.gamma": {
+        "rect": {
+          "left": 444.3,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.eta": {
+        "rect": {
+          "left": 515.6,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.xi": {
+        "rect": {
+          "left": 586.9,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.kappa": {
+        "rect": {
+          "left": 658.2,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.lambda": {
+        "rect": {
+          "left": 729.4,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.page-abc": {
+        "rect": {
+          "left": 800.7,
+          "top": 116.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.shift": {
+        "rect": {
+          "left": 159.2,
+          "top": 176.2,
+          "width": 99.7,
+          "height": 52.8
+        },
+        "fontSize": 0.0,
+        "fill": "#ffded8e0"
+      },
+      "greek.zeta": {
+        "rect": {
+          "left": 266.1,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.chi": {
+        "rect": {
+          "left": 337.4,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varphi": {
+        "rect": {
+          "left": 408.7,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.varepsilon": {
+        "rect": {
+          "left": 480.0,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.beta": {
+        "rect": {
+          "left": 551.2,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.nu": {
+        "rect": {
+          "left": 622.5,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.mu": {
+        "rect": {
+          "left": 693.8,
+          "top": 176.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 24.0,
+        "fill": "#ffffffff"
+      },
+      "greek.backspace": {
+        "rect": {
+          "left": 765.1,
+          "top": 176.2,
+          "width": 99.7,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-123": {
+        "rect": {
+          "left": 159.2,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.page-fx": {
+        "rect": {
+          "left": 230.5,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.text": {
+        "rect": {
+          "left": 301.8,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 20.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.lparen": {
+        "rect": {
+          "left": 373.0,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.power": {
+        "rect": {
+          "left": 444.3,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 32.4,
+        "fill": "#ffffffff"
+      },
+      "greek.plus": {
+        "rect": {
+          "left": 515.6,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.equals": {
+        "rect": {
+          "left": 586.9,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 12.0,
+        "fill": "#ffffffff"
+      },
+      "greek.left": {
+        "rect": {
+          "left": 658.2,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.right": {
+        "rect": {
+          "left": 729.4,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ffded8e0"
+      },
+      "greek.enter": {
+        "rect": {
+          "left": 800.7,
+          "top": 236.2,
+          "width": 64.1,
+          "height": 52.8
+        },
+        "fontSize": 26.4,
+        "fill": "#ff65558f"
+      }
+    },
+    "header": {
+      "left": 152.0,
+      "top": 1.0,
+      "width": 720.0,
+      "height": 48.0
+    },
+    "grid": {
+      "left": 152.0,
+      "top": 52.6,
+      "width": 720.0,
+      "height": 240.0
+    },
+    "keyboardHeight": 296.2,
+    "tabIndex": 3
+  }
+}

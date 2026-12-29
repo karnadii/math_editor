@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an enhancement to the editor, keyboard, or APIs
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What are you trying to do that the editor cannot do today?
+      placeholder: |
+        As a ... I want ... so that ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, behavior, or LaTeX/command support you have in mind. Example LaTeX input/output helps.
+      placeholder: |
+        e.g. `MathView` should accept ... / pressing ... should ...
+
+  - type: checkboxes
+    id: packages
+    attributes:
+      label: Relevant package(s)
+      options:
+        - label: math_editor_core
+        - label: flutter_math_editor
+        - label: flutter_math_editor_keyboard
+        - label: math_editor_expressions
+        - label: katex_layout
+        - label: Documentation
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you tried, or how other editors do it.

@@ -1,0 +1,22 @@
+tags:
+  golden:
+    # Font rasterization differs by host OS, so each host compares against its
+    # own committed baselines: Linux keeps the PNGs next to the test
+    # (`goldens/`), macOS uses `goldens/macos/` (see flutter_test_config.dart).
+    # The test runner drops OS/platform overrides that are nested directly
+    # inside a `tags:` block, so the un-skip lives under `on_os` +
+    # `on_platform` below; those are applied at suite-configuration time.
+    skip: true
+on_os:
+  linux:
+    on_platform:
+      vm:
+        tags:
+          golden:
+            skip: false
+  mac-os:
+    on_platform:
+      vm:
+        tags:
+          golden:
+            skip: false

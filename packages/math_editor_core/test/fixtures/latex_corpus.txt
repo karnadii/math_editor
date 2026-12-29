@@ -1,0 +1,202 @@
+x
+y
+a
+b
+n
+2
+42
+3.14
+\alpha
+\beta
+\gamma
+\delta
+\theta
+\lambda
+\mu
+\pi
+\sigma
+\phi
+\omega
+\Gamma
+\Delta
++
+-
+\times
+\div
+=
+\neq
+\approx
+<
+>
+\leq
+\geq
+,
+;
+:
+!
+|
+x+y
+a-b
+a\times b
+2+3=5
+x\leq y
+a\neq b
+\alpha+\beta
+x_1+x_2
+\frac{a}{b}
+\frac{1}{2}
+\frac{x+y}{z}
+\frac{a+b}{c+d}
+\frac{\frac{a}{b}}{c}
+\frac{a}{\frac{b}{c}}
+\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\frac{x^2}{y^2}
+\frac{\alpha}{\beta}
+\frac{1}{x+1}
+\frac{a}{b}\frac{c}{d}
+\sqrt{x}
+\sqrt{2}
+\sqrt{x+y}
+\sqrt[3]{x}
+\sqrt[n]{x}
+\sqrt[4]{a+b}
+\sqrt{\frac{a}{b}}
+\sqrt{x^2}
+\sqrt{\sqrt{x}}
+\sqrt[3]{\frac{a}{b}}
+\sqrt{a+b}^2
+x^2
+x^3
+x^n
+x_i
+x_i^2
+x^2_i
+a^{b+c}
+a_{i,j}
+x^{y^2}
+x_{i_1}
+2^3
+\alpha^2
+\beta_i
+\frac{a}{b}^2
+\sqrt{x}^2
+(x)^2
+\left(\frac{a}{b}\right)^2
+\left[x\right]^2
+\sum_{i=1}^n
+\sum_{i=1}^{n} i
+\sum_i x_i
+\int_0^1 f(x) dx
+\int_{a}^{b} f(x) dx
+\int_0^1
+\prod_{i=1}^n
+\prod_{k=1}^{m} a_k
+\lim_{x\to 0}
+\lim_{n\to\infty} a_n
+\sum_{i=1}^{n}\frac{1}{i}
+\int_{-\infty}^{\infty} e^{-x^2} dx
+\sum
+\int
+\prod
+\lim
+\sum^n
+\prod_{i}
+\sin x
+\cos x
+\tan x
+\log x
+\ln x
+\sin^2 x
+\cos^{-1} x
+\sin(x)
+\log_2 x
+\sin\alpha+\cos\beta
+\text{hello}
+\text{x}
+\text{a b}
+\text{hello world}
+f(x)=\text{constant}
+\left(\frac{a}{b}\right)
+\left[x\right]
+\left\{x\right\}
+\left|x\right|
+\left\|x\right\|
+\left. x \right|
+\left( x \right)
+\left(\left(x\right)\right)
+(x)
+[x]
+\{x\}
+(x+y)
+(a+b)(c+d)
+{x}
+{ab}
+{ab}^2
+\mathbf{x}
+\mathbb{R}
+\mathcal{F}
+\mathbf{x}+\mathbb{R}
+\binom{n}{k}
+\overline{x}
+\underline{x}
+\hat{x}
+\vec{x}
+\bar{x}
+\dot{x}
+\widetilde{x}
+\overrightarrow{AB}
+\overbrace{x+y}
+\underbrace{a+b}
+\operatorname{foo}(x)
+\operatorname{Tr}
+\color{red}{x}
+\;x\;
+a\,b
+a~b
+x_1^2+x_2^2
+\frac{a_{1}}{b_{1}}
+\sqrt[3]{x^2+y^2}
+\sum_{i=1}^{n} x_i^2
+\int_0^\infty \frac{dx}{x}
+\left(\sum_{i=1}^{n} i\right)^2
+\frac{\sum_i x_i}{n}
+\sqrt{\frac{a^2+b^2}{2}}
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{bmatrix}1&0\\0&1\end{bmatrix}
+\begin{cases}x&x\ge 0\\-x&x<0\end{cases}
+\begin{aligned}a&=b\\c&=d\end{aligned}
+\begin{matrix}1&2\\3&4\end{matrix}
+x^{2^n}
+a_{b_c}
+\frac{1}{\sqrt{x}}
+\sqrt[3]{\frac{x}{y}}
+\left|\frac{a}{b}\right|
+\sum_{k=0}^{\infty} \frac{x^k}{k!}
+\int_a^b \sqrt{x}\,dx
+\prod_{i=1}^n\left(x_i^2\right)
+\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}
+\frac{\alpha+\beta}{\gamma-\delta}
+\sqrt{x+\sqrt{y}}
+\ne
+\infty
+\pm
+\mp
+\cdot
+\ldots
+\to
+\mapsto
+\partial
+\nabla
+\forall
+\exists
+\in
+\notin
+\subset
+\cup
+\cap
+\emptyset
+\tiny x
+\large x
+\textstyle x
+\displaystyle x
+\scriptstyle x

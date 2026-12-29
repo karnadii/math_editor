@@ -1,0 +1,40 @@
+{
+  "note": "Formulas copied from other calculators.",
+  "desmos": {
+    "url": "https://www.desmos.com/calculator",
+    "flavors": ["text/plain", "application/x-latex"],
+    "hasHtmlFlavor": false,
+    "entries": [
+      {
+        "typed": "y=sin(x)",
+        "plain": "y=\\sin\\left(x\\right)"
+      },
+      {
+        "typed": "x^2+y^2=9",
+        "plain": "x^{2}+y^{2}=9"
+      },
+      {
+        "typed": "y=1/2 sqrt(x)+pi",
+        "plain": "y=\\frac{1}{2\\ \\sqrt{\\left(x\\right)+\\pi}}"
+      },
+      {
+        "typed": "y=mod(x,3)",
+        "plain": "y=\\operatorname{mod}\\left(x,3\\right)"
+      },
+      {
+        "typed": "y~2x+1",
+        "plain": "y\\sim2x+1"
+      }
+    ]
+  },
+  "geogebra": {
+    "url": "https://www.geogebra.org/graphing",
+    "flavors": ["text/plain", "web text/ggb"],
+    "hasHtmlFlavor": false,
+    "singlePlain": "f: y = sin(x)",
+    "singleLatexView": "\\operatorname{sin} \\left( x \\right)",
+    "multiPlain": "eq1: x² + y² = 9\nf: y = sin(x)",
+    "multiInternal": ["y = sin(x)", "x^(2) + y^(2) = 9"],
+    "labels": ["f", "eq1"]
+  }
+}

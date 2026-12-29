@@ -1,0 +1,66 @@
+{
+  "note": "Paste repair corpus. Each raw payload is the shape a producer puts on the clipboard; expected is MathPasteRepair.apply's output for that single expression. GeoGebra rows are already label-stripped, matching MathPasteNormalizer's pipeline order. Synthetic payloads written to the documented producer styles, not captures.",
+  "desmos": [
+    {
+      "raw": "y=\\sin\\left(x\\right)",
+      "expected": "y=\\sin\\left(x\\right)",
+      "decodes": true
+    },
+    {
+      "raw": "y=\\\\frac{1}{2}x^{2}",
+      "expected": "y=\\frac{1}{2}x^{2}",
+      "decodes": true
+    }
+  ],
+  "geogebra": [
+    {
+      "raw": "𝑥² + 𝑦² = 9",
+      "expected": "x² + y² = 9",
+      "decodes": true
+    },
+    {
+      "raw": "x = −2",
+      "expected": "x = -2",
+      "decodes": true
+    }
+  ],
+  "word": [
+    {
+      "raw": "\\text{𝑥}^\\text{2}+\\text{1}",
+      "expected": "x^2+1",
+      "decodes": true
+    },
+    {
+      "raw": "\\text{٢}x+\\text{١}",
+      "expected": "2x+1",
+      "decodes": true
+    },
+    {
+      "raw": "\\text{km}+1",
+      "expected": "\\text{km}+1",
+      "decodes": true
+    }
+  ],
+  "llm": [
+    {
+      "raw": "\\\\frac{1}{2}x+\\\\sqrt{3}",
+      "expected": "\\frac{1}{2}x+\\sqrt{3}",
+      "decodes": true
+    },
+    {
+      "raw": "\\\\left(\\\\frac{a}{b}\\\\right)^{2}",
+      "expected": "\\left(\\frac{a}{b}\\right)^{2}",
+      "decodes": true
+    },
+    {
+      "raw": "\\frac{1}{2",
+      "expected": "\\frac{1}{2}",
+      "decodes": true
+    },
+    {
+      "raw": "\\begin{matrix}a & b \\\\ c & d\\end{matrix}",
+      "expected": "\\begin{matrix}a & b \\\\ c & d\\end{matrix}",
+      "decodes": true
+    }
+  ]
+}

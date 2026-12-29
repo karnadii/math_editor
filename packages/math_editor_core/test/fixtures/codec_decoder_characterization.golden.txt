@@ -1,0 +1,379 @@
+"x+y"	"x+y"	Symbol("x",variable),Symbol("+",operator),Symbol("y",variable)
+"a=b"	"a=b"	Symbol("a",variable),Symbol("=",relation),Symbol("b",variable)
+"\\alpha+\\beta"	"\\alpha+\\beta"	Symbol("\\alpha",variable),Symbol("+",operator),Symbol("\\beta",variable)
+"\\mathbb{R}"	"\\mathbb{R}"	Raw("\\mathbb{R}")
+"\\sin x"	"\\sin x"	Function("sin"),Symbol("x",variable)
+"\\operatorname{sgn}(x)"	"\\operatorname{sgn}(x)"	Function("sgn"),Symbol("(",open),Symbol("x",variable),Symbol(")",close)
+"\\operatorname*{argmax}_x"	"\\operatorname*{argmax}_x"	Raw("\\operatorname*{argmax}"),Script(base:false,prime:false)[Symbol("x",variable)]
+"\\lim_{x\\to0}"	"\\lim_{x\\to0}"	BigOp("\\lim",-)[Symbol("x",variable),Symbol("\\to",relation),Symbol("0",number)]
+"\\sum_{i=1}^n i"	"\\sum_{i=1}^n i"	BigOp("\\sum",-)[Symbol("i",variable),Symbol("=",relation),Symbol("1",number)][Symbol("n",variable)],Symbol("i",variable)
+"\\prod_i^n"	"\\prod_i^n"	BigOp("\\prod",-)[Symbol("i",variable)][Symbol("n",variable)]
+"\\int_0^1 x\\,dx"	"\\int_0^1x\\,dx"	BigOp("\\int",-)[Symbol("0",number)][Symbol("1",number)],Symbol("x",variable),Raw("\\,"),Symbol("d",variable),Symbol("x",variable)
+"\\mathop{foo}_x"	"\\mathop{foo}_x"	Raw("\\mathop{foo}"),Script(base:false,prime:false)[Symbol("x",variable)]
+"x^2"	"x^2"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"x_i"	"x_i"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("i",variable)]
+"x_a^b"	"x^b_a"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("b",variable)][Symbol("a",variable)]
+"x_{a_b^c}^d"	"x^d_{a^c_b}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("d",variable)][Symbol("a",variable),Script(base:false,prime:false)[Symbol("c",variable)][Symbol("b",variable)]]
+"f'"	"f'"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"f''"	"f''"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)]
+"f'''"	"f'''"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]
+"f'^2"	"f'^2"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("2",number)]
+"x'^{\\alpha}"	"x'^{\\alpha}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\alpha",variable)]
+"x^{\\prime\\alpha}"	"x^{\\prime\\alpha}"	Symbol("x",variable),Script(base:false,prime:true)[Symbol("\\prime",variable),Symbol("\\alpha",variable)]
+"{}^2"	"{}^2"	Script(base:true,prime:false)[Symbol("2",number)]
+"^2"	"{}^2"	Script(base:false,prime:false)[Symbol("2",number)]
+"_i"	"{}_i"	Script(base:false,prime:false)[Symbol("i",variable)]
+"x_{x_a^b}^c"	"x^c_{x^b_a}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("c",variable)][Symbol("x",variable),Script(base:false,prime:false)[Symbol("b",variable)][Symbol("a",variable)]]
+"x_{\\sin x}^{\\frac{}{}}"	"x^{\\frac{}{}}_{\\sin x}"	Symbol("x",variable),Script(base:false,prime:false)[Fraction[][]][Function("sin"),Symbol("x",variable)]
+"\\frac{a}{b}"	"\\frac{a}{b}"	Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\frac{}{}"	"\\frac{}{}"	Fraction[][]
+"\\frac{1}{2}^3"	"\\frac{1}{2}^3"	Fraction[Symbol("1",number)][Symbol("2",number)],Script(base:false,prime:false)[Symbol("3",number)]
+"\\sqrt{x}"	"\\sqrt{x}"	Radical(index:false)[Symbol("x",variable)]
+"\\sqrt[3]{x}"	"\\sqrt[3]{x}"	Radical(index:true)[Symbol("3",number)][Symbol("x",variable)]
+"\\sqrt[n]{x}"	"\\sqrt[n]{x}"	Radical(index:true)[Symbol("n",variable)][Symbol("x",variable)]
+"\\frac{\\sqrt{x^2+1}}{2}"	"\\frac{\\sqrt{x^2+1}}{2}"	Fraction[Radical(index:false)[Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("+",operator),Symbol("1",number)]][Symbol("2",number)]
+"\\left(x\\right)"	"\\left(x\\right)"	Delimiter("(",")")[Symbol("x",variable)]
+"\\left\\{x\\middle|y\\right\\}"	"\\left\\{x\\middle|y\\right\\}"	Delimiter("\\{","\\}")[Symbol("x",variable),Raw("\\middle|"),Symbol("y",variable)]
+"\\left(\\frac{a}{b}\\right)"	"\\left(\\frac{a}{b}\\right)"	Delimiter("(",")")[Fraction[Symbol("a",variable)][Symbol("b",variable)]]
+"\\left|x\\right|"	"\\left|x\\right|"	Delimiter("|","|")[Symbol("x",variable)]
+"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	Matrix("pmatrix")[Symbol("a",variable)][Symbol("b",variable)][Symbol("c",variable)][Symbol("d",variable)]
+"\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"	"\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"	Matrix("bmatrix")[Symbol("1",number)][Symbol("0",number)][Symbol("0",number)][Symbol("1",number)]
+"\\begin{cases}x&x>0\\\\-x&x\\le0\\end{cases}"	"\\begin{cases}x&x>0\\\\-x&x\\le0\\end{cases}"	Matrix("cases")[Symbol("x",variable)][Symbol("x",variable),Symbol(">",relation),Symbol("0",number)][Symbol("-",operator),Symbol("x",variable)][Symbol("x",variable),Symbol("\\le",relation),Symbol("0",number)]
+"\\begin{matrix}1&2\\\\3&4\\end{matrix}"	"\\begin{matrix}1&2\\\\3&4\\end{matrix}"	Matrix("matrix")[Symbol("1",number)][Symbol("2",number)][Symbol("3",number)][Symbol("4",number)]
+"\\begin{aligned}a&=b\\end{aligned}"	"\\begin{aligned}a&=b\\end{aligned}"	Matrix("aligned")[Symbol("a",variable)][Symbol("=",relation),Symbol("b",variable)]
+"\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)"	"\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)"	Raw("\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)")
+"\\begin{pmatrix}\\end{pmatrix}"	"\\begin{pmatrix}\\end{pmatrix}"	Matrix("pmatrix")[]
+"\\begin{pmatrix}a\\\\b\\end{pmatrix}^T"	"\\begin{pmatrix}a\\\\b\\end{pmatrix}^T"	Matrix("pmatrix")[Symbol("a",variable)][Symbol("b",variable)],Script(base:false,prime:false)[Symbol("T",variable)]
+"\\text{hello}"	"\\text{hello}"	Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text)]
+"\\text{a $x$ b}"	"\\text{a $x$ b}"	Raw("\\text{a $x$ b}")
+"\\text{\\text{inner}}"	"\\text{\\text{inner}}"	Text[Text[Symbol("i",text),Symbol("n",text),Symbol("n",text),Symbol("e",text),Symbol("r",text)]]
+"\\textbf{bold}"	"\\textbf{bold}"	Raw("\\textbf{bold}")
+"\\mathrm{d}x"	"\\mathrm{d}x"	Raw("\\mathrm{d}"),Symbol("x",variable)
+"\\mathbf{x}"	"\\mathbf{x}"	Raw("\\mathbf{x}")
+"\\mathit{\\Gamma}"	"\\mathit{\\Gamma}"	Raw("\\mathit{\\Gamma}")
+"\\color{red}{x}"	"\\color{red}{x}"	Raw("\\color{red}{x}")
+"\\textcolor{red}{x}"	"\\textcolor{red}{x}"	Raw("\\textcolor{red}{x}")
+"\\displaystyle x"	"\\displaystyle x"	Raw("\\displaystyle x")
+"\\overline{AB}"	"\\overline{AB}"	Raw("\\overline{AB}")
+"\\hat{x}"	"\\hat{x}"	Raw("\\hat{x}")
+"\\vec{v}"	"\\vec{v}"	Raw("\\vec{v}")
+"\\underbrace{x}_{y}"	"\\underbrace{x}_y"	Raw("\\underbrace{x}"),Script(base:false,prime:false)[Symbol("y",variable)]
+"\\boxed{x}"	"\\boxed{x}"	Raw("\\boxed{x}")
+"\\text{中文}"	"\\text{中文}"	Text[Symbol("中",text),Symbol("文",text)]
+"\\hbox{raw}"	"\\hbox{raw}"	Raw("\\hbox{raw}")
+"\\verb|x|"	"\\verb|x|"	Raw("\\verb|x|")
+"\\href{https://example.com}{x}"	"\\href{https://example.com}{x}"	Raw("\\href{https://example.com}{x}")
+"\\phantom{x}"	"\\phantom{x}"	Raw("\\phantom{x}")
+"\\hspace{1em}"	"\\hspace{1em}"	Raw("\\hspace{1em}")
+"\\rule{1em}{1pt}"	"\\rule{1em}{1pt}"	Raw("\\rule{1em}{1pt}")
+"\\xrightarrow{x}"	"\\xrightarrow{x}"	Raw("\\xrightarrow{x}")
+"\\not="	"\\not="	Raw("\\not"),Symbol("=",relation)
+"\\gdef\\t{1}"	"\\gdef\\t{1}"	Raw("\\gdef\\t{1}")
+"\\tag{1}"	"\\tag{1}"	Raw("\\tag{1}")
+"\\includegraphics{x}"	"\\includegraphics{x}"	Raw("\\includegraphics{x}")
+"\\raisebox{1pt}{x}"	"\\raisebox{1pt}{x}"	Raw("\\raisebox{1pt}{x}")
+"\\vcenter{x}"	"\\vcenter{x}"	Raw("\\vcenter{x}")
+"\\@cdots"	"\\@cdots"	Symbol("\\@cdots",punctuation)
+"\\dots"	"\\dots"	Symbol("\\dots",variable)
+"\\cdots"	"\\cdots"	Symbol("\\cdots",variable)
+"\\vdots"	"\\vdots"	Raw("\\vdots")
+"\\ddots"	"\\ddots"	Symbol("\\ddots",punctuation)
+"a\\dots b"	"a\\dots b"	Symbol("a",variable),Symbol("\\dots",variable),Symbol("b",variable)
+"\\dots!"	"\\dots!"	Symbol("\\dots",variable),Symbol("!",close)
+"\\dots\\int"	"\\!\\@cdots\\int"	Raw("\\!"),Symbol("\\@cdots",punctuation),BigOp("\\int",-)
+"\\ce{H2O}"	"\\ce{H2O}"	Chemistry("\\ce{H2O}")
+"\\ce{2H2 + O2 -> 2H2O}"	"\\ce{2H2 + O2 -> 2H2O}"	Chemistry("\\ce{2H2 + O2 -> 2H2O}")
+"\\ce{CO2}"	"\\ce{CO2}"	Chemistry("\\ce{CO2}")
+"a % comment\nb"	"ab"	Symbol("a",variable),Symbol("b",variable)
+"\\%"	"\\%"	Symbol("\\%",variable)
+"a\\\\% comment"	"a\\\\"	Symbol("a",variable),Raw("\\\\")
+"{"	THROWS
+"}"	THROWS
+"\\frac"	THROWS
+"\\unknowncommand"	THROWS
+"&"	THROWS
+"#"	THROWS
+"%"	""	
+"x^2+y^2=z^2"	"x^2+y^2=z^2"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("+",operator),Symbol("y",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("=",relation),Symbol("z",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"a^2+b^2=c^2"	"a^2+b^2=c^2"	Symbol("a",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("+",operator),Symbol("b",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("=",relation),Symbol("c",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"E=mc^2"	"E=mc^2"	Symbol("E",variable),Symbol("=",relation),Symbol("m",variable),Symbol("c",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"F=ma"	"F=ma"	Symbol("F",variable),Symbol("=",relation),Symbol("m",variable),Symbol("a",variable)
+"PV=nRT"	"PV=nRT"	Symbol("P",variable),Symbol("V",variable),Symbol("=",relation),Symbol("n",variable),Symbol("R",variable),Symbol("T",variable)
+"\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"	"\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"	Fraction[Symbol("-",operator),Symbol("b",variable),Symbol("\\pm",operator),Radical(index:false)[Symbol("b",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("-",operator),Symbol("4",number),Symbol("a",variable),Symbol("c",variable)]][Symbol("2",number),Symbol("a",variable)]
+"\\sum_{i=1}^n i=\\frac{n(n+1)}{2}"	"\\sum_{i=1}^n i=\\frac{n(n+1)}{2}"	BigOp("\\sum",-)[Symbol("i",variable),Symbol("=",relation),Symbol("1",number)][Symbol("n",variable)],Symbol("i",variable),Symbol("=",relation),Fraction[Symbol("n",variable),Symbol("(",open),Symbol("n",variable),Symbol("+",operator),Symbol("1",number),Symbol(")",close)][Symbol("2",number)]
+"\\sum_{k=0}^n\\binom{n}{k}=2^n"	"\\sum_{k=0}^n\\binom{n}{k}=2^n"	BigOp("\\sum",-)[Symbol("k",variable),Symbol("=",relation),Symbol("0",number)][Symbol("n",variable)],Raw("\\binom{n}{k}"),Symbol("=",relation),Symbol("2",number),Script(base:false,prime:false)[Symbol("n",variable)]
+"\\prod_{i=1}^n i=n!"	"\\prod_{i=1}^n i=n!"	BigOp("\\prod",-)[Symbol("i",variable),Symbol("=",relation),Symbol("1",number)][Symbol("n",variable)],Symbol("i",variable),Symbol("=",relation),Symbol("n",variable),Symbol("!",close)
+"\\lim_{x\\to0}\\frac{\\sin x}{x}=1"	"\\lim_{x\\to0}\\frac{\\sin x}{x}=1"	BigOp("\\lim",-)[Symbol("x",variable),Symbol("\\to",relation),Symbol("0",number)],Fraction[Function("sin"),Symbol("x",variable)][Symbol("x",variable)],Symbol("=",relation),Symbol("1",number)
+"\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n=e"	"\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n=e"	BigOp("\\lim",-)[Symbol("n",variable),Symbol("\\to",relation),Symbol("\\infty",variable)],Delimiter("(",")")[Symbol("1",number),Symbol("+",operator),Fraction[Symbol("1",number)][Symbol("n",variable)]],Script(base:false,prime:false)[Symbol("n",variable)],Symbol("=",relation),Symbol("e",variable)
+"\\int_0^1 x^2\\,dx=\\frac{1}{3}"	"\\int_0^1x^2\\,dx=\\frac{1}{3}"	BigOp("\\int",-)[Symbol("0",number)][Symbol("1",number)],Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Raw("\\,"),Symbol("d",variable),Symbol("x",variable),Symbol("=",relation),Fraction[Symbol("1",number)][Symbol("3",number)]
+"\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt{\\pi}"	"\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt{\\pi}"	BigOp("\\int",-)[Symbol("-",operator),Symbol("\\infty",variable)][Symbol("\\infty",variable)],Symbol("e",variable),Script(base:false,prime:false)[Symbol("-",operator),Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)]],Symbol("d",variable),Symbol("x",variable),Symbol("=",relation),Radical(index:false)[Symbol("\\pi",variable)]
+"\\frac{d}{dx}x^n=nx^{n-1}"	"\\frac{d}{dx}x^n=nx^{n-1}"	Fraction[Symbol("d",variable)][Symbol("d",variable),Symbol("x",variable)],Symbol("x",variable),Script(base:false,prime:false)[Symbol("n",variable)],Symbol("=",relation),Symbol("n",variable),Symbol("x",variable),Script(base:false,prime:false)[Symbol("n",variable),Symbol("-",operator),Symbol("1",number)]
+"\\frac{\\partial f}{\\partial x}+\\frac{\\partial f}{\\partial y}=0"	"\\frac{\\partial f}{\\partial x}+\\frac{\\partial f}{\\partial y}=0"	Fraction[Symbol("\\partial",variable),Symbol("f",variable)][Symbol("\\partial",variable),Symbol("x",variable)],Symbol("+",operator),Fraction[Symbol("\\partial",variable),Symbol("f",variable)][Symbol("\\partial",variable),Symbol("y",variable)],Symbol("=",relation),Symbol("0",number)
+"\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}"	"\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}"	Symbol("\\nabla",variable),Symbol("\\cdot",operator),Raw("\\mathbf{E}"),Symbol("=",relation),Fraction[Symbol("\\rho",variable)][Symbol("\\varepsilon",variable),Script(base:false,prime:false)[Symbol("0",number)]]
+"\\nabla\\times\\mathbf{B}=\\mu_0\\mathbf{J}"	"\\nabla\\times\\mathbf{B}=\\mu_0\\mathbf{J}"	Symbol("\\nabla",variable),Symbol("\\times",operator),Raw("\\mathbf{B}"),Symbol("=",relation),Symbol("\\mu",variable),Script(base:false,prime:false)[Symbol("0",number)],Raw("\\mathbf{J}")
+"\\oint_C \\mathbf{F}\\cdot d\\mathbf{r}=0"	"\\oint_C\\mathbf{F}\\cdot d\\mathbf{r}=0"	BigOp("\\oint",-)[Symbol("C",variable)],Raw("\\mathbf{F}"),Symbol("\\cdot",operator),Symbol("d",variable),Raw("\\mathbf{r}"),Symbol("=",relation),Symbol("0",number)
+"\\iint_D f(x,y)\\,dA"	"\\iint_D f(x,y)\\,dA"	BigOp("\\iint",-)[Symbol("D",variable)],Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol(",",punctuation),Symbol("y",variable),Symbol(")",close),Raw("\\,"),Symbol("d",variable),Symbol("A",variable)
+"\\iiint_V \\rho\\,dV"	"\\iiint_V\\rho\\,dV"	BigOp("\\iiint",-)[Symbol("V",variable)],Symbol("\\rho",variable),Raw("\\,"),Symbol("d",variable),Symbol("V",variable)
+"\\log_a b=\\frac{\\ln b}{\\ln a}"	"\\log_ab=\\frac{\\ln b}{\\ln a}"	Function("log"),Script(base:false,prime:false)[Symbol("a",variable)],Symbol("b",variable),Symbol("=",relation),Fraction[Function("ln"),Symbol("b",variable)][Function("ln"),Symbol("a",variable)]
+"\\ln(ab)=\\ln a+\\ln b"	"\\ln(ab)=\\ln a+\\ln b"	Function("ln"),Symbol("(",open),Symbol("a",variable),Symbol("b",variable),Symbol(")",close),Symbol("=",relation),Function("ln"),Symbol("a",variable),Symbol("+",operator),Function("ln"),Symbol("b",variable)
+"e^{i\\pi}+1=0"	"e^{i\\pi}+1=0"	Symbol("e",variable),Script(base:false,prime:false)[Symbol("i",variable),Symbol("\\pi",variable)],Symbol("+",operator),Symbol("1",number),Symbol("=",relation),Symbol("0",number)
+"\\sin^2 x+\\cos^2 x=1"	"\\sin^2x+\\cos^2x=1"	Function("sin"),Script(base:false,prime:false)[Symbol("2",number)],Symbol("x",variable),Symbol("+",operator),Function("cos"),Script(base:false,prime:false)[Symbol("2",number)],Symbol("x",variable),Symbol("=",relation),Symbol("1",number)
+"\\tan x=\\frac{\\sin x}{\\cos x}"	"\\tan x=\\frac{\\sin x}{\\cos x}"	Function("tan"),Symbol("x",variable),Symbol("=",relation),Fraction[Function("sin"),Symbol("x",variable)][Function("cos"),Symbol("x",variable)]
+"\\arcsin x+\\arccos x=\\frac{\\pi}{2}"	"\\arcsin x+\\arccos x=\\frac{\\pi}{2}"	Function("arcsin"),Symbol("x",variable),Symbol("+",operator),Function("arccos"),Symbol("x",variable),Symbol("=",relation),Fraction[Symbol("\\pi",variable)][Symbol("2",number)]
+"\\binom{n}{k}=\\frac{n!}{k!(n-k)!}"	"\\binom{n}{k}=\\frac{n!}{k!(n-k)!}"	Raw("\\binom{n}{k}"),Symbol("=",relation),Fraction[Symbol("n",variable),Symbol("!",close)][Symbol("k",variable),Symbol("!",close),Symbol("(",open),Symbol("n",variable),Symbol("-",operator),Symbol("k",variable),Symbol(")",close),Symbol("!",close)]
+"\\sqrt[n]{x}=x^{1/n}"	"\\sqrt[n]{x}=x^{1/n}"	Radical(index:true)[Symbol("n",variable)][Symbol("x",variable)],Symbol("=",relation),Symbol("x",variable),Script(base:false,prime:false)[Symbol("1",number),Symbol("/",operator),Symbol("n",variable)]
+"\\left|x\\right|=\\max(x,-x)"	"\\left|x\\right|=\\max(x,-x)"	Delimiter("|","|")[Symbol("x",variable)],Symbol("=",relation),BigOp("\\max",-),Symbol("(",open),Symbol("x",variable),Symbol(",",punctuation),Symbol("-",operator),Symbol("x",variable),Symbol(")",close)
+"\\left(\\frac{a}{b}\\right)^n=\\frac{a^n}{b^n}"	"\\left(\\frac{a}{b}\\right)^n=\\frac{a^n}{b^n}"	Delimiter("(",")")[Fraction[Symbol("a",variable)][Symbol("b",variable)]],Script(base:false,prime:false)[Symbol("n",variable)],Symbol("=",relation),Fraction[Symbol("a",variable),Script(base:false,prime:false)[Symbol("n",variable)]][Symbol("b",variable),Script(base:false,prime:false)[Symbol("n",variable)]]
+"\\left[x\\right] \\le x < \\left[x\\right]+1"	"\\left[x\\right]\\le x<\\left[x\\right]+1"	Delimiter("[","]")[Symbol("x",variable)],Symbol("\\le",relation),Symbol("x",variable),Symbol("<",relation),Delimiter("[","]")[Symbol("x",variable)],Symbol("+",operator),Symbol("1",number)
+"\\lfloor x\\rfloor\\le x\\le\\lceil x\\rceil"	"\\lfloor x\\rfloor\\le x\\le\\lceil x\\rceil"	Symbol("\\lfloor",open),Symbol("x",variable),Symbol("\\rfloor",close),Symbol("\\le",relation),Symbol("x",variable),Symbol("\\le",relation),Symbol("\\lceil",open),Symbol("x",variable),Symbol("\\rceil",close)
+"a_1,a_2,\\ldots,a_n"	"a_1,a_2,\\ldots,a_n"	Symbol("a",variable),Script(base:false,prime:false)[Symbol("1",number)],Symbol(",",punctuation),Symbol("a",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol(",",punctuation),Symbol("\\ldots",punctuation),Symbol(",",punctuation),Symbol("a",variable),Script(base:false,prime:false)[Symbol("n",variable)]
+"1+2+\\cdots+n"	"1+2+\\cdots+n"	Symbol("1",number),Symbol("+",operator),Symbol("2",number),Symbol("+",operator),Symbol("\\cdots",variable),Symbol("+",operator),Symbol("n",variable)
+"\\ldots,\\cdots,\\vdots"	"\\ldots,\\cdots\\,,\\vdots"	Symbol("\\ldots",punctuation),Symbol(",",punctuation),Symbol("\\cdots",variable),Raw("\\,"),Symbol(",",punctuation),Raw("\\vdots")
+"a\\cdots b\\vdots c"	"a\\cdots b\\vdots c"	Symbol("a",variable),Symbol("\\cdots",variable),Symbol("b",variable),Raw("\\vdots"),Symbol("c",variable)
+"y''+y=0"	"y''+y=0"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Symbol("=",relation),Symbol("0",number)
+"y''+y'+y=0"	"y''+y'+y=0"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Symbol("=",relation),Symbol("0",number)
+"f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}"	"f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),BigOp("\\lim",-)[Symbol("h",variable),Symbol("\\to",relation),Symbol("0",number)],Fraction[Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol("+",operator),Symbol("h",variable),Symbol(")",close),Symbol("-",operator),Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol(")",close)][Symbol("h",variable)]
+"f''(x)>0"	"f''(x)>0"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol(">",relation),Symbol("0",number)
+"f'''(x)=0"	"f'''(x)=0"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("0",number)
+"u'v+uv'"	"u'v+uv'"	Symbol("u",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("v",variable),Symbol("+",operator),Symbol("u",variable),Symbol("v",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"a'b'c'"	"a'b'c'"	Symbol("a",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("b",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("c",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"f'(x)+f''(x)"	"f'(x)+f''(x)"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("+",operator),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close)
+"f(x)=x^2,\\ f'(x)=2x,\\ f''(x)=2"	"f(x)=x^2,\\ f'(x)=2x,\\ f''(x)=2"	Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol(",",punctuation),Raw("\\ "),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("2",number),Symbol("x",variable),Symbol(",",punctuation),Raw("\\ "),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("2",number)
+"x_{a^b}^c"	"x^c_{a^b}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("c",variable)][Symbol("a",variable),Script(base:false,prime:false)[Symbol("b",variable)]]
+"x_{x_a^b}^c"	"x^c_{x^b_a}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("c",variable)][Symbol("x",variable),Script(base:false,prime:false)[Symbol("b",variable)][Symbol("a",variable)]]
+"x_{\\sin x}^{\\frac{}{}}"	"x^{\\frac{}{}}_{\\sin x}"	Symbol("x",variable),Script(base:false,prime:false)[Fraction[][]][Function("sin"),Symbol("x",variable)]
+"\\int_{a_1}^{b_2}f"	"\\int_{a_1}^{b_2}f"	BigOp("\\int",-)[Symbol("a",variable),Script(base:false,prime:false)[Symbol("1",number)]][Symbol("b",variable),Script(base:false,prime:false)[Symbol("2",number)]],Symbol("f",variable)
+"\\sum_{i,j=1}^n a_{ij}x_i x_j"	"\\sum_{i,j=1}^n a_{ij}x_ix_j"	BigOp("\\sum",-)[Symbol("i",variable),Symbol(",",punctuation),Symbol("j",variable),Symbol("=",relation),Symbol("1",number)][Symbol("n",variable)],Symbol("a",variable),Script(base:false,prime:false)[Symbol("i",variable),Symbol("j",variable)],Symbol("x",variable),Script(base:false,prime:false)[Symbol("i",variable)],Symbol("x",variable),Script(base:false,prime:false)[Symbol("j",variable)]
+"\\frac{\\alpha+\\beta}{2}"	"\\frac{\\alpha+\\beta}{2}"	Fraction[Symbol("\\alpha",variable),Symbol("+",operator),Symbol("\\beta",variable)][Symbol("2",number)]
+"\\operatorname{sgn}\\xrightarrow{x}\\ln 2"	"\\operatorname{sgn}\\xrightarrow{x}\\ln2"	Function("sgn"),Raw("\\xrightarrow{x}"),Function("ln"),Symbol("2",number)
+"\\mathbb{R}\\subset\\mathbb{C}"	"\\mathbb{R}\\subset\\mathbb{C}"	Raw("\\mathbb{R}"),Symbol("\\subset",relation),Raw("\\mathbb{C}")
+"\\forall x\\in\\mathbb{R},\\ x^2\\ge0"	"\\forall x\\in\\mathbb{R},\\ x^2\\ge0"	Symbol("\\forall",variable),Symbol("x",variable),Symbol("\\in",relation),Raw("\\mathbb{R}"),Symbol(",",punctuation),Raw("\\ "),Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol("\\ge",relation),Symbol("0",number)
+"\\exists n\\in\\mathbb{N}: n>100"	"\\exists n\\in\\mathbb{N}:n>100"	Symbol("\\exists",variable),Symbol("n",variable),Symbol("\\in",relation),Raw("\\mathbb{N}"),Symbol(":",relation),Symbol("n",variable),Symbol(">",relation),Symbol("1",number),Symbol("0",number),Symbol("0",number)
+"A\\cap B\\subseteq A\\cup B"	"A\\cap B\\subseteq A\\cup B"	Symbol("A",variable),Symbol("\\cap",operator),Symbol("B",variable),Symbol("\\subseteq",relation),Symbol("A",variable),Symbol("\\cup",operator),Symbol("B",variable)
+"\\overline{A\\cup B}=\\overline{A}\\cup\\overline{B}"	"\\overline{A\\cup B}=\\overline{A}\\cup\\overline{B}"	Raw("\\overline{A\\cup B}"),Symbol("=",relation),Raw("\\overline{A}"),Symbol("\\cup",operator),Raw("\\overline{B}")
+"f:A\\to B"	"f:A\\to B"	Symbol("f",variable),Symbol(":",relation),Symbol("A",variable),Symbol("\\to",relation),Symbol("B",variable)
+"g\\circ f=g(f(x))"	"g\\circ f=g(f(x))"	Symbol("g",variable),Symbol("\\circ",operator),Symbol("f",variable),Symbol("=",relation),Symbol("g",variable),Symbol("(",open),Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol(")",close)
+"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	Matrix("pmatrix")[Symbol("a",variable)][Symbol("b",variable)][Symbol("c",variable)][Symbol("d",variable)]
+"\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"	"\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"	Matrix("bmatrix")[Symbol("1",number)][Symbol("0",number)][Symbol("0",number)][Symbol("1",number)]
+"\\begin{pmatrix}a\\\\b\\end{pmatrix}^T"	"\\begin{pmatrix}a\\\\b\\end{pmatrix}^T"	Matrix("pmatrix")[Symbol("a",variable)][Symbol("b",variable)],Script(base:false,prime:false)[Symbol("T",variable)]
+"\\begin{cases}x&x>0\\\\-x&x\\le0\\end{cases}"	"\\begin{cases}x&x>0\\\\-x&x\\le0\\end{cases}"	Matrix("cases")[Symbol("x",variable)][Symbol("x",variable),Symbol(">",relation),Symbol("0",number)][Symbol("-",operator),Symbol("x",variable)][Symbol("x",variable),Symbol("\\le",relation),Symbol("0",number)]
+"\\begin{matrix}1&2&3\\\\4&5&6\\end{matrix}"	"\\begin{matrix}1&2&3\\\\4&5&6\\end{matrix}"	Matrix("matrix")[Symbol("1",number)][Symbol("2",number)][Symbol("3",number)][Symbol("4",number)][Symbol("5",number)][Symbol("6",number)]
+"\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)^{-1}"	"\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)^{-1}"	Raw("\\left(\\begin{matrix}a\\\\b\\end{matrix}\\right)"),Script(base:false,prime:false)[Symbol("-",operator),Symbol("1",number)]
+"\\sum_{k=1}^{\\infty}\\frac{1}{k^2}=\\frac{\\pi^2}{6}"	"\\sum_{k=1}^{\\infty}\\frac{1}{k^2}=\\frac{\\pi^2}{6}"	BigOp("\\sum",-)[Symbol("k",variable),Symbol("=",relation),Symbol("1",number)][Symbol("\\infty",variable)],Fraction[Symbol("1",number)][Symbol("k",variable),Script(base:false,prime:false)[Symbol("2",number)]],Symbol("=",relation),Fraction[Symbol("\\pi",variable),Script(base:false,prime:false)[Symbol("2",number)]][Symbol("6",number)]
+"\\sqrt{\\frac{a}{b}}+\\sqrt[3]{x}"	"\\sqrt{\\frac{a}{b}}+\\sqrt[3]{x}"	Radical(index:false)[Fraction[Symbol("a",variable)][Symbol("b",variable)]],Symbol("+",operator),Radical(index:true)[Symbol("3",number)][Symbol("x",variable)]
+"\\frac{1}{\\sqrt{2\\pi}}e^{-\\frac{x^2}{2}}"	"\\frac{1}{\\sqrt{2\\pi}}e^{-\\frac{x^2}{2}}"	Fraction[Symbol("1",number)][Radical(index:false)[Symbol("2",number),Symbol("\\pi",variable)]],Symbol("e",variable),Script(base:false,prime:false)[Symbol("-",operator),Fraction[Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)]][Symbol("2",number)]]
+"\\left\\{x\\mid x>0\\right\\}"	"\\left\\{x\\mid x>0\\right\\}"	Delimiter("\\{","\\}")[Symbol("x",variable),Symbol("\\mid",relation),Symbol("x",variable),Symbol(">",relation),Symbol("0",number)]
+"\\operatorname{tr}(AB)=\\operatorname{tr}(BA)"	"\\operatorname{tr}(AB)=\\operatorname{tr}(BA)"	Function("tr"),Symbol("(",open),Symbol("A",variable),Symbol("B",variable),Symbol(")",close),Symbol("=",relation),Function("tr"),Symbol("(",open),Symbol("B",variable),Symbol("A",variable),Symbol(")",close)
+"\\det(A B)=\\det(A)\\det(B)"	"\\det(AB)=\\det(A)\\det(B)"	BigOp("\\det",-),Symbol("(",open),Symbol("A",variable),Symbol("B",variable),Symbol(")",close),Symbol("=",relation),BigOp("\\det",-),Symbol("(",open),Symbol("A",variable),Symbol(")",close),BigOp("\\det",-),Symbol("(",open),Symbol("B",variable),Symbol(")",close)
+"x^n+y^n=z^n\\quad(n>2)"	"x^n+y^n=z^n\\quad(n>2)"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("n",variable)],Symbol("+",operator),Symbol("y",variable),Script(base:false,prime:false)[Symbol("n",variable)],Symbol("=",relation),Symbol("z",variable),Script(base:false,prime:false)[Symbol("n",variable)],Raw("\\quad"),Symbol("(",open),Symbol("n",variable),Symbol(">",relation),Symbol("2",number),Symbol(")",close)
+"\\dots"	"\\dots"	Symbol("\\dots",variable)
+"{}x"	"{}x"	Raw("{}"),Symbol("x",variable)
+"\\sin x{}"	"\\sin x{}"	Function("sin"),Symbol("x",variable),Raw("{}")
+"y{ab}"	"y{ab}"	Symbol("y",variable),Raw("{ab}")
+"x{ab}"	"x{ab}"	Symbol("x",variable),Raw("{ab}")
+"\\dots\\frac{a}{b}"	"\\dots\\frac{a}{b}"	Symbol("\\dots",variable),Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\dots\\sqrt{x}f"	"\\dots\\sqrt{x}f"	Symbol("\\dots",variable),Radical(index:false)[Symbol("x",variable)],Symbol("f",variable)
+"\\dots\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	"\\dots\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"	Symbol("\\dots",variable),Matrix("pmatrix")[Symbol("a",variable)][Symbol("b",variable)][Symbol("c",variable)][Symbol("d",variable)]
+"x\\dots"	"x\\dots"	Symbol("x",variable),Symbol("\\dots",variable)
+"=\\dots"	"=\\dots"	Symbol("=",relation),Symbol("\\dots",variable)
+"\\ln\\dots"	"\\ln\\ldots"	Function("ln"),Symbol("\\ldots",punctuation)
+"\\lim_{x\\to0}+{ab}^2\\sin x^2"	"\\lim_{x\\to0}+{ab}^2\\sin x^2"	BigOp("\\lim",-)[Symbol("x",variable),Symbol("\\to",relation),Symbol("0",number)],Symbol("+",operator),Raw("{ab}^2"),Function("sin"),Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"\\sin x\\sqrt{x}_i^{\\frac{}{}}"	"\\sin x\\sqrt{x}^{\\frac{}{}}_i"	Function("sin"),Symbol("x",variable),Radical(index:false)[Symbol("x",variable)],Script(base:false,prime:false)[Fraction[][]][Symbol("i",variable)]
+"\\dotsb"	"\\@cdots"	Symbol("\\@cdots",punctuation)
+"\\dotsi"	"\\!\\@cdots"	Raw("\\!"),Symbol("\\@cdots",punctuation)
+"\\dots,\\cdots,\\vdots"	"\\dots,\\cdots\\,,\\vdots"	Symbol("\\dots",variable),Symbol(",",punctuation),Symbol("\\cdots",variable),Raw("\\,"),Symbol(",",punctuation),Raw("\\vdots")
+"a\\cdots b\\vdots c"	"a\\cdots b\\vdots c"	Symbol("a",variable),Symbol("\\cdots",variable),Symbol("b",variable),Raw("\\vdots"),Symbol("c",variable)
+"a_1,a_2,\\cdots,a_n"	"a_1,a_2,\\cdots\\,,a_n"	Symbol("a",variable),Script(base:false,prime:false)[Symbol("1",number)],Symbol(",",punctuation),Symbol("a",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol(",",punctuation),Symbol("\\cdots",variable),Raw("\\,"),Symbol(",",punctuation),Symbol("a",variable),Script(base:false,prime:false)[Symbol("n",variable)]
+"x_{x_a^b}^c"	"x^c_{x^b_a}"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("c",variable)][Symbol("x",variable),Script(base:false,prime:false)[Symbol("b",variable)][Symbol("a",variable)]]
+"x_{\\sin x}^{\\frac{}{}}"	"x^{\\frac{}{}}_{\\sin x}"	Symbol("x",variable),Script(base:false,prime:false)[Fraction[][]][Function("sin"),Symbol("x",variable)]
+"\\operatorname{sgn}\\xrightarrow{x}\\ln 2"	"\\operatorname{sgn}\\xrightarrow{x}\\ln2"	Function("sgn"),Raw("\\xrightarrow{x}"),Function("ln"),Symbol("2",number)
+"\\begin{pmatrix}\\end{pmatrix}"	"\\begin{pmatrix}\\end{pmatrix}"	Matrix("pmatrix")[]
+"\\begin{cases}\\end{cases}"	"\\begin{cases}\\end{cases}"	Matrix("cases")[]
+"\\begin{bmatrix}\\end{bmatrix}"	"\\begin{bmatrix}\\end{bmatrix}"	Matrix("bmatrix")[]
+"\\begin{matrix}\\end{matrix}"	"\\begin{matrix}\\end{matrix}"	Matrix("matrix")[]
+"y''+y=0"	"y''+y=0"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Symbol("=",relation),Symbol("0",number)
+"y''+y'+y=0"	"y''+y'+y=0"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("+",operator),Symbol("y",variable),Symbol("=",relation),Symbol("0",number)
+"f''(x)"	"f''(x)"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close)
+"f'''(x)"	"f'''(x)"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close)
+"u'v+uv'"	"u'v+uv'"	Symbol("u",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("v",variable),Symbol("+",operator),Symbol("u",variable),Symbol("v",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"a'b'c'"	"a'b'c'"	Symbol("a",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("b",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("c",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"f'(x)+f''(x)"	"f'(x)+f''(x)"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("+",operator),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close)
+"f(x)=x^2,\\ f'(x)=2x,\\ f''(x)=2"	"f(x)=x^2,\\ f'(x)=2x,\\ f''(x)=2"	Symbol("f",variable),Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("x",variable),Script(base:false,prime:false)[Symbol("2",number)],Symbol(",",punctuation),Raw("\\ "),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("2",number),Symbol("x",variable),Symbol(",",punctuation),Raw("\\ "),Symbol("f",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable)],Symbol("(",open),Symbol("x",variable),Symbol(")",close),Symbol("=",relation),Symbol("2",number)
+"{ab}^2"	"{ab}^2"	Raw("{ab}^2")
+"q\\vdots'''"	"q\\vdots'''"	Symbol("q",variable),Raw("\\vdots"),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]
+"\\left\\{x\\,\\middle\\|\\,x>0\\right\\}"	"\\left\\{x\\,\\middle\\|\\,x>0\\right\\}"	Raw("\\left\\{x\\,\\middle\\|\\,x>0\\right\\}")
+"\\dots!"	"\\dots!"	Symbol("\\dots",variable),Symbol("!",close)
+"\\dots!x"	"\\dots!x"	Symbol("\\dots",variable),Symbol("!",close),Symbol("x",variable)
+"\\dots!\\ln"	"\\dots!\\ln"	Symbol("\\dots",variable),Symbol("!",close),Function("ln")
+"\\dots!\\frac{a}{b}"	"\\dots!\\frac{a}{b}"	Symbol("\\dots",variable),Symbol("!",close),Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\dots!!\\ln"	"\\dots!!\\ln"	Symbol("\\dots",variable),Symbol("!",close),Symbol("!",close),Function("ln")
+"x\\dots!y"	"x\\dots!y"	Symbol("x",variable),Symbol("\\dots",variable),Symbol("!",close),Symbol("y",variable)
+"x\\dots!\\ln"	"x\\dots!\\ln"	Symbol("x",variable),Symbol("\\dots",variable),Symbol("!",close),Function("ln")
+"\\dots\\int"	"\\!\\@cdots\\int"	Raw("\\!"),Symbol("\\@cdots",punctuation),BigOp("\\int",-)
+"\\dots\\oint x"	"\\!\\@cdots\\oint x"	Raw("\\!"),Symbol("\\@cdots",punctuation),BigOp("\\oint",-),Symbol("x",variable)
+"\\dotsx"	"\\dots\\,"	Symbol("\\dots",variable),Raw("\\,")
+"\\%"	"\\%"	Symbol("\\%",variable)
+"a\\\\% comment"	"a\\\\"	Symbol("a",variable),Raw("\\\\")
+"a\\\\% comment\nb"	"a\\\\b"	Symbol("a",variable),Raw("\\\\"),Symbol("b",variable)
+"x%"	"x"	Symbol("x",variable)
+"% leading comment"	""	
+"a\\\\% comment\nb+c"	"a\\\\b+c"	Symbol("a",variable),Raw("\\\\"),Symbol("b",variable),Symbol("+",operator),Symbol("c",variable)
+"\\dots_{}"	"\\dots_{}"	Symbol("\\dots",variable),Script(base:false,prime:false)[]
+"\\begin{pmatrix}\\dots_{}\\end{pmatrix}"	"\\begin{pmatrix}\\dots_{}\\end{pmatrix}"	Matrix("pmatrix")[Symbol("\\dots",variable),Script(base:false,prime:false)[]]
+"\\dots"	"\\dots"	Symbol("\\dots",variable)
+"\\ldots"	"\\ldots"	Symbol("\\ldots",punctuation)
+"\\cdots"	"\\cdots"	Symbol("\\cdots",variable)
+"\\vdots"	"\\vdots"	Raw("\\vdots")
+"\\ddots"	"\\ddots"	Symbol("\\ddots",punctuation)
+"a\\dots b"	"a\\dots b"	Symbol("a",variable),Symbol("\\dots",variable),Symbol("b",variable)
+"a\\ldots b"	"a\\ldots b"	Symbol("a",variable),Symbol("\\ldots",punctuation),Symbol("b",variable)
+"a\\cdots b"	"a\\cdots b"	Symbol("a",variable),Symbol("\\cdots",variable),Symbol("b",variable)
+"\\dots,x"	"\\dots,x"	Symbol("\\dots",variable),Symbol(",",punctuation),Symbol("x",variable)
+"\\dots^2"	"\\dots^2"	Symbol("\\dots",variable),Script(base:false,prime:false)[Symbol("2",number)]
+"x'''"	"x'''"	Symbol("x",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]
+"\\frac{x'''}{\\beta}"	"\\frac{x'''}{\\beta}"	Fraction[Symbol("x",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]][Symbol("\\beta",variable)]
+"\\frac{\\frac{x'''}{\\beta}}{\\pi^{}}"	"\\frac{\\frac{x'''}{\\beta}}{\\pi^{}}"	Fraction[Fraction[Symbol("x",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]][Symbol("\\beta",variable)]][Symbol("\\pi",variable),Script(base:false,prime:false)[]]
+"\\begin{pmatrix}x'''&y\\end{pmatrix}"	"\\begin{pmatrix}x'''&y\\end{pmatrix}"	Matrix("pmatrix")[Symbol("x",variable),Script(base:false,prime:false)[Symbol("\\prime",variable),Symbol("\\prime",variable),Symbol("\\prime",variable)]][Symbol("y",variable)]
+"\\prime"	"\\prime"	Symbol("\\prime",variable)
+"\\pi^{}"	"\\pi^{}"	Symbol("\\pi",variable),Script(base:false,prime:false)[]
+"\\sum_{}^{}"	"\\sum_{}^{}"	BigOp("\\sum",-)[][]
+" g % a "	"g"	Symbol("g",variable)
+" 2 % comment "	"2"	Symbol("2",number)
+" a % x+y "	"a"	Symbol("a",variable)
+" \\text{x y} % a "	"\\text{x\\ y}"	Text[Symbol("x",text),Symbol(" ",text),Symbol("y",text)]
+" \\ldots % \\dots "	"\\ldots"	Symbol("\\ldots",punctuation)
+" f_{i}^{n} % \\dots "	"f^n_i"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("n",variable)][Symbol("i",variable)]
+"x+\\mathrm{b^{2}}"	"x+\\mathrm{b^{2}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\mathrm{b^{2}}")
+"x+\\hat{\\overline{\\partial}}"	"x+\\hat{\\overline{\\partial}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\hat{\\overline{\\partial}}")
+"x+\\vec{\\frac{a}{b}}"	"x+\\vec{\\frac{a}{b}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\vec{\\frac{a}{b}}")
+"2\\pm\\overline{n}-\\mathrm{b^{2}}"	"2\\pm\\overline{n}-\\mathrm{b^{2}}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\overline{n}"),Symbol("-",operator),Raw("\\mathrm{b^{2}}")
+"a=2=\\mathrm{\\infty'''}\\le\\beta"	"a=2=\\mathrm{\\infty'''}\\le\\beta"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\mathrm{\\infty'''}"),Symbol("\\le",relation),Symbol("\\beta",variable)
+" {b}\\times\\mathrm{\\sqrt{\\cdots}} "	"{b}\\times\\mathrm{\\sqrt{\\cdots}}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\mathrm{\\sqrt{\\cdots}}")
+"\\text{\\text{hello world}}"	"\\text{\\text{hello\\ world}}"	Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+"\\cdots % comment"	"\\cdots"	Symbol("\\cdots",variable)
+"\\text{\\dots}"	"\\text{\\ldots}"	Text[Raw("\\ldots")]
+"\\mathrm{b^{2}}"	"\\mathrm{b^{2}}"	Raw("\\mathrm{b^{2}}")
+"\\hat{\\overline{\\partial}}"	"\\hat{\\overline{\\partial}}"	Raw("\\hat{\\overline{\\partial}}")
+"\\vec{\\frac{a}{b}}"	"\\vec{\\frac{a}{b}}"	Raw("\\vec{\\frac{a}{b}}")
+"\\mathrm{\\sqrt{\\cdots}}"	"\\mathrm{\\sqrt{\\cdots}}"	Raw("\\mathrm{\\sqrt{\\cdots}}")
+"\\mathrm{\\infty'''}"	"\\mathrm{\\infty'''}"	Raw("\\mathrm{\\infty'''}")
+"\\text{\\text{hello world}}"	"\\text{\\text{hello\\ world}}"	Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+"\\text{\\dots}"	"\\text{\\ldots}"	Text[Raw("\\ldots")]
+"x+\\mathrm{b^{2}}"	"x+\\mathrm{b^{2}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\mathrm{b^{2}}")
+"x+\\hat{\\overline{\\partial}}"	"x+\\hat{\\overline{\\partial}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\hat{\\overline{\\partial}}")
+"x+\\vec{\\frac{a}{b}}"	"x+\\vec{\\frac{a}{b}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\vec{\\frac{a}{b}}")
+"x+\\mathrm{\\sqrt{\\cdots}}"	"x+\\mathrm{\\sqrt{\\cdots}}"	Symbol("x",variable),Symbol("+",operator),Raw("\\mathrm{\\sqrt{\\cdots}}")
+"x+\\mathrm{\\infty'''}"	"x+\\mathrm{\\infty'''}"	Symbol("x",variable),Symbol("+",operator),Raw("\\mathrm{\\infty'''}")
+"x+\\text{\\text{hello world}}"	"x+\\text{\\text{hello\\ world}}"	Symbol("x",variable),Symbol("+",operator),Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+"x+\\text{\\dots}"	"x+\\text{\\ldots}"	Symbol("x",variable),Symbol("+",operator),Text[Raw("\\ldots")]
+"2\\pm\\mathrm{b^{2}}"	"2\\pm\\mathrm{b^{2}}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\mathrm{b^{2}}")
+"2\\pm\\hat{\\overline{\\partial}}"	"2\\pm\\hat{\\overline{\\partial}}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\hat{\\overline{\\partial}}")
+"2\\pm\\vec{\\frac{a}{b}}"	"2\\pm\\vec{\\frac{a}{b}}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\vec{\\frac{a}{b}}")
+"2\\pm\\mathrm{\\sqrt{\\cdots}}"	"2\\pm\\mathrm{\\sqrt{\\cdots}}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\mathrm{\\sqrt{\\cdots}}")
+"2\\pm\\mathrm{\\infty'''}"	"2\\pm\\mathrm{\\infty'''}"	Symbol("2",number),Symbol("\\pm",operator),Raw("\\mathrm{\\infty'''}")
+"2\\pm\\text{\\text{hello world}}"	"2\\pm\\text{\\text{hello\\ world}}"	Symbol("2",number),Symbol("\\pm",operator),Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+"2\\pm\\text{\\dots}"	"2\\pm\\text{\\ldots}"	Symbol("2",number),Symbol("\\pm",operator),Text[Raw("\\ldots")]
+"a=2=\\mathrm{b^{2}}"	"a=2=\\mathrm{b^{2}}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\mathrm{b^{2}}")
+"a=2=\\hat{\\overline{\\partial}}"	"a=2=\\hat{\\overline{\\partial}}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\hat{\\overline{\\partial}}")
+"a=2=\\vec{\\frac{a}{b}}"	"a=2=\\vec{\\frac{a}{b}}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\vec{\\frac{a}{b}}")
+"a=2=\\mathrm{\\sqrt{\\cdots}}"	"a=2=\\mathrm{\\sqrt{\\cdots}}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\mathrm{\\sqrt{\\cdots}}")
+"a=2=\\mathrm{\\infty'''}"	"a=2=\\mathrm{\\infty'''}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Raw("\\mathrm{\\infty'''}")
+"a=2=\\text{\\text{hello world}}"	"a=2=\\text{\\text{hello\\ world}}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+"a=2=\\text{\\dots}"	"a=2=\\text{\\ldots}"	Symbol("a",variable),Symbol("=",relation),Symbol("2",number),Symbol("=",relation),Text[Raw("\\ldots")]
+" {b}\\times\\mathrm{b^{2}}"	"{b}\\times\\mathrm{b^{2}}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\mathrm{b^{2}}")
+" {b}\\times\\hat{\\overline{\\partial}}"	"{b}\\times\\hat{\\overline{\\partial}}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\hat{\\overline{\\partial}}")
+" {b}\\times\\vec{\\frac{a}{b}}"	"{b}\\times\\vec{\\frac{a}{b}}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\vec{\\frac{a}{b}}")
+" {b}\\times\\mathrm{\\sqrt{\\cdots}}"	"{b}\\times\\mathrm{\\sqrt{\\cdots}}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\mathrm{\\sqrt{\\cdots}}")
+" {b}\\times\\mathrm{\\infty'''}"	"{b}\\times\\mathrm{\\infty'''}"	Raw("{b}"),Symbol("\\times",operator),Raw("\\mathrm{\\infty'''}")
+" {b}\\times\\text{\\text{hello world}}"	"{b}\\times\\text{\\text{hello\\ world}}"	Raw("{b}"),Symbol("\\times",operator),Text[Text[Symbol("h",text),Symbol("e",text),Symbol("l",text),Symbol("l",text),Symbol("o",text),Symbol(" ",text),Symbol("w",text),Symbol("o",text),Symbol("r",text),Symbol("l",text),Symbol("d",text)]]
+" {b}\\times\\text{\\dots}"	"{b}\\times\\text{\\ldots}"	Raw("{b}"),Symbol("\\times",operator),Text[Raw("\\ldots")]
+" g % a "	"g"	Symbol("g",variable)
+" g % comment "	"g"	Symbol("g",variable)
+" g % x+y "	"g"	Symbol("g",variable)
+" g % \\dots "	"g"	Symbol("g",variable)
+" 2 % a "	"2"	Symbol("2",number)
+" 2 % comment "	"2"	Symbol("2",number)
+" 2 % x+y "	"2"	Symbol("2",number)
+" 2 % \\dots "	"2"	Symbol("2",number)
+" a % a "	"a"	Symbol("a",variable)
+" a % comment "	"a"	Symbol("a",variable)
+" a % x+y "	"a"	Symbol("a",variable)
+" a % \\dots "	"a"	Symbol("a",variable)
+" \\text{x y} % a "	"\\text{x\\ y}"	Text[Symbol("x",text),Symbol(" ",text),Symbol("y",text)]
+" \\text{x y} % comment "	"\\text{x\\ y}"	Text[Symbol("x",text),Symbol(" ",text),Symbol("y",text)]
+" \\text{x y} % x+y "	"\\text{x\\ y}"	Text[Symbol("x",text),Symbol(" ",text),Symbol("y",text)]
+" \\text{x y} % \\dots "	"\\text{x\\ y}"	Text[Symbol("x",text),Symbol(" ",text),Symbol("y",text)]
+" \\ldots % a "	"\\ldots"	Symbol("\\ldots",punctuation)
+" \\ldots % comment "	"\\ldots"	Symbol("\\ldots",punctuation)
+" \\ldots % x+y "	"\\ldots"	Symbol("\\ldots",punctuation)
+" \\ldots % \\dots "	"\\ldots"	Symbol("\\ldots",punctuation)
+" f_{i}^{n} % a "	"f^n_i"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("n",variable)][Symbol("i",variable)]
+" f_{i}^{n} % comment "	"f^n_i"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("n",variable)][Symbol("i",variable)]
+" f_{i}^{n} % x+y "	"f^n_i"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("n",variable)][Symbol("i",variable)]
+" f_{i}^{n} % \\dots "	"f^n_i"	Symbol("f",variable),Script(base:false,prime:false)[Symbol("n",variable)][Symbol("i",variable)]
+"a%"	"a"	Symbol("a",variable)
+"a+%"	"a+"	Symbol("a",variable),Symbol("+",operator)
+"a%b"	"a"	Symbol("a",variable)
+"a+%b"	"a+"	Symbol("a",variable),Symbol("+",operator)
+"a%%"	"a"	Symbol("a",variable)
+"a+%\\ldots"	"a+"	Symbol("a",variable),Symbol("+",operator)
+"x%"	"x"	Symbol("x",variable)
+"x+%"	"x+"	Symbol("x",variable),Symbol("+",operator)
+"x%b"	"x"	Symbol("x",variable)
+"x+%b"	"x+"	Symbol("x",variable),Symbol("+",operator)
+"x%%"	"x"	Symbol("x",variable)
+"x+%\\ldots"	"x+"	Symbol("x",variable),Symbol("+",operator)
+"+%"	"+"	Symbol("+",operator)
+"++%"	"++"	Symbol("+",operator),Symbol("+",operator)
+"+%b"	"+"	Symbol("+",operator)
+"++%b"	"++"	Symbol("+",operator),Symbol("+",operator)
+"+%%"	"+"	Symbol("+",operator)
+"++%\\ldots"	"++"	Symbol("+",operator),Symbol("+",operator)
+"\\ldots%"	"\\ldots"	Symbol("\\ldots",punctuation)
+"\\ldots+%"	"\\ldots+"	Symbol("\\ldots",punctuation),Symbol("+",operator)
+"\\ldots%b"	"\\ldots"	Symbol("\\ldots",punctuation)
+"\\ldots+%b"	"\\ldots+"	Symbol("\\ldots",punctuation),Symbol("+",operator)
+"\\ldots%%"	"\\ldots"	Symbol("\\ldots",punctuation)
+"\\ldots+%\\ldots"	"\\ldots+"	Symbol("\\ldots",punctuation),Symbol("+",operator)
+"\\dots%"	"\\dots"	Symbol("\\dots",variable)
+"\\dots+%"	"\\@cdots+"	Symbol("\\@cdots",punctuation),Symbol("+",operator)
+"\\dots%b"	"\\dots"	Symbol("\\dots",variable)
+"\\dots+%b"	"\\@cdots+"	Symbol("\\@cdots",punctuation),Symbol("+",operator)
+"\\dots%%"	"\\dots"	Symbol("\\dots",variable)
+"\\dots+%\\ldots"	"\\@cdots+"	Symbol("\\@cdots",punctuation),Symbol("+",operator)
+"\\cdots%"	"\\cdots"	Symbol("\\cdots",variable)
+"\\cdots+%"	"\\cdots+"	Symbol("\\cdots",variable),Symbol("+",operator)
+"\\cdots%b"	"\\cdots"	Symbol("\\cdots",variable)
+"\\cdots+%b"	"\\cdots+"	Symbol("\\cdots",variable),Symbol("+",operator)
+"\\cdots%%"	"\\cdots"	Symbol("\\cdots",variable)
+"\\cdots+%\\ldots"	"\\cdots+"	Symbol("\\cdots",variable),Symbol("+",operator)
+"\\frac{a}{b}%"	"\\frac{a}{b}"	Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\frac{a}{b}+%"	"\\frac{a}{b}+"	Fraction[Symbol("a",variable)][Symbol("b",variable)],Symbol("+",operator)
+"\\frac{a}{b}%b"	"\\frac{a}{b}"	Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\frac{a}{b}+%b"	"\\frac{a}{b}+"	Fraction[Symbol("a",variable)][Symbol("b",variable)],Symbol("+",operator)
+"\\frac{a}{b}%%"	"\\frac{a}{b}"	Fraction[Symbol("a",variable)][Symbol("b",variable)]
+"\\frac{a}{b}+%\\ldots"	"\\frac{a}{b}+"	Fraction[Symbol("a",variable)][Symbol("b",variable)],Symbol("+",operator)
+"\\sum%"	"\\sum"	BigOp("\\sum",-)
+"\\sum+%"	"\\sum+"	BigOp("\\sum",-),Symbol("+",operator)
+"\\sum%b"	"\\sum"	BigOp("\\sum",-)
+"\\sum+%b"	"\\sum+"	BigOp("\\sum",-),Symbol("+",operator)
+"\\sum%%"	"\\sum"	BigOp("\\sum",-)
+"\\sum+%\\ldots"	"\\sum+"	BigOp("\\sum",-),Symbol("+",operator)
+"\\int%"	"\\int"	BigOp("\\int",-)
+"\\int+%"	"\\int+"	BigOp("\\int",-),Symbol("+",operator)
+"\\int%b"	"\\int"	BigOp("\\int",-)
+"\\int+%b"	"\\int+"	BigOp("\\int",-),Symbol("+",operator)
+"\\int%%"	"\\int"	BigOp("\\int",-)
+"\\int+%\\ldots"	"\\int+"	BigOp("\\int",-),Symbol("+",operator)
+"\\sin x%"	"\\sin x"	Function("sin"),Symbol("x",variable)
+"\\sin x+%"	"\\sin x+"	Function("sin"),Symbol("x",variable),Symbol("+",operator)
+"\\sin x%b"	"\\sin x"	Function("sin"),Symbol("x",variable)
+"\\sin x+%b"	"\\sin x+"	Function("sin"),Symbol("x",variable),Symbol("+",operator)
+"\\sin x%%"	"\\sin x"	Function("sin"),Symbol("x",variable)
+"\\sin x+%\\ldots"	"\\sin x+"	Function("sin"),Symbol("x",variable),Symbol("+",operator)
+"y'%"	"y'"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"y'+%"	"y'+"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("+",operator)
+"y'%b"	"y'"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"y'+%b"	"y'+"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("+",operator)
+"y'%%"	"y'"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)]
+"y'+%\\ldots"	"y'+"	Symbol("y",variable),Script(base:false,prime:false)[Symbol("\\prime",variable)],Symbol("+",operator)

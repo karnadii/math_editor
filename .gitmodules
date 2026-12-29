@@ -1,0 +1,4 @@
+[submodule "vendor/katex"]
+	path = vendor/katex
+	url = https://github.com/karnadii/katex.git
+	branch = main

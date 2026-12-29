@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a defect in the math editor, keyboard, or LaTeX handling
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A minimal LaTeX repro makes bugs much faster to fix.
+        For security issues, please use SECURITY.md instead of a public issue.
+
+  - type: checkboxes
+    id: packages
+    attributes:
+      label: Affected package(s)
+      options:
+        - label: math_editor_core (AST, codec, editing, export)
+        - label: flutter_math_editor (MathField, MathView, rendering)
+        - label: flutter_math_editor_keyboard (hosted keyboard)
+        - label: math_editor_expressions (adapter)
+        - label: katex_layout
+
+  - type: textarea
+    id: latex
+    attributes:
+      label: Minimal LaTeX input and steps to reproduce
+      description: The smallest LaTeX string (or sequence of keys/pastes) that triggers the bug. Paste it exactly.
+      placeholder: |
+        e.g.
+        1. Type `\frac{1}{2}` in MathField
+        2. Press Right arrow twice
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual behavior
+      placeholder: |
+        Expected: ...
+        Actual: ...
+
+  - type: dropdown
+    id: keyboard
+    attributes:
+      label: Input method (keyboard)
+      options:
+        - Hosted MathKeyboard (flutter_math_editor_keyboard)
+        - Hardware keyboard
+        - System IME / on-screen keyboard (Android/iOS)
+        - Paste / programmatic (controller or LaTeX set)
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / OS
+      placeholder: e.g. macOS 15.3, Linux (Ubuntu 24.04), Android 14, Chrome (Web), iOS, Windows
+
+  - type: input
+    id: versions
+    attributes:
+      label: Flutter / Dart and package versions
+      description: "Run `flutter --version`. Give the package version, or the git commit if you build from source."
+      placeholder: e.g. Flutter 3.50.2, Dart 3.14.2, math_editor @ a1b2c3d
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, stack traces or anything else that helps.

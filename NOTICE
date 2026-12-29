@@ -1,0 +1,39 @@
+Flutter Math Editor: third-party notices
+========================================
+
+These parts keep their own licenses. Keep this notice with copies of the
+software.
+
+katex_layout (vendor/katex)
+---------------------------
+MIT License
+Copyright (c) 2026 Dominik
+Copyright (c) 2026 Ujang Karnadi
+
+A fork of https://github.com/orestesgaolin/katex, included as a git submodule
+from https://github.com/karnadii/katex. License text: vendor/katex/LICENSE.
+
+Flutter box painter (packages/flutter_math_editor/lib/src/render)
+-----------------------------------------------------------------
+MIT License
+Copyright (c) 2026 Dominik
+
+Ported from the `katex` package of https://github.com/orestesgaolin/katex. The
+ported files say so in their headers.
+
+flutter_layered_keyboard and flutter_layered_keyboard_languages
+---------------------------------------------------------------
+MIT License
+Copyright (c) 2026 Ujang Karnadi
+
+Used as pub.dev dependencies.
+https://github.com/karnadii/flutter_layered_keyboard
+
+KaTeX fonts (packages/flutter_math_editor/fonts)
+------------------------------------------------
+SIL Open Font License, Version 1.1
+Copyright (c) 2009-2020, KaTeX and the respective upstream font authors.
+
+The KaTeX_*.ttf files are derived from the Computer Modern and AMS fonts. The
+license text is in packages/flutter_math_editor/fonts/OFL.txt, and Flutter's
+license page lists it.

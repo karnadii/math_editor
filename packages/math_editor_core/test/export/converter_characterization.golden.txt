@@ -1,0 +1,452 @@
+ast adjacency without star precedence	{"node":["Expression",["Multiply","x","y"]],"errors":[]}
+ast bare power operator	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"^\"","node":"op-power-0","owner":null,"slot":null}]}
+ast leading bang	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"!\"","node":"bang-0","owner":null,"slot":null}]}
+ast leading comma	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"comma-0","owner":null,"slot":null}]}
+ast leading star	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"*\"","node":"star-0","owner":null,"slot":null}]}
+ast limit relation at the edge	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"lim","owner":null,"slot":null}]}
+ast malformed number with two dots	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \"1..2\"","node":"dot2-2","owner":null,"slot":null}]}
+ast malformed number without dot	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \"1x\"","node":"1-0","owner":null,"slot":null}]}
+ast sum body with "/"	{"node":["Expression",["Sum",["Divide","x","y"],"n",0,null]],"errors":[]}
+ast sum body with "\\cdot"	{"node":["Expression",["Sum",["Multiply","x","y"],"n",0,null]],"errors":[]}
+ast sum body with "\\div"	{"node":["Expression",["Sum",["Divide","x","y"],"n",0,null]],"errors":[]}
+ast sum body with "\\times"	{"node":["Expression",["Sum",["Multiply","x","y"],"n",0,null]],"errors":[]}
+ast sum bound is not a variable	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound variable must be a plain variable","node":"sum","owner":null,"slot":null}]}
+ast sum bound left side is not a variable	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound variable must be a plain variable","node":"sum","owner":null,"slot":null}]}
+host function bad parameters	{"node":null,"errors":[{"code":"invalidFunctionParameters","message":"Function parameters must be plain variables","node":"auto_n1","owner":null,"slot":null}]}
+host function bare argument	{"node":["Multiply","f","x"],"errors":[]}
+host function definition	{"node":["Function","f",["x"],["Add","x",1]],"errors":[]}
+latex "!x" auto	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"!\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "!x" expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"!\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "!x" statement	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"!\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "(" auto	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"(\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "(" expression	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"(\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "(" statement	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"(\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "()" auto	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n1","owner":null,"slot":null}]}
+latex "()" expression	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n1","owner":null,"slot":null}]}
+latex "()" statement	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n1","owner":null,"slot":null}]}
+latex "(1)" auto	{"node":["Expression",1],"errors":[]}
+latex "(1)" expression	{"node":1,"errors":[]}
+latex "(1)" statement	{"node":["Expression",1],"errors":[]}
+latex "(1+2)" auto	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "(1+2)" expression	{"node":["Add",1,2],"errors":[]}
+latex "(1+2)" statement	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "(1,2)" auto	{"node":["Point",1,2],"errors":[]}
+latex "(1,2)" expression	{"node":["PointExpression",1,2],"errors":[]}
+latex "(1,2)" statement	{"node":["Point",1,2],"errors":[]}
+latex ")" auto	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n1","owner":null,"slot":null}]}
+latex ")" expression	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n1","owner":null,"slot":null}]}
+latex ")" statement	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n1","owner":null,"slot":null}]}
+latex "*2" auto	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"*\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "*2" expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"*\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "*2" statement	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \"*\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "+x" auto	{"node":["Expression","x"],"errors":[]}
+latex "+x" expression	{"node":"x","errors":[]}
+latex "+x" statement	{"node":["Expression","x"],"errors":[]}
+latex "," auto	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n1","owner":null,"slot":null}]}
+latex "," expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"auto_n1","owner":null,"slot":null}]}
+latex "," statement	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n1","owner":null,"slot":null}]}
+latex ",1" auto	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n1","owner":null,"slot":null}]}
+latex ",1" expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"auto_n1","owner":null,"slot":null}]}
+latex ",1" statement	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n1","owner":null,"slot":null}]}
+latex "-x^2" auto	{"node":["Expression",["Negate",["Power","x",2]]],"errors":[]}
+latex "-x^2" expression	{"node":["Negate",["Power","x",2]],"errors":[]}
+latex "-x^2" statement	{"node":["Expression",["Negate",["Power","x",2]]],"errors":[]}
+latex ".5" auto	{"node":["Expression",0.5],"errors":[]}
+latex ".5" expression	{"node":0.5,"errors":[]}
+latex ".5" statement	{"node":["Expression",0.5],"errors":[]}
+latex "1 2 3" auto	{"node":["Expression",123],"errors":[]}
+latex "1 2 3" expression	{"node":123,"errors":[]}
+latex "1 2 3" statement	{"node":["Expression",123],"errors":[]}
+latex "1" auto	{"node":["Expression",1],"errors":[]}
+latex "1" expression	{"node":1,"errors":[]}
+latex "1" statement	{"node":["Expression",1],"errors":[]}
+latex "1)" auto	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n2","owner":null,"slot":null}]}
+latex "1)" expression	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n2","owner":null,"slot":null}]}
+latex "1)" statement	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Closing delimiter \")\" has no matching opener","node":"auto_n2","owner":null,"slot":null}]}
+latex "1+2" auto	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "1+2" expression	{"node":["Add",1,2],"errors":[]}
+latex "1+2" statement	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "1," auto	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n2","owner":null,"slot":null}]}
+latex "1," expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "1," statement	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n2","owner":null,"slot":null}]}
+latex "1,,2" auto	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n3","owner":null,"slot":null}]}
+latex "1,,2" expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "1,,2" statement	{"node":null,"errors":[{"code":"missingOperand","message":"A list has an empty element","node":"auto_n3","owner":null,"slot":null}]}
+latex "1,2,3" auto	{"node":["List",1,2,3],"errors":[]}
+latex "1,2,3" expression	{"node":null,"errors":[{"code":"unexpectedToken","message":"Unexpected \",\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "1,2,3" statement	{"node":["List",1,2,3],"errors":[]}
+latex "1-2-3" auto	{"node":["Expression",["Subtract",["Subtract",1,2],3]],"errors":[]}
+latex "1-2-3" expression	{"node":["Subtract",["Subtract",1,2],3],"errors":[]}
+latex "1-2-3" statement	{"node":["Expression",["Subtract",["Subtract",1,2],3]],"errors":[]}
+latex "1.2.3" auto	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \"1.2.3\"","node":"auto_n4","owner":null,"slot":null}]}
+latex "1.2.3" expression	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \"1.2.3\"","node":"auto_n4","owner":null,"slot":null}]}
+latex "1.2.3" statement	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \"1.2.3\"","node":"auto_n4","owner":null,"slot":null}]}
+latex "1.5" auto	{"node":["Expression",1.5],"errors":[]}
+latex "1.5" expression	{"node":1.5,"errors":[]}
+latex "1.5" statement	{"node":["Expression",1.5],"errors":[]}
+latex "1/2/3" auto	{"node":["Expression",["Divide",["Divide",1,2],3]],"errors":[]}
+latex "1/2/3" expression	{"node":["Divide",["Divide",1,2],3],"errors":[]}
+latex "1/2/3" statement	{"node":["Expression",["Divide",["Divide",1,2],3]],"errors":[]}
+latex "12" auto	{"node":["Expression",12],"errors":[]}
+latex "12" expression	{"node":12,"errors":[]}
+latex "12" statement	{"node":["Expression",12],"errors":[]}
+latex "2 x 3" auto	{"node":["Expression",["Multiply",["Multiply",2,"x"],3]],"errors":[]}
+latex "2 x 3" expression	{"node":["Multiply",["Multiply",2,"x"],3],"errors":[]}
+latex "2 x 3" statement	{"node":["Expression",["Multiply",["Multiply",2,"x"],3]],"errors":[]}
+latex "2x" auto	{"node":["Expression",["Multiply",2,"x"]],"errors":[]}
+latex "2x" expression	{"node":["Multiply",2,"x"],"errors":[]}
+latex "2x" statement	{"node":["Expression",["Multiply",2,"x"]],"errors":[]}
+latex "2x+1" auto	{"node":["Expression",["Add",["Multiply",2,"x"],1]],"errors":[]}
+latex "2x+1" expression	{"node":["Add",["Multiply",2,"x"],1],"errors":[]}
+latex "2x+1" statement	{"node":["Expression",["Add",["Multiply",2,"x"],1]],"errors":[]}
+latex "5." auto	{"node":["Expression",5.0],"errors":[]}
+latex "5." expression	{"node":5.0,"errors":[]}
+latex "5." statement	{"node":["Expression",5.0],"errors":[]}
+latex "= 1" auto	{"node":null,"errors":[{"code":"malformedRelation","message":"A relation has no operand","node":"auto_n1","owner":null,"slot":null}]}
+latex "= 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n1","owner":null,"slot":null}]}
+latex "= 1" statement	{"node":null,"errors":[{"code":"malformedRelation","message":"A relation has no operand","node":"auto_n1","owner":null,"slot":null}]}
+latex "[1,2]" auto	{"node":["List",1,2],"errors":[]}
+latex "[1,2]" expression	{"node":["Vector",1,2],"errors":[]}
+latex "[1,2]" statement	{"node":["List",1,2],"errors":[]}
+latex "\\alpha + \\beta" auto	{"node":["Expression",["Add","alpha","beta"]],"errors":[]}
+latex "\\alpha + \\beta" expression	{"node":["Add","alpha","beta"],"errors":[]}
+latex "\\alpha + \\beta" statement	{"node":["Expression",["Add","alpha","beta"]],"errors":[]}
+latex "\\begin{cases} x & 1 \\\\ 2 \\end{cases}" auto	{"node":null,"errors":[{"code":"malformedRelation","message":"A piecewise condition needs a relation","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x & 1 \\\\ 2 \\end{cases}" expression	{"node":null,"errors":[{"code":"piecewiseInExpression","message":"A piecewise function is a statement","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x & 1 \\\\ 2 \\end{cases}" statement	{"node":null,"errors":[{"code":"malformedRelation","message":"A piecewise condition needs a relation","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x & \\text{foo} \\end{cases}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"A text condition is only supported for \"otherwise\"","node":"auto_n5","owner":null,"slot":null}]}
+latex "\\begin{cases} x & \\text{foo} \\end{cases}" expression	{"node":null,"errors":[{"code":"piecewiseInExpression","message":"A piecewise function is a statement","node":"auto_n6","owner":null,"slot":null}]}
+latex "\\begin{cases} x & \\text{foo} \\end{cases}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"A text condition is only supported for \"otherwise\"","node":"auto_n5","owner":null,"slot":null}]}
+latex "\\begin{cases} x & \\text{otherwise} \\end{cases}" auto	{"node":["Piecewise",["Branch","x",null]],"errors":[]}
+latex "\\begin{cases} x & \\text{otherwise} \\end{cases}" expression	{"node":null,"errors":[{"code":"piecewiseInExpression","message":"A piecewise function is a statement","node":"auto_n12","owner":null,"slot":null}]}
+latex "\\begin{cases} x & \\text{otherwise} \\end{cases}" statement	{"node":["Piecewise",["Branch","x",null]],"errors":[]}
+latex "\\begin{cases} x & y \\\\ \\end{cases}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x & y \\\\ \\end{cases}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x & y \\\\ \\end{cases}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\begin{cases} x \\end{cases}" auto	{"node":["Piecewise",["Branch","x",null]],"errors":[]}
+latex "\\begin{cases} x \\end{cases}" expression	{"node":null,"errors":[{"code":"piecewiseInExpression","message":"A piecewise function is a statement","node":"auto_n2","owner":null,"slot":null}]}
+latex "\\begin{cases} x \\end{cases}" statement	{"node":["Piecewise",["Branch","x",null]],"errors":[]}
+latex "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Matrix \"pmatrix\" has no numeric export","node":"auto_n5","owner":null,"slot":null}]}
+latex "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Matrix \"pmatrix\" has no numeric export","node":"auto_n5","owner":null,"slot":null}]}
+latex "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Matrix \"pmatrix\" has no numeric export","node":"auto_n5","owner":null,"slot":null}]}
+latex "\\ce{H2O}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Chemistry has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\ce{H2O}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Chemistry has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\ce{H2O}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Chemistry has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\exp x" auto	{"node":["Expression",["Exp","x"]],"errors":[]}
+latex "\\exp x" expression	{"node":["Exp","x"],"errors":[]}
+latex "\\exp x" statement	{"node":["Expression",["Exp","x"]],"errors":[]}
+latex "\\factorial(x)" auto	{"decodeError":"KaTeX parse error: Undefined control sequence: \\factorial at position 1: \\̲f̲a̲c̲t̲o̲r̲i̲a̲l̲(x)"}
+latex "\\factorial(x)" expression	{"decodeError":"KaTeX parse error: Undefined control sequence: \\factorial at position 1: \\̲f̲a̲c̲t̲o̲r̲i̲a̲l̲(x)"}
+latex "\\factorial(x)" statement	{"decodeError":"KaTeX parse error: Undefined control sequence: \\factorial at position 1: \\̲f̲a̲c̲t̲o̲r̲i̲a̲l̲(x)"}
+latex "\\frac{1}{2}" auto	{"node":["Expression",["Divide",1,2]],"errors":[]}
+latex "\\frac{1}{2}" expression	{"node":["Divide",1,2],"errors":[]}
+latex "\\frac{1}{2}" statement	{"node":["Expression",["Divide",1,2]],"errors":[]}
+latex "\\frac{1}{x}" auto	{"node":["Expression",["Divide",1,"x"]],"errors":[]}
+latex "\\frac{1}{x}" expression	{"node":["Divide",1,"x"],"errors":[]}
+latex "\\frac{1}{x}" statement	{"node":["Expression",["Divide",1,"x"]],"errors":[]}
+latex "\\frac{d}{d\\sin}x" auto	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\frac{d}{d\\sin}x" expression	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\frac{d}{d\\sin}x" statement	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\frac{d}{dx}" auto	{"node":null,"errors":[{"code":"missingDerivativeBody","message":"A derivative prefix needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\frac{d}{dx}" expression	{"node":null,"errors":[{"code":"missingDerivativeBody","message":"A derivative prefix needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\frac{d}{dx}" statement	{"node":null,"errors":[{"code":"missingDerivativeBody","message":"A derivative prefix needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\frac{d}{dx}x^2" auto	{"node":["Expression",["Derivative",["Power","x",2],"x"]],"errors":[]}
+latex "\\frac{d}{dx}x^2" expression	{"node":["Derivative",["Power","x",2],"x"],"errors":[]}
+latex "\\frac{d}{dx}x^2" statement	{"node":["Expression",["Derivative",["Power","x",2],"x"]],"errors":[]}
+latex "\\frac{d}{dy}y" auto	{"node":["Expression",["Derivative","y","y"]],"errors":[]}
+latex "\\frac{d}{dy}y" expression	{"node":["Derivative","y","y"],"errors":[]}
+latex "\\frac{d}{dy}y" statement	{"node":["Expression",["Derivative","y","y"]],"errors":[]}
+latex "\\infty" auto	{"node":["Expression","infinity"],"errors":[]}
+latex "\\infty" expression	{"node":"infinity","errors":[]}
+latex "\\infty" statement	{"node":["Expression","infinity"],"errors":[]}
+latex "\\int x dx" auto	{"node":["Expression",["Integral","x","x",null,null]],"errors":[]}
+latex "\\int x dx" expression	{"node":["Integral","x","x",null,null],"errors":[]}
+latex "\\int x dx" statement	{"node":["Expression",["Integral","x","x",null,null]],"errors":[]}
+latex "\\int x" auto	{"node":["Expression",["Integral","x",null,null,null]],"errors":[]}
+latex "\\int x" expression	{"node":["Integral","x",null,null,null],"errors":[]}
+latex "\\int x" statement	{"node":["Expression",["Integral","x",null,null,null]],"errors":[]}
+latex "\\int x/y dx" auto	{"node":["Expression",["Integral",["Divide","x","y"],"x",null,null]],"errors":[]}
+latex "\\int x/y dx" expression	{"node":["Integral",["Divide","x","y"],"x",null,null],"errors":[]}
+latex "\\int x/y dx" statement	{"node":["Expression",["Integral",["Divide","x","y"],"x",null,null]],"errors":[]}
+latex "\\int_0^1 \\frac{x}{2} dx" auto	{"node":["Expression",["Integral",["Divide","x",2],"x",0,1]],"errors":[]}
+latex "\\int_0^1 \\frac{x}{2} dx" expression	{"node":["Integral",["Divide","x",2],"x",0,1],"errors":[]}
+latex "\\int_0^1 \\frac{x}{2} dx" statement	{"node":["Expression",["Integral",["Divide","x",2],"x",0,1]],"errors":[]}
+latex "\\int_0^1 x dx" auto	{"node":["Expression",["Integral","x","x",0,1]],"errors":[]}
+latex "\\int_0^1 x dx" expression	{"node":["Integral","x","x",0,1],"errors":[]}
+latex "\\int_0^1 x dx" statement	{"node":["Expression",["Integral","x","x",0,1]],"errors":[]}
+latex "\\int_0^1 x^2 dx" auto	{"node":["Expression",["Integral",["Power","x",2],"x",0,1]],"errors":[]}
+latex "\\int_0^1 x^2 dx" expression	{"node":["Integral",["Power","x",2],"x",0,1],"errors":[]}
+latex "\\int_0^1 x^2 dx" statement	{"node":["Expression",["Integral",["Power","x",2],"x",0,1]],"errors":[]}
+latex "\\left(1" auto	{"decodeError":"KaTeX parse error: Expected '\\right', got 'EOF' at end of input: \\left(1"}
+latex "\\left(1" expression	{"decodeError":"KaTeX parse error: Expected '\\right', got 'EOF' at end of input: \\left(1"}
+latex "\\left(1" statement	{"decodeError":"KaTeX parse error: Expected '\\right', got 'EOF' at end of input: \\left(1"}
+latex "\\left(1+2\\right)" auto	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "\\left(1+2\\right)" expression	{"node":["Add",1,2],"errors":[]}
+latex "\\left(1+2\\right)" statement	{"node":["Expression",["Add",1,2]],"errors":[]}
+latex "\\left[1,2\\right]" auto	{"node":["List",1,2],"errors":[]}
+latex "\\left[1,2\\right]" expression	{"node":["Vector",1,2],"errors":[]}
+latex "\\left[1,2\\right]" statement	{"node":["List",1,2],"errors":[]}
+latex "\\left\\langle 1 \\right\\rangle" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Delimiter \"\\langle…\\rangle\" has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\langle 1 \\right\\rangle" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Delimiter \"\\langle…\\rangle\" has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\langle 1 \\right\\rangle" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Delimiter \"\\langle…\\rangle\" has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\lceil 1.2 \\right\\rceil" auto	{"node":["Expression",["Ceil",1.2]],"errors":[]}
+latex "\\left\\lceil 1.2 \\right\\rceil" expression	{"node":["Ceil",1.2],"errors":[]}
+latex "\\left\\lceil 1.2 \\right\\rceil" statement	{"node":["Expression",["Ceil",1.2]],"errors":[]}
+latex "\\left\\lfloor 1.2 \\right\\rfloor" auto	{"node":["Expression",["Floor",1.2]],"errors":[]}
+latex "\\left\\lfloor 1.2 \\right\\rfloor" expression	{"node":["Floor",1.2],"errors":[]}
+latex "\\left\\lfloor 1.2 \\right\\rfloor" statement	{"node":["Expression",["Floor",1.2]],"errors":[]}
+latex "\\left\\{1,2\\right\\}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Set literals have no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\{1,2\\right\\}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Set literals have no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\{1,2\\right\\}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Set literals have no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\left\\{1\\right\\}" auto	{"node":["Expression",1],"errors":[]}
+latex "\\left\\{1\\right\\}" expression	{"node":1,"errors":[]}
+latex "\\left\\{1\\right\\}" statement	{"node":["Expression",1],"errors":[]}
+latex "\\left| -1 \\right|" auto	{"node":["Expression",["Abs",["Negate",1]]],"errors":[]}
+latex "\\left| -1 \\right|" expression	{"node":["Abs",["Negate",1]],"errors":[]}
+latex "\\left| -1 \\right|" statement	{"node":["Expression",["Abs",["Negate",1]]],"errors":[]}
+latex "\\lim x" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs a variable and a target","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim x" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs a variable and a target","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim x" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs a variable and a target","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{\\to 0} x" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{\\to 0} x" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{\\to 0} x" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x = 0} x" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs an arrow (\\to)","node":"auto_n3","owner":null,"slot":null}]}
+latex "\\lim_{x = 0} x" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs an arrow (\\to)","node":"auto_n3","owner":null,"slot":null}]}
+latex "\\lim_{x = 0} x" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit needs an arrow (\\to)","node":"auto_n3","owner":null,"slot":null}]}
+latex "\\lim_{x \\to 0^+} x" auto	{"node":["Expression",["Limit","x","x",0,"right"]],"errors":[]}
+latex "\\lim_{x \\to 0^+} x" expression	{"node":["Limit","x","x",0,"right"],"errors":[]}
+latex "\\lim_{x \\to 0^+} x" statement	{"node":["Expression",["Limit","x","x",0,"right"]],"errors":[]}
+latex "\\lim_{x \\to 0^-} x" auto	{"node":["Expression",["Limit","x","x",0,"left"]],"errors":[]}
+latex "\\lim_{x \\to 0^-} x" expression	{"node":["Limit","x","x",0,"left"],"errors":[]}
+latex "\\lim_{x \\to 0^-} x" statement	{"node":["Expression",["Limit","x","x",0,"left"]],"errors":[]}
+latex "\\lim_{x \\to 0} x" auto	{"node":["Expression",["Limit","x","x",0,"both"]],"errors":[]}
+latex "\\lim_{x \\to 0} x" expression	{"node":["Limit","x","x",0,"both"],"errors":[]}
+latex "\\lim_{x \\to 0} x" statement	{"node":["Expression",["Limit","x","x",0,"both"]],"errors":[]}
+latex "\\lim_{x \\to 0}" auto	{"node":null,"errors":[{"code":"missingBody","message":"This operator needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x \\to 0}" expression	{"node":null,"errors":[{"code":"missingBody","message":"This operator needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x \\to 0}" statement	{"node":null,"errors":[{"code":"missingBody","message":"This operator needs a body","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x \\to} x" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x \\to} x" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\lim_{x \\to} x" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A limit relation needs both sides","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\ln x" auto	{"node":["Expression",["Ln","x"]],"errors":[]}
+latex "\\ln x" expression	{"node":["Ln","x"],"errors":[]}
+latex "\\ln x" statement	{"node":["Expression",["Ln","x"]],"errors":[]}
+latex "\\log x" auto	{"node":["Expression",["Log",10,"x"]],"errors":[]}
+latex "\\log x" expression	{"node":["Log",10,"x"],"errors":[]}
+latex "\\log x" statement	{"node":["Expression",["Log",10,"x"]],"errors":[]}
+latex "\\log^2 x" auto	{"node":["Expression",["Power",["Log",10,"x"],2]],"errors":[]}
+latex "\\log^2 x" expression	{"node":["Power",["Log",10,"x"],2],"errors":[]}
+latex "\\log^2 x" statement	{"node":["Expression",["Power",["Log",10,"x"],2]],"errors":[]}
+latex "\\log^{}x" auto	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "\\log^{}x" expression	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "\\log^{}x" statement	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "\\log_2 x" auto	{"node":["Expression",["Log",2,"x"]],"errors":[]}
+latex "\\log_2 x" expression	{"node":["Log",2,"x"],"errors":[]}
+latex "\\log_2 x" statement	{"node":["Expression",["Log",2,"x"]],"errors":[]}
+latex "\\log_2^3 x" auto	{"node":["Expression",["Power",["Log",2,"x"],3]],"errors":[]}
+latex "\\log_2^3 x" expression	{"node":["Power",["Log",2,"x"],3],"errors":[]}
+latex "\\log_2^3 x" statement	{"node":["Expression",["Power",["Log",2,"x"],3]],"errors":[]}
+latex "\\mod(5)" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n9","owner":null,"slot":null}]}
+latex "\\mod(5)" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n9","owner":null,"slot":null}]}
+latex "\\mod(5)" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n9","owner":null,"slot":null}]}
+latex "\\mod(5,2)" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n11","owner":null,"slot":null}]}
+latex "\\mod(5,2)" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n11","owner":null,"slot":null}]}
+latex "\\mod(5,2)" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Raw LaTeX has no structured export","node":"auto_n11","owner":null,"slot":null}]}
+latex "\\pi r^2" auto	{"node":["Expression",["Multiply","pi",["Power","r",2]]],"errors":[]}
+latex "\\pi r^2" expression	{"node":["Multiply","pi",["Power","r",2]],"errors":[]}
+latex "\\pi r^2" statement	{"node":["Expression",["Multiply","pi",["Power","r",2]]],"errors":[]}
+latex "\\prod_{k=0}^{3} k" auto	{"node":["Expression",["Product","k","k",0,3]],"errors":[]}
+latex "\\prod_{k=0}^{3} k" expression	{"node":["Product","k","k",0,3],"errors":[]}
+latex "\\prod_{k=0}^{3} k" statement	{"node":["Expression",["Product","k","k",0,3]],"errors":[]}
+latex "\\root(3)" auto	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3)"}
+latex "\\root(3)" expression	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3)"}
+latex "\\root(3)" statement	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3)"}
+latex "\\root(3,8)" auto	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3,8)"}
+latex "\\root(3,8)" expression	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3,8)"}
+latex "\\root(3,8)" statement	{"decodeError":"KaTeX parse error: Undefined control sequence: \\root at position 1: \\̲r̲o̲o̲t̲(3,8)"}
+latex "\\sin + 1" auto	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin + 1" expression	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin + 1" statement	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin x" auto	{"node":["Expression",["Sin","x"]],"errors":[]}
+latex "\\sin x" expression	{"node":["Sin","x"],"errors":[]}
+latex "\\sin x" statement	{"node":["Expression",["Sin","x"]],"errors":[]}
+latex "\\sin" auto	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin" expression	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin" statement	{"node":null,"errors":[{"code":"missingFunctionArgument","message":"A function has no argument","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sin(1+)" auto	{"node":null,"errors":[{"code":"missingOperand","message":"Operator \"+\" has no right operand","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\sin(1+)" expression	{"node":null,"errors":[{"code":"missingOperand","message":"Operator \"+\" has no right operand","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\sin(1+)" statement	{"node":null,"errors":[{"code":"missingOperand","message":"Operator \"+\" has no right operand","node":"auto_n4","owner":null,"slot":null}]}
+latex "\\sin(x)" auto	{"node":["Expression",["Sin","x"]],"errors":[]}
+latex "\\sin(x)" expression	{"node":["Sin","x"],"errors":[]}
+latex "\\sin(x)" statement	{"node":["Expression",["Sin","x"]],"errors":[]}
+latex "\\sin(x)^{-1}" auto	{"node":["Expression",["Power",["Sin","x"],["Negate",1]]],"errors":[]}
+latex "\\sin(x)^{-1}" expression	{"node":["Power",["Sin","x"],["Negate",1]],"errors":[]}
+latex "\\sin(x)^{-1}" statement	{"node":["Expression",["Power",["Sin","x"],["Negate",1]]],"errors":[]}
+latex "\\sin^2 x" auto	{"node":["Expression",["Power",["Sin","x"],2]],"errors":[]}
+latex "\\sin^2 x" expression	{"node":["Power",["Sin","x"],2],"errors":[]}
+latex "\\sin^2 x" statement	{"node":["Expression",["Power",["Sin","x"],2]],"errors":[]}
+latex "\\sin^{-1}x" auto	{"node":["Expression",["Asin","x"]],"errors":[],"ambiguities":[{"kind":"inverseNotation","node":"auto_n2","alternatives":[["Power",["Sin","x"],["Negate",1]]]}]}
+latex "\\sin^{-1}x" expression	{"node":["Asin","x"],"errors":[],"ambiguities":[{"kind":"inverseNotation","node":"auto_n2","alternatives":[["Power",["Sin","x"],["Negate",1]]]}]}
+latex "\\sin^{-1}x" statement	{"node":["Expression",["Asin","x"]],"errors":[],"ambiguities":[{"kind":"inverseNotation","node":"auto_n2","alternatives":[["Power",["Sin","x"],["Negate",1]]]}]}
+latex "\\sin^{-2}x" auto	{"node":["Expression",["Power",["Sin","x"],["Negate",2]]],"errors":[]}
+latex "\\sin^{-2}x" expression	{"node":["Power",["Sin","x"],["Negate",2]],"errors":[]}
+latex "\\sin^{-2}x" statement	{"node":["Expression",["Power",["Sin","x"],["Negate",2]]],"errors":[]}
+latex "\\sqrt x" auto	{"node":["Expression",["Sqrt","x"]],"errors":[]}
+latex "\\sqrt x" expression	{"node":["Sqrt","x"],"errors":[]}
+latex "\\sqrt x" statement	{"node":["Expression",["Sqrt","x"]],"errors":[]}
+latex "\\sqrt[3]{2}" auto	{"node":["Expression",["Root",3,2]],"errors":[]}
+latex "\\sqrt[3]{2}" expression	{"node":["Root",3,2],"errors":[]}
+latex "\\sqrt[3]{2}" statement	{"node":["Expression",["Root",3,2]],"errors":[]}
+latex "\\sqrt{2}" auto	{"node":["Expression",["Sqrt",2]],"errors":[]}
+latex "\\sqrt{2}" expression	{"node":["Sqrt",2],"errors":[]}
+latex "\\sqrt{2}" statement	{"node":["Expression",["Sqrt",2]],"errors":[]}
+latex "\\sum n" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum n" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum n" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A sum or product needs a bound variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{=1}^{2} n" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{=1}^{2} n" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{=1}^{2} n" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{n=1} n" auto	{"node":["Expression",["Sum","n","n",1,null]],"errors":[]}
+latex "\\sum_{n=1} n" expression	{"node":["Sum","n","n",1,null],"errors":[]}
+latex "\\sum_{n=1} n" statement	{"node":["Expression",["Sum","n","n",1,null]],"errors":[]}
+latex "\\sum_{n=1}^{10} \\frac{n}{2}" auto	{"node":["Expression",["Sum",["Divide","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} \\frac{n}{2}" expression	{"node":["Sum",["Divide","n",2],"n",1,10],"errors":[]}
+latex "\\sum_{n=1}^{10} \\frac{n}{2}" statement	{"node":["Expression",["Sum",["Divide","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n" auto	{"node":["Expression",["Sum","n","n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n" expression	{"node":["Sum","n","n",1,10],"errors":[]}
+latex "\\sum_{n=1}^{10} n" statement	{"node":["Expression",["Sum","n","n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n/2" auto	{"node":["Expression",["Sum",["Divide","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n/2" expression	{"node":["Sum",["Divide","n",2],"n",1,10],"errors":[]}
+latex "\\sum_{n=1}^{10} n/2" statement	{"node":["Expression",["Sum",["Divide","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n^2" auto	{"node":["Expression",["Sum",["Power","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=1}^{10} n^2" expression	{"node":["Sum",["Power","n",2],"n",1,10],"errors":[]}
+latex "\\sum_{n=1}^{10} n^2" statement	{"node":["Expression",["Sum",["Power","n",2],"n",1,10]],"errors":[]}
+latex "\\sum_{n=}^{2} n" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{n=}^{2} n" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{n=}^{2} n" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound needs both a variable and a value","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{x+y}^{2} n" auto	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound variable must be a plain variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{x+y}^{2} n" expression	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound variable must be a plain variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\sum_{x+y}^{2} n" statement	{"node":null,"errors":[{"code":"malformedBounds","message":"A bound variable must be a plain variable","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\text{hello}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n6","owner":null,"slot":null}]}
+latex "\\text{hello}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n6","owner":null,"slot":null}]}
+latex "\\text{hello}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n6","owner":null,"slot":null}]}
+latex "\\text{}" auto	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\text{}" expression	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\text{}" statement	{"node":null,"errors":[{"code":"unsupportedConstruct","message":"Text has no numeric export","node":"auto_n1","owner":null,"slot":null}]}
+latex "\\unknown" auto	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲"}
+latex "\\unknown" expression	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲"}
+latex "\\unknown" statement	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲"}
+latex "\\unknown(x)" auto	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲(x)"}
+latex "\\unknown(x)" expression	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲(x)"}
+latex "\\unknown(x)" statement	{"decodeError":"KaTeX parse error: Undefined control sequence: \\unknown at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲(x)"}
+latex "^2" auto	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "^2" expression	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "^2" statement	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "_2" auto	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "_2" expression	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "_2" statement	{"node":null,"errors":[{"code":"malformedScript","message":"A script has no base","node":"auto_n1","owner":null,"slot":null}]}
+latex "a.b" auto	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \".\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "a.b" expression	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \".\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "a.b" statement	{"node":null,"errors":[{"code":"malformedNumber","message":"Malformed number \".\"","node":"auto_n2","owner":null,"slot":null}]}
+latex "f" auto	{"node":["Expression","f"],"errors":[]}
+latex "f" expression	{"node":"f","errors":[]}
+latex "f" statement	{"node":["Expression","f"],"errors":[]}
+latex "f()" auto	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n2","owner":null,"slot":null}]}
+latex "f()" expression	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n2","owner":null,"slot":null}]}
+latex "f()" statement	{"node":null,"errors":[{"code":"emptySlot","message":"A parenthesized group is empty","node":"auto_n2","owner":null,"slot":null}]}
+latex "f(1)" auto	{"node":["Expression",["Multiply","f",1]],"errors":[]}
+latex "f(1)" expression	{"node":["Multiply","f",1],"errors":[]}
+latex "f(1)" statement	{"node":["Expression",["Multiply","f",1]],"errors":[]}
+latex "f(1,2)" auto	{"node":["Expression",["Multiply","f",["PointExpression",1,2]]],"errors":[]}
+latex "f(1,2)" expression	{"node":["Multiply","f",["PointExpression",1,2]],"errors":[]}
+latex "f(1,2)" statement	{"node":["Expression",["Multiply","f",["PointExpression",1,2]]],"errors":[]}
+latex "f(x) = x^2" auto	{"node":["Equal",["Multiply","f","x"],["Power","x",2]],"errors":[]}
+latex "f(x) = x^2" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n5","owner":null,"slot":null}]}
+latex "f(x) = x^2" statement	{"node":["Equal",["Multiply","f","x"],["Power","x",2]],"errors":[]}
+latex "x < 1" auto	{"node":["Less","x",1],"errors":[]}
+latex "x < 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x < 1" statement	{"node":["Less","x",1],"errors":[]}
+latex "x = 1" auto	{"node":["Equal","x",1],"errors":[]}
+latex "x = 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x = 1" statement	{"node":["Equal","x",1],"errors":[]}
+latex "x = = 1" auto	{"node":null,"errors":[{"code":"malformedRelation","message":"Two relations have no operand between them","node":"auto_n3","owner":null,"slot":null}]}
+latex "x = = 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x = = 1" statement	{"node":null,"errors":[{"code":"malformedRelation","message":"Two relations have no operand between them","node":"auto_n3","owner":null,"slot":null}]}
+latex "x = y = 1" auto	{"node":["RelationChain",["=","="],["x","y",1]],"errors":[]}
+latex "x = y = 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x = y = 1" statement	{"node":["RelationChain",["=","="],["x","y",1]],"errors":[]}
+latex "x =" auto	{"node":null,"errors":[{"code":"malformedRelation","message":"A relation has no operand","node":"auto_n2","owner":null,"slot":null}]}
+latex "x =" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x =" statement	{"node":null,"errors":[{"code":"malformedRelation","message":"A relation has no operand","node":"auto_n2","owner":null,"slot":null}]}
+latex "x \\in 1" auto	{"node":["Relation","\\in","x",1],"errors":[]}
+latex "x \\in 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x \\in 1" statement	{"node":["Relation","\\in","x",1],"errors":[]}
+latex "x \\le 1" auto	{"node":["LessEqual","x",1],"errors":[]}
+latex "x \\le 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x \\le 1" statement	{"node":["LessEqual","x",1],"errors":[]}
+latex "x \\neq 1" auto	{"node":["NotEqual","x",1],"errors":[]}
+latex "x \\neq 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x \\neq 1" statement	{"node":["NotEqual","x",1],"errors":[]}
+latex "x \\to 1" auto	{"node":["Approaches","x",1],"errors":[]}
+latex "x \\to 1" expression	{"node":null,"errors":[{"code":"statementInExpression","message":"A relation needs statement entry","node":"auto_n2","owner":null,"slot":null}]}
+latex "x \\to 1" statement	{"node":["Approaches","x",1],"errors":[]}
+latex "x y" auto	{"node":["Expression",["Multiply","x","y"]],"errors":[]}
+latex "x y" expression	{"node":["Multiply","x","y"],"errors":[]}
+latex "x y" statement	{"node":["Expression",["Multiply","x","y"]],"errors":[]}
+latex "x!" auto	{"node":["Expression",["Factorial","x"]],"errors":[]}
+latex "x!" expression	{"node":["Factorial","x"],"errors":[]}
+latex "x!" statement	{"node":["Expression",["Factorial","x"]],"errors":[]}
+latex "x!^2" auto	{"node":["Expression",["Power",["Factorial","x"],2]],"errors":[]}
+latex "x!^2" expression	{"node":["Power",["Factorial","x"],2],"errors":[]}
+latex "x!^2" statement	{"node":["Expression",["Power",["Factorial","x"],2]],"errors":[]}
+latex "x" auto	{"node":["Expression","x"],"errors":[]}
+latex "x" expression	{"node":"x","errors":[]}
+latex "x" statement	{"node":["Expression","x"],"errors":[]}
+latex "x^" auto	{"decodeError":"KaTeX parse error: Expected group after '^' at position 2: x^̲"}
+latex "x^" expression	{"decodeError":"KaTeX parse error: Expected group after '^' at position 2: x^̲"}
+latex "x^" statement	{"decodeError":"KaTeX parse error: Expected group after '^' at position 2: x^̲"}
+latex "x^2!" auto	{"node":["Expression",["Factorial",["Power","x",2]]],"errors":[]}
+latex "x^2!" expression	{"node":["Factorial",["Power","x",2]],"errors":[]}
+latex "x^2!" statement	{"node":["Expression",["Factorial",["Power","x",2]]],"errors":[]}
+latex "x^2" auto	{"node":["Expression",["Power","x",2]],"errors":[]}
+latex "x^2" expression	{"node":["Power","x",2],"errors":[]}
+latex "x^2" statement	{"node":["Expression",["Power","x",2]],"errors":[]}
+latex "x^2_1" auto	{"node":["Expression",["Power",["Subscript","x",1],2]],"errors":[]}
+latex "x^2_1" expression	{"node":["Power",["Subscript","x",1],2],"errors":[]}
+latex "x^2_1" statement	{"node":["Expression",["Power",["Subscript","x",1],2]],"errors":[]}
+latex "x^{-1}" auto	{"node":["Expression",["Power","x",["Negate",1]]],"errors":[]}
+latex "x^{-1}" expression	{"node":["Power","x",["Negate",1]],"errors":[]}
+latex "x^{-1}" statement	{"node":["Expression",["Power","x",["Negate",1]]],"errors":[]}
+latex "x^{}" auto	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x^{}" expression	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x^{}" statement	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x^{}_2" auto	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x^{}_2" expression	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x^{}_2" statement	{"node":null,"errors":[{"code":"emptySlot","message":"Required slot 0 is empty","node":"auto_n2","owner":"auto_n2","slot":0}]}
+latex "x_" auto	{"decodeError":"KaTeX parse error: Expected group after '_' at position 2: x_̲"}
+latex "x_" expression	{"decodeError":"KaTeX parse error: Expected group after '_' at position 2: x_̲"}
+latex "x_" statement	{"decodeError":"KaTeX parse error: Expected group after '_' at position 2: x_̲"}
+latex "x_1" auto	{"node":["Expression",["Subscript","x",1]],"errors":[]}
+latex "x_1" expression	{"node":["Subscript","x",1],"errors":[]}
+latex "x_1" statement	{"node":["Expression",["Subscript","x",1]],"errors":[]}
+latex "x_1^2" auto	{"node":["Expression",["Power",["Subscript","x",1],2]],"errors":[]}
+latex "x_1^2" expression	{"node":["Power",["Subscript","x",1],2],"errors":[]}
+latex "x_1^2" statement	{"node":["Expression",["Power",["Subscript","x",1],2]],"errors":[]}
+latex "|" auto	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"|\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "|" expression	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"|\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "|" statement	{"node":null,"errors":[{"code":"unmatchedDelimiter","message":"Opening delimiter \"|\" has no matching closer","node":"auto_n1","owner":null,"slot":null}]}
+latex "|x|" auto	{"node":["Expression",["Abs","x"]],"errors":[]}
+latex "|x|" expression	{"node":["Abs","x"],"errors":[]}
+latex "|x|" statement	{"node":["Expression",["Abs","x"]],"errors":[]}
+no-implicit "(x+1)(x-1)"	{"node":null,"errors":[{"code":"implicitMultiplicationDisabled","message":"Adjacent values need an explicit operator","node":"auto_n6","owner":null,"slot":null}]}
+no-implicit "2 3"	{"node":["Expression",23],"errors":[]}
+no-implicit "2x"	{"node":null,"errors":[{"code":"implicitMultiplicationDisabled","message":"Adjacent values need an explicit operator","node":"auto_n2","owner":null,"slot":null}]}
+no-implicit "\\frac{1}{2}x"	{"node":null,"errors":[{"code":"implicitMultiplicationDisabled","message":"Adjacent values need an explicit operator","node":"auto_n4","owner":null,"slot":null}]}
+no-implicit "\\sin x"	{"node":["Expression",["Sin","x"]],"errors":[]}
+no-implicit "f(x)"	{"node":null,"errors":[{"code":"unknownFunction","message":"Name \"f\" is not a declared function","node":"auto_n1","owner":null,"slot":null}]}
+no-implicit "x y"	{"node":null,"errors":[{"code":"implicitMultiplicationDisabled","message":"Adjacent values need an explicit operator","node":"auto_n2","owner":null,"slot":null}]}
+no-implicit "x(x+1)"	{"node":null,"errors":[{"code":"unknownFunction","message":"Name \"x\" is not a declared function","node":"auto_n1","owner":null,"slot":null}]}
+no-implicit "x^{-1}"	{"node":["Expression",["Power","x",["Negate",1]]],"errors":[]}

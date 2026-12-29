@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Analyze
+        run: dart analyze --fatal-infos packages
+      - name: Format
+        run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
+      - name: Test math_editor_core
+        working-directory: packages/math_editor_core
+        run: dart test
+      - name: Test math_editor_expressions
+        working-directory: packages/math_editor_expressions
+        run: dart test
+      # The reference images of Linux are out of date, so the macOS job
+      # compares the images.
+      - name: Test flutter_math_editor
+        working-directory: packages/flutter_math_editor
+        run: flutter test --exclude-tags golden
+      - name: Test flutter_math_editor_keyboard
+        working-directory: packages/flutter_math_editor_keyboard
+        run: flutter test --exclude-tags golden
+      - name: Test the example
+        working-directory: packages/flutter_math_editor/example
+        run: flutter test
+
+  images:
+    # The reference images were made on macOS 15 with an Intel processor.
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Compare flutter_math_editor
+        working-directory: packages/flutter_math_editor
+        run: flutter test --tags golden
+      - name: Compare flutter_math_editor_keyboard
+        working-directory: packages/flutter_math_editor_keyboard
+        run: flutter test --tags golden
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: image-differences
+          retention-days: 2
+          if-no-files-found: ignore
+          path: packages/*/test/**/failures/*.png
