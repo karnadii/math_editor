@@ -621,7 +621,7 @@ final class LayoutHitMap {
   /// tolerance only absorbs global↔local rounding; it is far smaller than the
   /// distance from a glyph's edge to its centre, so before/after taps inside
   /// an atom keep their existing traversal-order behaviour.
-  static const double _caretTapRadius = 2.0;
+  static const double _caretTapRadius = 0.5;
 
   /// Caret order built once per layout. Both the `next` links above
   /// and selection-rect computation index into this map, avoiding an O(n²)
