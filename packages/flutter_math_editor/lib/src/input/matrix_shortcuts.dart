@@ -11,7 +11,13 @@ library;
 
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart'
-    show Action, CallbackAction, Intent, LogicalKeySet, VoidCallback;
+    show
+        Action,
+        CallbackAction,
+        Intent,
+        ShortcutActivator,
+        SingleActivator,
+        VoidCallback;
 
 import 'math_shortcuts.dart' show MathIntent, ShortcutMap;
 
@@ -52,31 +58,45 @@ class MathPreviousMatrixCellIntent extends MathIntent {
 }
 
 /// The key-to-intent map for the matrix shortcuts, for both `Ctrl` and `Cmd`.
-ShortcutMap matrixShortcuts() => Map.unmodifiable(<LogicalKeySet, Intent>{
-  for (final modifier in const <LogicalKeyboardKey>[
-    LogicalKeyboardKey.control,
-    LogicalKeyboardKey.meta,
-  ]) ...<LogicalKeySet, Intent>{
-    LogicalKeySet(modifier, LogicalKeyboardKey.enter):
-        const MathAddMatrixRowIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.numpadEnter):
-        const MathAddMatrixRowIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.shift, LogicalKeyboardKey.enter):
-        const MathRemoveMatrixRowIntent(),
-    LogicalKeySet(
-      modifier,
-      LogicalKeyboardKey.shift,
-      LogicalKeyboardKey.numpadEnter,
-    ): const MathRemoveMatrixRowIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.comma):
-        const MathAddMatrixColumnIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.period):
-        const MathRemoveMatrixColumnIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.arrowRight):
-        const MathNextMatrixCellIntent(),
-    LogicalKeySet(modifier, LogicalKeyboardKey.arrowLeft):
-        const MathPreviousMatrixCellIntent(),
-  },
+ShortcutMap matrixShortcuts() => Map.unmodifiable(<ShortcutActivator, Intent>{
+  const SingleActivator(LogicalKeyboardKey.enter, control: true):
+      const MathAddMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.enter, meta: true):
+      const MathAddMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.numpadEnter, control: true):
+      const MathAddMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.numpadEnter, meta: true):
+      const MathAddMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.enter, control: true, shift: true):
+      const MathRemoveMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.enter, meta: true, shift: true):
+      const MathRemoveMatrixRowIntent(),
+  const SingleActivator(
+    LogicalKeyboardKey.numpadEnter,
+    control: true,
+    shift: true,
+  ): const MathRemoveMatrixRowIntent(),
+  const SingleActivator(
+    LogicalKeyboardKey.numpadEnter,
+    meta: true,
+    shift: true,
+  ): const MathRemoveMatrixRowIntent(),
+  const SingleActivator(LogicalKeyboardKey.comma, control: true):
+      const MathAddMatrixColumnIntent(),
+  const SingleActivator(LogicalKeyboardKey.comma, meta: true):
+      const MathAddMatrixColumnIntent(),
+  const SingleActivator(LogicalKeyboardKey.period, control: true):
+      const MathRemoveMatrixColumnIntent(),
+  const SingleActivator(LogicalKeyboardKey.period, meta: true):
+      const MathRemoveMatrixColumnIntent(),
+  const SingleActivator(LogicalKeyboardKey.arrowRight, control: true):
+      const MathNextMatrixCellIntent(),
+  const SingleActivator(LogicalKeyboardKey.arrowRight, meta: true):
+      const MathNextMatrixCellIntent(),
+  const SingleActivator(LogicalKeyboardKey.arrowLeft, control: true):
+      const MathPreviousMatrixCellIntent(),
+  const SingleActivator(LogicalKeyboardKey.arrowLeft, meta: true):
+      const MathPreviousMatrixCellIntent(),
 });
 
 /// Builds the [Action]s backing [matrixShortcuts].

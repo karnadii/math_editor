@@ -12,7 +12,12 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart'
-    show TargetPlatform, ValueListenable, defaultTargetPlatform, immutable;
+    show
+        TargetPlatform,
+        ValueListenable,
+        defaultTargetPlatform,
+        immutable,
+        kIsWeb;
 import 'package:flutter/gestures.dart'
     show DragStartBehavior, DragStartDetails, GestureDragStartCallback;
 import 'package:flutter/rendering.dart'
@@ -54,7 +59,8 @@ import 'package:math_editor_core/math_editor_core.dart'
 
 import '../controller/math_editing_controller.dart'
     show MathEditingController, PendingPasteDocument;
-import '../foundation/math_clipboard.dart' show MathClipboard;
+import '../foundation/math_clipboard.dart'
+    show MathClipboard, mathClipboardHasPlainText;
 import '../render/render_math_editable.dart' show RenderMathEditableBox;
 import '../theme/math_editor_palette.dart' show MathEditorPalette;
 
@@ -133,6 +139,7 @@ class MathSelectionOverlay extends StatefulWidget {
     this.contextMenuBuilder,
     this.contextMenuRequest,
     this.dismissContextMenuRequest,
+    this.probeClipboard = !kIsWeb,
   });
 
   /// The editor whose selection the handles manipulate.
@@ -198,6 +205,12 @@ class MathSelectionOverlay extends StatefulWidget {
   /// Bumped by any primary interaction (tap, drag start) asking the overlay
   /// to dismiss the right-click context menu.
   final ValueListenable<int>? dismissContextMenuRequest;
+
+  /// Whether the overlay probes the platform clipboard before showing a
+  /// collapsed-caret toolbar or right-click context menu. Disabled on web so
+  /// browsers do not display a native "Paste" permission popup before the user
+  /// clicks Paste.
+  final bool probeClipboard;
 
   @override
   State<MathSelectionOverlay> createState() => _MathSelectionOverlayState();
@@ -367,6 +380,16 @@ class _MathSelectionOverlayState extends State<MathSelectionOverlay> {
   void _handleCollapsedToolbarRequest() {
     if (!mounted || widget.collapsedToolbarRequest?.value != true) return;
     if (!_isTouchPlatform) return;
+    if (!widget.probeClipboard) {
+      _pendingCollapsedToolbar = false;
+      _clipboardHasText = !widget.readOnly;
+      setState(() {
+        _showCollapsedToolbar =
+            widget.controller.selection.isCollapsed &&
+            widget.focusNode.hasFocus;
+      });
+      return;
+    }
     _pendingCollapsedToolbar = true;
     _probeClipboard();
   }
@@ -383,6 +406,12 @@ class _MathSelectionOverlayState extends State<MathSelectionOverlay> {
     // keeps its selection toolbar and handles instead.
     if (_isTouchPlatform) return;
     _contextMenuAnchor = anchor;
+    if (!widget.probeClipboard) {
+      _pendingContextMenu = false;
+      _clipboardHasText = !widget.readOnly;
+      setState(() => _showContextMenu = widget.focusNode.hasFocus);
+      return;
+    }
     if (widget.controller.selection.isCollapsed) {
       // Paste availability depends on the probed clipboard text, so a
       // collapsed caret waits for the probe (as the touch toolbar does).
@@ -408,15 +437,15 @@ class _MathSelectionOverlayState extends State<MathSelectionOverlay> {
   Future<void> _probeClipboard() async {
     final generation = _toolbarGeneration;
     final clipboard = widget.clipboard ?? widget.controller.clipboard;
-    String? text;
+    bool hasText;
     try {
-      text = await clipboard.getPlainText();
+      hasText = await mathClipboardHasPlainText(clipboard);
     } catch (_) {
-      text = null;
+      hasText = false;
     }
     if (!mounted || generation != _toolbarGeneration) return;
     setState(() {
-      _clipboardHasText = text != null && text.isNotEmpty;
+      _clipboardHasText = hasText;
       // A read-only field may still show the toolbar for its Select all
       // item; Paste additionally requires clipboard text (see items).
       _showCollapsedToolbar =

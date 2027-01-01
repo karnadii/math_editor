@@ -1,6 +1,6 @@
 name: flutter_math_editor
 description: A math editor for Flutter. Edit and show formulas with a caret, selection, LaTeX and spoken math.
-version: 0.1.1
+version: 0.1.2
 homepage: https://karnadii.github.io/math_editor/
 repository: https://github.com/karnadii/math_editor/tree/main/packages/flutter_math_editor
 issue_tracker: https://github.com/karnadii/math_editor/issues

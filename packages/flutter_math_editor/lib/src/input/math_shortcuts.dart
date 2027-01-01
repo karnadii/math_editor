@@ -1,19 +1,20 @@
 /// Hardware-keyboard bindings for the math field.
 ///
-/// [mathShortcuts] builds the `Map<LogicalKeySet, Intent>` consumed by a
+/// [mathShortcuts] builds the `Map<ShortcutActivator, Intent>` consumed by a
 /// `Shortcuts` widget. Both control- and meta-based variants are emitted for
-/// every command binding so the same map works with `Ctrl` on Windows/Linux
-/// and `Cmd` on macOS. The matching `Actions` map lives in `math_actions.dart`.
+/// every command binding on Apple platforms so the same map works with `Ctrl`
+/// on Windows/Linux and `Cmd` on macOS. The matching `Actions` map lives in
+/// `math_actions.dart`.
 library;
 
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart'
-    show Intent, LogicalKeySet, TraversalDirection;
+    show Intent, ShortcutActivator, SingleActivator, TraversalDirection;
 
 /// A key-to-intent map accepted by `Shortcuts.shortcuts`.
-typedef ShortcutMap = Map<LogicalKeySet, Intent>;
+typedef ShortcutMap = Map<ShortcutActivator, Intent>;
 
 /// Base class for intents produced by [mathShortcuts].
 abstract class MathIntent extends Intent {
@@ -31,6 +32,14 @@ class MathCopyIntent extends MathIntent {
 class MathPasteIntent extends MathIntent {
   /// Creates a paste intent.
   const MathPasteIntent();
+}
+
+/// Delegates a web native paste chord (`Cmd+V` on Apple, `Ctrl+V` elsewhere)
+/// to the browser's `<input>` paste event instead of calling
+/// `Clipboard.getData`.
+class MathWebNativePasteIntent extends MathIntent {
+  /// Creates a web native-paste intent.
+  const MathWebNativePasteIntent();
 }
 
 /// Copies the current selection and then deletes it.
@@ -160,55 +169,59 @@ class MathDocumentEndIntent extends MathIntent {
   final bool extend;
 }
 
-/// Cmd belongs to Apple platforms; Ctrl is the command modifier
-/// everywhere else. Booking both on Linux/Windows captured keys the field
-/// should let ancestors handle.
-List<LogicalKeyboardKey> _commandModifiersFor(TargetPlatform platform) =>
-    platform == TargetPlatform.macOS || platform == TargetPlatform.iOS
-    ? const <LogicalKeyboardKey>[
-        LogicalKeyboardKey.meta,
-        LogicalKeyboardKey.control,
-      ]
-    : const <LogicalKeyboardKey>[LogicalKeyboardKey.control];
-
 /// Returns the platform-appropriate map used by `MathField`.
 ///
 /// Built per call so a platform override (used by widget tests) is honoured;
 /// the map is otherwise identical between builds.
-ShortcutMap defaultMathShortcuts() => mathShortcuts();
+ShortcutMap defaultMathShortcuts({bool webNativePaste = false}) =>
+    mathShortcuts(webNativePaste: webNativePaste);
 
 /// Builds a fresh copy of the complete hardware shortcut map.
 ///
-/// Every command is registered twice, once with `Ctrl` and once with `Cmd`,
-/// and redo also covers `Ctrl/Cmd+Shift+Z`.
-ShortcutMap mathShortcuts({TargetPlatform? platform}) {
-  final shortcuts = <LogicalKeySet, Intent>{};
-  final modifiers = _commandModifiersFor(platform ?? defaultTargetPlatform);
+/// Uses [SingleActivator] so overlapping keys or macOS key-guard delays never
+/// suppress shortcuts. On Apple platforms every command is registered with
+/// both `Ctrl` and `Cmd`; elsewhere only `Ctrl` is bound. Redo also covers
+/// `Ctrl/Cmd+Shift+Z`.
+ShortcutMap mathShortcuts({
+  TargetPlatform? platform,
+  bool webNativePaste = false,
+}) {
+  final effectivePlatform = platform ?? defaultTargetPlatform;
+  final isApple =
+      effectivePlatform == TargetPlatform.macOS ||
+      effectivePlatform == TargetPlatform.iOS;
+  final shortcuts = <ShortcutActivator, Intent>{};
 
-  void addCommand(LogicalKeyboardKey key, Intent intent) {
-    for (final modifier in modifiers) {
-      shortcuts[LogicalKeySet(modifier, key)] = intent;
+  void addCommand(LogicalKeyboardKey key, Intent intent, {bool shift = false}) {
+    shortcuts[SingleActivator(key, control: true, shift: shift)] = intent;
+    if (isApple) {
+      shortcuts[SingleActivator(key, meta: true, shift: shift)] = intent;
     }
   }
 
   addCommand(LogicalKeyboardKey.keyC, const MathCopyIntent());
-  addCommand(LogicalKeyboardKey.keyV, const MathPasteIntent());
+  if (webNativePaste) {
+    if (isApple) {
+      shortcuts[const SingleActivator(LogicalKeyboardKey.keyV, meta: true)] =
+          const MathWebNativePasteIntent();
+      shortcuts[const SingleActivator(LogicalKeyboardKey.keyV, control: true)] =
+          const MathPasteIntent();
+    } else {
+      shortcuts[const SingleActivator(LogicalKeyboardKey.keyV, control: true)] =
+          const MathWebNativePasteIntent();
+    }
+  } else {
+    addCommand(LogicalKeyboardKey.keyV, const MathPasteIntent());
+  }
   addCommand(LogicalKeyboardKey.keyX, const MathCutIntent());
   addCommand(LogicalKeyboardKey.keyZ, const MathUndoIntent());
   addCommand(LogicalKeyboardKey.keyY, const MathRedoIntent());
   addCommand(LogicalKeyboardKey.keyA, const MathSelectAllIntent());
-  for (final modifier in modifiers) {
-    shortcuts[LogicalKeySet(
-          modifier,
-          LogicalKeyboardKey.shift,
-          LogicalKeyboardKey.keyZ,
-        )] =
-        const MathRedoIntent();
-  }
+  addCommand(LogicalKeyboardKey.keyZ, const MathRedoIntent(), shift: true);
 
   void addMove(LogicalKeyboardKey key, TraversalDirection direction) {
-    shortcuts[LogicalKeySet(key)] = MathMoveIntent(direction);
-    shortcuts[LogicalKeySet(LogicalKeyboardKey.shift, key)] = MathMoveIntent(
+    shortcuts[SingleActivator(key)] = MathMoveIntent(direction);
+    shortcuts[SingleActivator(key, shift: true)] = MathMoveIntent(
       direction,
       extend: true,
     );
@@ -219,19 +232,22 @@ ShortcutMap mathShortcuts({TargetPlatform? platform}) {
   addMove(LogicalKeyboardKey.arrowUp, TraversalDirection.up);
   addMove(LogicalKeyboardKey.arrowDown, TraversalDirection.down);
 
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.home)] = const MathHomeIntent();
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.shift, LogicalKeyboardKey.home)] =
+  shortcuts[const SingleActivator(LogicalKeyboardKey.home)] =
+      const MathHomeIntent();
+  shortcuts[const SingleActivator(LogicalKeyboardKey.home, shift: true)] =
       const MathHomeIntent(extend: true);
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.end)] = const MathEndIntent();
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.shift, LogicalKeyboardKey.end)] =
+  shortcuts[const SingleActivator(LogicalKeyboardKey.end)] =
+      const MathEndIntent();
+  shortcuts[const SingleActivator(LogicalKeyboardKey.end, shift: true)] =
       const MathEndIntent(extend: true);
 
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.tab)] = const MathTabIntent();
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.shift, LogicalKeyboardKey.tab)] =
+  shortcuts[const SingleActivator(LogicalKeyboardKey.tab)] =
+      const MathTabIntent();
+  shortcuts[const SingleActivator(LogicalKeyboardKey.tab, shift: true)] =
       const MathTabIntent(backward: true);
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.backspace)] =
+  shortcuts[const SingleActivator(LogicalKeyboardKey.backspace)] =
       const MathBackspaceIntent();
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.delete)] =
+  shortcuts[const SingleActivator(LogicalKeyboardKey.delete)] =
       const MathDeleteIntent();
   // Slot-boundary deletion and document-edge motion under the command
   // modifier (Ctrl, plus Cmd on Apple platforms like every command).
@@ -239,26 +255,20 @@ ShortcutMap mathShortcuts({TargetPlatform? platform}) {
   addCommand(LogicalKeyboardKey.delete, const MathDeleteToSlotEndIntent());
   addCommand(LogicalKeyboardKey.home, const MathDocumentHomeIntent());
   addCommand(LogicalKeyboardKey.end, const MathDocumentEndIntent());
-  for (final modifier in modifiers) {
-    shortcuts[LogicalKeySet(
-      modifier,
-      LogicalKeyboardKey.shift,
-      LogicalKeyboardKey.home,
-    )] = const MathDocumentHomeIntent(
-      extend: true,
-    );
-    shortcuts[LogicalKeySet(
-      modifier,
-      LogicalKeyboardKey.shift,
-      LogicalKeyboardKey.end,
-    )] = const MathDocumentEndIntent(
-      extend: true,
-    );
-  }
-  final submit = const MathSubmitIntent();
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.enter)] = submit;
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.numpadEnter)] = submit;
-  shortcuts[LogicalKeySet(LogicalKeyboardKey.escape)] =
+  addCommand(
+    LogicalKeyboardKey.home,
+    const MathDocumentHomeIntent(extend: true),
+    shift: true,
+  );
+  addCommand(
+    LogicalKeyboardKey.end,
+    const MathDocumentEndIntent(extend: true),
+    shift: true,
+  );
+  const submit = MathSubmitIntent();
+  shortcuts[const SingleActivator(LogicalKeyboardKey.enter)] = submit;
+  shortcuts[const SingleActivator(LogicalKeyboardKey.numpadEnter)] = submit;
+  shortcuts[const SingleActivator(LogicalKeyboardKey.escape)] =
       const MathCancelCommandIntent();
 
   // Printable characters are deliberately absent. `Shortcuts` matches

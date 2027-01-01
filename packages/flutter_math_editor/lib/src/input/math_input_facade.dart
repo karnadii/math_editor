@@ -99,6 +99,12 @@ class MathInputDelegate {
         .catchError((Object _) {});
   }
 
+  /// Inserts already-read clipboard [text] at the current selection.
+  void pasteText(String text) {
+    if (text.isEmpty) return;
+    controller.pasteAt(text);
+  }
+
   /// Selects every node of the root slot.
   void selectAll() {
     final root = controller.document.root;

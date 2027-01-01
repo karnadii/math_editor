@@ -75,3 +75,17 @@ final class InMemoryMathClipboard extends MathClipboard {
   @override
   Future<String?> getPlainText() async => _text;
 }
+
+/// Reports whether [clipboard] currently holds non-empty plain text without
+/// reading clipboard contents on platforms where full reads trigger a
+/// paste-access prompt or toast (such as iOS 16+ and Android 12+).
+Future<bool> mathClipboardHasPlainText(MathClipboard clipboard) async {
+  if (clipboard is SystemMathClipboard) {
+    return Clipboard.hasStrings();
+  }
+  if (clipboard is InMemoryMathClipboard) {
+    return clipboard.read()?.isNotEmpty ?? false;
+  }
+  final text = await clipboard.getPlainText();
+  return text != null && text.isNotEmpty;
+}

@@ -6,11 +6,15 @@
 /// together. Re-exported from `math_field.dart` to preserve the public API.
 library;
 
-import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
+import 'dart:async' show Timer;
+
+import 'package:flutter/foundation.dart'
+    show ValueListenable, kIsWeb, setEquals;
 import 'package:flutter/gestures.dart'
     show PointerDeviceKind, kPrimaryButton, kSecondaryButton, kTouchSlop;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
-import 'package:flutter/services.dart' show TextEditingValue, TextInputAction;
+import 'package:flutter/services.dart'
+    show BrowserContextMenu, TextEditingValue, TextInputAction;
 import 'package:flutter/widgets.dart';
 import 'package:katex_layout/katex_layout.dart'
     show BoxNode, KatexOptions, TextRunMeasurer;
@@ -30,7 +34,8 @@ import '../foundation/keyboard_field_port.dart'
     show MathKeyboardFieldPort, MathKeyboardFieldScope;
 import '../foundation/keyboard_host_port.dart'
     show MathKeyboardHostScope, MathKeyboardOccupancy;
-import '../foundation/math_clipboard.dart' show MathClipboard;
+import '../foundation/math_clipboard.dart'
+    show MathClipboard, SystemMathClipboard, mathClipboardHasPlainText;
 import '../foundation/keyboard_text_port.dart'
     show MathKeyboardInputMode, MathKeyboardTextInput;
 import '../foundation/math_key_input.dart' show MathKeyboardInput;
@@ -64,6 +69,7 @@ import 'math_field_keyboard_sync.dart' show MathFieldKeyboardSync;
 import 'math_field_overlays.dart' show MathFieldOverlays;
 import 'math_field_scroll.dart' show MathFieldScroll;
 import 'math_field_style.dart';
+import 'math_field_web_behavior.dart' show MathFieldWebBehavior;
 import 'text_run_fonts.dart' show TextRunFonts;
 
 /// Caret margin as a fraction of the resolved font size.
@@ -188,6 +194,12 @@ class MathFieldState extends State<MathField>
 
   /// Invalidates asynchronous Paste on a change of field/input ownership.
   int _pasteOwnerGeneration = 0;
+
+  bool _useWebClipboard = kIsWeb;
+  bool _platformClipboardHasText = false;
+  int _clipboardProbeGeneration = 0;
+  bool _temporarilyDisabledBrowserContextMenu = false;
+  Timer? _browserContextMenuRestoreTimer;
 
   /// Number of [setState] calls issued by this state (diagnostic).
   @visibleForTesting
@@ -425,9 +437,16 @@ class MathFieldState extends State<MathField>
         _commandMode.handleCharacter(character),
     onBackspace: _commandMode.handleBackspace,
     onMirrorResync: () => _input.refreshEditingState(),
+    onPaste: _handleNativePaste,
     rawSession: () => _rawSession,
     onRawCommit: _commitRawEdit,
   );
+
+  void _handleNativePaste(String text) {
+    if (!mounted || _readOnly || text.isEmpty) return;
+    _clipboard.write(text);
+    _createDelegate().pasteText(text);
+  }
 
   RawLatexInputDelegate _createDelegate() {
     final controller = _controller;
@@ -489,11 +508,15 @@ class MathFieldState extends State<MathField>
     _input = MathFieldInputConnection(
       createBridge: _createBridge,
       getTextInputAction: () => widget.textInputAction ?? TextInputAction.done,
+      showDomInputOnWeb: () => _useWebClipboard,
     );
     _inputActions = MathFieldInputActions(
       getDelegate: _createDelegate,
       getCommandMode: () => _commandMode,
       commitRawBeforeMatrixAction: _commitRawEdit,
+      useWebNativePaste: () =>
+          _useWebClipboard && _clipboard is SystemMathClipboard,
+      onArmNativePaste: _input.armNativePaste,
     );
     _keyboardSync = MathFieldKeyboardSync(
       getRequestedType: () => widget.keyboardType,
@@ -541,6 +564,7 @@ class MathFieldState extends State<MathField>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _useWebClipboard = MathFieldWebBehavior.of(context);
     _syncDecimalSeparator();
     // Only benchmarks install this scope. It only ever starts the
     // clocks: a later dependency change must not stop clocks a harness set.
@@ -599,6 +623,8 @@ class MathFieldState extends State<MathField>
       }
       // A controller swap must also adopt the new controller's clipboard.
       _clipboard = widget.clipboard ?? _controller.clipboard;
+      _clipboardProbeGeneration++;
+      _platformClipboardHasText = false;
       if (hadRenderBox) {
         _hostBinding.attachGeometry(_attachmentOwner, this);
         _syncViewState();
@@ -665,6 +691,8 @@ class MathFieldState extends State<MathField>
     }
     if (widget.clipboard != oldWidget.clipboard) {
       _clipboard = widget.clipboard ?? _controller.clipboard;
+      _clipboardProbeGeneration++;
+      _platformClipboardHasText = false;
     }
     if (widget.enableCommandMode != oldWidget.enableCommandMode) {
       _commandMode.enabled =
@@ -730,7 +758,9 @@ class MathFieldState extends State<MathField>
 
   @override
   void dispose() {
+    _restoreBrowserContextMenu();
     _pasteOwnerGeneration++;
+    _clipboardProbeGeneration++;
     final rawSession = _rawSession;
     _rawSession = null;
     _blankAreaPointers.clear();
@@ -852,7 +882,11 @@ class MathFieldState extends State<MathField>
     final delegate = _createDelegate();
     final rawSource = _rawSourceSelection;
     final hasSelection = delegate.hasSelection;
-    final canPaste = !_readOnly && (_clipboard.read()?.isNotEmpty ?? false);
+    final canPaste =
+        !_readOnly &&
+        (_useWebClipboard ||
+            _platformClipboardHasText ||
+            (_clipboard.read()?.isNotEmpty ?? false));
     // Expose this field to the keyboard host through a port scope so
     // `keyboard/` never has to import `widgets/`.
     return MathKeyboardFieldScope(
@@ -878,6 +912,7 @@ class MathFieldState extends State<MathField>
         commandMode: _commandMode,
         ghostFontSize: style.fontSize ?? 20,
         contextMenuBuilder: _effectiveContextMenuBuilder,
+        probeClipboard: !_useWebClipboard,
         child: Shortcuts(
           shortcuts: _inputActions.shortcuts,
           child: Actions(
@@ -1302,6 +1337,33 @@ class MathFieldState extends State<MathField>
     SchedulerBinding.instance.scheduleFrame();
   }
 
+  void _suppressBrowserContextMenuForSecondaryPress() {
+    if (!kIsWeb) return;
+    _browserContextMenuRestoreTimer?.cancel();
+    _browserContextMenuRestoreTimer = null;
+    if (BrowserContextMenu.enabled) {
+      _temporarilyDisabledBrowserContextMenu = true;
+      BrowserContextMenu.disableContextMenu().ignore();
+    }
+  }
+
+  void _scheduleRestoreBrowserContextMenu() {
+    if (!_temporarilyDisabledBrowserContextMenu) return;
+    _browserContextMenuRestoreTimer?.cancel();
+    _browserContextMenuRestoreTimer = Timer(
+      const Duration(milliseconds: 100),
+      _restoreBrowserContextMenu,
+    );
+  }
+
+  void _restoreBrowserContextMenu() {
+    _browserContextMenuRestoreTimer?.cancel();
+    _browserContextMenuRestoreTimer = null;
+    if (!_temporarilyDisabledBrowserContextMenu) return;
+    _temporarilyDisabledBrowserContextMenu = false;
+    if (kIsWeb) BrowserContextMenu.enableContextMenu().ignore();
+  }
+
   /// Records a pointer-down that began in the blank area.
   ///
   /// A pointer that went down over the formula is never recorded: it belongs
@@ -1316,6 +1378,9 @@ class MathFieldState extends State<MathField>
   /// before the gesture recognizer decides what the user actually did.
   void _handlePointerDown(PointerDownEvent event) {
     if (!_enabled) return;
+    if (event.buttons == kSecondaryButton) {
+      _suppressBrowserContextMenuForSecondaryPress();
+    }
     if (event.kind != PointerDeviceKind.touch) _focusNode.requestFocus();
     final box = _renderBox;
     if (box == null || !box.hasSize) return;
@@ -1342,6 +1407,7 @@ class MathFieldState extends State<MathField>
   /// Forgets a pointer the platform cancelled, so it cannot place the caret
   /// or open the context menu.
   void _handlePointerCancel(PointerCancelEvent event) {
+    _scheduleRestoreBrowserContextMenu();
     _blankAreaPointers.remove(event.pointer);
     _blankSecondaryPointers.remove(event.pointer);
   }
@@ -1351,6 +1417,7 @@ class MathFieldState extends State<MathField>
   /// A pointer is only ever in one of the two side tables (its down button
   /// was primary or secondary), so at most one path acts.
   void _handlePointerUp(PointerUpEvent event) {
+    _scheduleRestoreBrowserContextMenu();
     if (!mounted) return;
     _handleSecondaryBlankTap(event);
     _handleBlankAreaTap(event);
@@ -1533,19 +1600,27 @@ class MathFieldState extends State<MathField>
     if (_focusNode.hasFocus) {
       _keyboardSync.openInput();
       _scroll.scheduleEnsureCaretVisible();
-      // Refresh the clipboard mirror so text copied by another app is
-      // visible to `canPaste` (the semantics Paste action); the synchronous
-      // mirror only knows writes made through this instance.
-      final clipboard = _clipboard;
-      clipboard
-          .getPlainText()
-          .then((text) {
-            if (text != null) clipboard.write(text);
-            if (mounted) setState(() {});
-          })
-          .catchError((Object _) {});
+      if (!_useWebClipboard) {
+        // Probe clipboard availability without reading its text so iOS 16+
+        // and Android 12+ do not show a paste prompt or toast on focus.
+        final clipboard = _clipboard;
+        final generation = ++_clipboardProbeGeneration;
+        mathClipboardHasPlainText(clipboard)
+            .then((hasText) {
+              if (!mounted ||
+                  generation != _clipboardProbeGeneration ||
+                  !identical(_clipboard, clipboard)) {
+                return;
+              }
+              _platformClipboardHasText = hasText;
+              if (!hasText) clipboard.clear();
+              setState(() {});
+            })
+            .catchError((Object _) {});
+      }
     } else {
       _pasteOwnerGeneration++;
+      _clipboardProbeGeneration++;
       _errorAnnouncer.announceIfChanged(null);
       if (!_readOnly && _rawSession == null) _controller.commitTypedName();
       // Raw source editing is transient editor state. Blur restores the exact

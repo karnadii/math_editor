@@ -9,6 +9,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:math_editor_core/math_editor_core.dart'
     show MathPosition, MathSelection;
@@ -143,6 +144,7 @@ class MathFieldOverlays {
     required CommandModeController commandMode,
     required double ghostFontSize,
     MathContextMenuBuilder? contextMenuBuilder,
+    bool probeClipboard = !kIsWeb,
   }) {
     final suggestions = commandMode.suggestions;
     return OverlayPortal(
@@ -176,6 +178,7 @@ class MathFieldOverlays {
             contextMenuBuilder: contextMenuBuilder,
             contextMenuRequest: contextMenuRequest,
             dismissContextMenuRequest: dismissContextMenuRequest,
+            probeClipboard: probeClipboard,
           ),
           child: child,
         ),

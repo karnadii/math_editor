@@ -6,6 +6,7 @@
 /// All state is held here so `MathFieldState` only orchestrates lifecycle.
 library;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart'
     show
         KeyEvent,
@@ -15,8 +16,8 @@ import 'package:flutter/services.dart'
         TextInputConfiguration,
         TextInputConnection,
         TextInputType;
-// KeyEventResult, LogicalKeySet, Intent, Action and CallbackAction come from
-// widgets.dart (alongside FocusNode elsewhere).
+// KeyEventResult, ShortcutActivator, SingleActivator, Intent, Action and
+// CallbackAction come from widgets.dart (alongside FocusNode elsewhere).
 import 'package:flutter/widgets.dart';
 
 import '../input/character_input.dart' show handlePrintableCharacterKey;
@@ -25,7 +26,7 @@ import '../input/command_mode_shortcuts.dart' show commandModeShortcuts;
 import '../input/math_actions.dart' show mathInputActions;
 import '../input/math_input_facade.dart' show MathInputDelegate;
 import '../input/math_shortcuts.dart'
-    show defaultMathShortcuts, MathInsertCharacterIntent;
+    show MathInsertCharacterIntent, MathWebNativePasteIntent;
 import '../input/matrix_shortcuts.dart'
     show matrixInputActions, matrixShortcuts;
 import '../input/text_input_bridge.dart' show MathTextInputBridge;
@@ -47,6 +48,7 @@ class MathFieldInputConnection {
   MathFieldInputConnection({
     required this.createBridge,
     required this.getTextInputAction,
+    this.showDomInputOnWeb,
   });
 
   /// Builds a fresh bridge for the field's current controller/command mode.
@@ -54,6 +56,11 @@ class MathFieldInputConnection {
 
   /// Returns the keyboard action to send to the platform.
   final TextInputAction Function() getTextInputAction;
+
+  /// Whether to call `TextInputConnection.show()` even for
+  /// `TextInputType.none` so web browsers mount a live DOM `<input>` paste
+  /// target. Defaults to [kIsWeb].
+  final bool Function()? showDomInputOnWeb;
 
   MathTextInputBridge? _bridge;
   TextInputConnection? _connection;
@@ -97,7 +104,7 @@ class MathFieldInputConnection {
         inputAction: inputAction,
       ),
     );
-    if (isSystem) _connection!.show();
+    if (isSystem || (showDomInputOnWeb?.call() ?? kIsWeb)) _connection!.show();
     _sendMirror();
     _syncedScopeKey = _bridge!.textMirrorScopeKey;
     _openKeyboardType = effective;
@@ -232,6 +239,10 @@ class MathFieldInputConnection {
     refreshEditingState();
   }
 
+  /// Arms the next platform text delta to be routed to the bridge's paste
+  /// handler.
+  void armNativePaste() => _bridge?.armNativePaste();
+
   /// Routes one printable hardware character into the bridge.
   void insertCharacterFromKey(String character) {
     _bridge?.insertCharacterFromKey(character);
@@ -256,6 +267,8 @@ class MathFieldInputActions {
     required this.getDelegate,
     required this.getCommandMode,
     required this.commitRawBeforeMatrixAction,
+    this.useWebNativePaste,
+    this.onArmNativePaste,
   });
 
   /// Returns the input delegate for the field's current controller.
@@ -267,10 +280,16 @@ class MathFieldInputActions {
   /// Commits active raw source before a matrix intent changes document state.
   final VoidCallback commitRawBeforeMatrixAction;
 
+  /// Whether the native paste chord should delegate to the browser's DOM
+  /// `<input>` paste event instead of invoking `Clipboard.getData`.
+  final bool Function()? useWebNativePaste;
+
+  /// Arms the bridge before letting a web native paste chord reach the DOM.
+  final VoidCallback? onArmNativePaste;
+
   /// The hardware-key bindings for math editing, command mode and matrices.
-  Map<LogicalKeySet, Intent> get shortcuts => <LogicalKeySet, Intent>{
-    ...defaultMathShortcuts(),
-    ...commandModeShortcuts(),
+  Map<ShortcutActivator, Intent> get shortcuts => <ShortcutActivator, Intent>{
+    ...commandModeShortcuts(webNativePaste: useWebNativePaste?.call() ?? false),
     ...matrixShortcuts(),
   };
 
@@ -312,6 +331,28 @@ class MathFieldInputActions {
             return null;
           },
         );
+    actions[MathWebNativePasteIntent] =
+        _NonConsumingCallbackAction<MathWebNativePasteIntent>(
+          () => onArmNativePaste?.call(),
+        );
     return actions;
+  }
+}
+
+/// An [Action] that runs [onInvoke] without consuming the key event, letting
+/// the platform/browser handle the chord natively (for example firing a DOM
+/// `paste` event on web).
+class _NonConsumingCallbackAction<T extends Intent> extends Action<T> {
+  _NonConsumingCallbackAction(this._callback);
+
+  final VoidCallback _callback;
+
+  @override
+  bool consumesKey(T intent) => false;
+
+  @override
+  Object? invoke(T intent) {
+    _callback();
+    return null;
   }
 }

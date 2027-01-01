@@ -6,17 +6,22 @@
 /// the command-mode input delegate.
 library;
 
+import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
-import 'package:flutter/widgets.dart' show Intent, LogicalKeySet;
+import 'package:flutter/widgets.dart'
+    show Intent, ShortcutActivator, SingleActivator;
 
 import 'math_shortcuts.dart'
-    show MathInsertCharacterIntent, ShortcutMap, defaultMathShortcuts;
+    show MathInsertCharacterIntent, ShortcutMap, mathShortcuts;
 
 /// The complete shortcut map plus backslash and Space for command mode.
-ShortcutMap commandModeShortcuts() => Map.unmodifiable(<LogicalKeySet, Intent>{
-  ...defaultMathShortcuts(),
-  LogicalKeySet(LogicalKeyboardKey.backslash): const MathInsertCharacterIntent(
-    '\\',
-  ),
-  LogicalKeySet(LogicalKeyboardKey.space): const MathInsertCharacterIntent(' '),
+ShortcutMap commandModeShortcuts({
+  TargetPlatform? platform,
+  bool webNativePaste = false,
+}) => Map.unmodifiable(<ShortcutActivator, Intent>{
+  ...mathShortcuts(platform: platform, webNativePaste: webNativePaste),
+  const SingleActivator(LogicalKeyboardKey.backslash):
+      const MathInsertCharacterIntent('\\'),
+  const SingleActivator(LogicalKeyboardKey.space):
+      const MathInsertCharacterIntent(' '),
 });

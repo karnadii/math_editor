@@ -50,6 +50,16 @@ Future<void> _type(
 void main() {
   test('default shortcut map has no hard-coded printable bindings', () {
     final shortcuts = mathShortcuts();
+    bool hasActivator(LogicalKeyboardKey trigger, {bool shift = false}) =>
+        shortcuts.keys.any(
+          (activator) =>
+              activator is SingleActivator &&
+              activator.trigger == trigger &&
+              !activator.control &&
+              !activator.meta &&
+              !activator.alt &&
+              activator.shift == shift,
+        );
     for (final key in <LogicalKeyboardKey>[
       LogicalKeyboardKey.keyA,
       LogicalKeyboardKey.keyQ,
@@ -57,9 +67,8 @@ void main() {
       LogicalKeyboardKey.digit6,
       LogicalKeyboardKey.slash,
     ]) {
-      check(shortcuts.containsKey(LogicalKeySet(key))).isFalse;
-      check(shortcuts.containsKey(LogicalKeySet(LogicalKeyboardKey.shift, key)))
-          .isFalse;
+      check(hasActivator(key)).isFalse;
+      check(hasActivator(key, shift: true)).isFalse;
     }
   });
 

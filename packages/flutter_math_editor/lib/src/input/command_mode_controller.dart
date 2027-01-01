@@ -616,6 +616,18 @@ final class RawLatexInputDelegate extends CommandModeInputDelegate {
   }
 
   @override
+  void pasteText(String text) {
+    if (!hasTransientInput) {
+      super.pasteText(text);
+      return;
+    }
+    if (text.isEmpty) return;
+    final selection = _selection;
+    if (selection == null) return;
+    _apply(selection, text);
+  }
+
+  @override
   void selectAll() {
     final session = _activeSession;
     if (session == null) {

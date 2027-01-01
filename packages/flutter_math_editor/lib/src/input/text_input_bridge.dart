@@ -13,6 +13,8 @@
 /// Backspace reported while the IME still holds a composing range).
 library;
 
+import 'dart:async' show Timer;
+
 import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:flutter/services.dart'
     show
@@ -80,6 +82,7 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
     bool Function(String character)? onCommittedCharacter,
     bool Function()? onBackspace,
     VoidCallback? onMirrorResync,
+    void Function(String text)? onPaste,
     RawLatexEditSession? Function()? rawSession,
     VoidCallback? onRawCommit,
   }) : _controller = controller,
@@ -99,6 +102,10 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
        // initializing formal here (mirrors the fields above).
        // ignore: prefer_initializing_formals
        _onMirrorResync = onMirrorResync,
+       // A private field fed by a public named parameter cannot use an
+       // initializing formal here (mirrors the fields above).
+       // ignore: prefer_initializing_formals
+       _onPaste = onPaste,
        // Private fields fed by public named parameters cannot use
        // initializing formals (mirrors `_onSubmit` above).
        // ignore: prefer_initializing_formals
@@ -119,6 +126,30 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// Asks the field to re-send the authoritative mirror when the platform's
   /// value was ignored or rewritten (for example a soft Space in math mode).
   final VoidCallback? _onMirrorResync;
+
+  /// Receives text pasted natively through the platform `<input>` on web.
+  final void Function(String text)? _onPaste;
+
+  static const Duration _kNativePasteWindow = Duration(milliseconds: 100);
+  bool _nativePasteArmed = false;
+  Timer? _nativePasteTimer;
+
+  /// Arms the next platform text delta to be routed through [_onPaste].
+  ///
+  /// Used on web when the browser's native paste shortcut (`Cmd+V` / `Ctrl+V`)
+  /// is allowed through to the DOM `<input>` instead of calling
+  /// `Clipboard.getData`.
+  void armNativePaste() {
+    _nativePasteArmed = true;
+    _nativePasteTimer?.cancel();
+    _nativePasteTimer = Timer(_kNativePasteWindow, _disarmNativePaste);
+  }
+
+  void _disarmNativePaste() {
+    _nativePasteTimer?.cancel();
+    _nativePasteTimer = null;
+    _nativePasteArmed = false;
+  }
 
   /// Gives a single committed character to inline command mode first.
   ///
@@ -324,6 +355,14 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// individual graphemes.
   @override
   void updateEditingValue(TextEditingValue value) {
+    if (_nativePasteArmed) {
+      final delta = _platformDelta(_stableText, value.text);
+      if (delta.inserted.isEmpty && delta.deleted.isEmpty) return;
+      _disarmNativePaste();
+      if (delta.inserted.isNotEmpty) _onPaste?.call(delta.inserted);
+      _onMirrorResync?.call();
+      return;
+    }
     final raw = _activeRawSession();
     if (raw != null) {
       _updateRawEditingValue(value, raw);
@@ -546,6 +585,29 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// mirror once after the batch.
   @override
   void updateEditingValueWithDeltas(List<TextEditingDelta> textEditingDeltas) {
+    if (_nativePasteArmed) {
+      for (final delta in textEditingDeltas) {
+        switch (delta) {
+          case TextEditingDeltaNonTextUpdate():
+            continue;
+          case TextEditingDeltaInsertion(:final textInserted):
+            _disarmNativePaste();
+            if (textInserted.isNotEmpty) _onPaste?.call(textInserted);
+            _onMirrorResync?.call();
+            return;
+          case TextEditingDeltaReplacement(:final replacementText):
+            _disarmNativePaste();
+            if (replacementText.isNotEmpty) _onPaste?.call(replacementText);
+            _onMirrorResync?.call();
+            return;
+          case TextEditingDeltaDeletion():
+            _disarmNativePaste();
+            _onMirrorResync?.call();
+            return;
+        }
+      }
+      return;
+    }
     var needsResync = false;
     for (final delta in textEditingDeltas) {
       final raw = _activeRawSession();
@@ -589,6 +651,10 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   }
 
   bool _applyMathDelta(TextEditingDelta delta) {
+    if (_controller.effectiveReadOnly &&
+        delta is! TextEditingDeltaNonTextUpdate) {
+      return false;
+    }
     final composingNow = _isComposingDelta(delta);
     switch (delta) {
       case TextEditingDeltaNonTextUpdate():
@@ -1076,6 +1142,7 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// inserted exactly once with the smart rules and inline command
   /// mode applied, without a whole-document mirror round-trip.
   void insertCharacterFromKey(String character) {
+    _disarmNativePaste();
     if (character.isEmpty) return;
     final raw = _activeRawSession();
     if (raw != null) {
@@ -1166,6 +1233,7 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// Re-syncs the diff baseline after a programmatic controller edit. The platform mirror is refreshed by the field at the same
   /// time through `TextInputConnection.setEditingState`.
   void syncPlatformState() {
+    _disarmNativePaste();
     _stableText = currentTextEditingValue.text;
     _composing = TextRange.empty;
   }
@@ -1216,6 +1284,7 @@ class MathTextInputBridge with TextInputClient, DeltaTextInputClient {
   /// Resets composing bookkeeping when the platform closes the connection.
   @override
   void connectionClosed() {
+    _disarmNativePaste();
     _composing = TextRange.empty;
     _stableText = currentTextEditingValue.text;
   }

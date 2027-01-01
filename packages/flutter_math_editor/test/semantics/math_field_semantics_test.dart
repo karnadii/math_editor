@@ -324,12 +324,15 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       final messenger = tester.binding.defaultBinaryMessenger;
-      String? platformText = 'x';
+      var hasStrings = true;
+      var getDataCalls = 0;
       messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.hasStrings') {
+          return <String, Object?>{'value': hasStrings};
+        }
         if (call.method == 'Clipboard.getData') {
-          return platformText == null
-              ? null
-              : <String, Object?>{'text': platformText};
+          getDataCalls++;
+          return hasStrings ? <String, Object?>{'text': 'x'} : null;
         }
         return null;
       });
@@ -347,16 +350,18 @@ void main() {
       focus.requestFocus();
       await tester.pump();
       await tester.pump();
-      check(clipboard.read()).equals('x');
+      check(getDataCalls).equals(0);
       check(_data(tester).hasAction(SemanticsAction.paste)).isTrue;
 
       // An external clear/non-text copy leaves no plain text on the platform.
+      clipboard.write('stale');
       focus.unfocus();
       await tester.pump();
-      platformText = null;
+      hasStrings = false;
       focus.requestFocus();
       await tester.pump();
       await tester.pump();
+      check(getDataCalls).equals(0);
       check(clipboard.read()).isNull;
       check(_data(tester).hasAction(SemanticsAction.paste)).isFalse;
       handle.dispose();

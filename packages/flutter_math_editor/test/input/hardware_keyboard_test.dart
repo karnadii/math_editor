@@ -62,6 +62,23 @@ Future<void> _press(
 
 void main() {
   group('shortcut map', () {
+    bool hasActivator(
+      ShortcutMap shortcuts,
+      LogicalKeyboardKey trigger, {
+      bool control = false,
+      bool meta = false,
+      bool shift = false,
+      bool alt = false,
+    }) => shortcuts.keys.any(
+      (activator) =>
+          activator is SingleActivator &&
+          activator.trigger == trigger &&
+          activator.control == control &&
+          activator.meta == meta &&
+          activator.shift == shift &&
+          activator.alt == alt,
+    );
+
     test('Ctrl on Linux, Cmd on macOS', () {
       final linux = mathShortcuts(platform: TargetPlatform.linux);
       final mac = mathShortcuts(platform: TargetPlatform.macOS);
@@ -73,22 +90,12 @@ void main() {
         LogicalKeyboardKey.keyY,
         LogicalKeyboardKey.keyA,
       ]) {
-        check(linux.containsKey(LogicalKeySet(LogicalKeyboardKey.control, key)))
-            .isTrue;
-        check(linux.containsKey(LogicalKeySet(LogicalKeyboardKey.meta, key)))
-            .isFalse;
-        check(mac.containsKey(LogicalKeySet(LogicalKeyboardKey.meta, key)))
-            .isTrue;
+        check(hasActivator(linux, key, control: true)).isTrue;
+        check(hasActivator(linux, key, meta: true)).isFalse;
+        check(hasActivator(mac, key, meta: true)).isTrue;
       }
-      check(
-        mac.containsKey(
-          LogicalKeySet(
-            LogicalKeyboardKey.meta,
-            LogicalKeyboardKey.shift,
-            LogicalKeyboardKey.keyZ,
-          ),
-        ),
-      ).isTrue;
+      check(hasActivator(mac, LogicalKeyboardKey.keyZ, meta: true, shift: true))
+          .isTrue;
     });
   });
 
